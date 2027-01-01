@@ -80,9 +80,9 @@ export default function Catalog(){
  )).sort(sorters[order]??sorters.Newest)
  const {current,pagination}=usePagination(hits)
  const sort=(v:string)=>set('sort',v==='Newest'?'':v)
- return <CatalogLayout filters={<Filters/>} header={<>
+ return <CatalogLayout filters={<Filters/>} activeFilters={active.reduce((sum, {values})=>sum+values.length,0)} resultCount={hits.length} header={<>
  <h1>Models</h1>
- <div className={layout.row}><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action><Action as={Link} to="/discover" aria-label="Discover Models"><span>Discover<span className={catalogStyles.discoverSuffix}> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
+ <div className={clsx(layout.row, layout.mobileActions)}><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action><Action as={Link} to="/discover" aria-label="Discover Models"><span>Discover<span className={catalogStyles.discoverSuffix}> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
  </>} search={
  <SearchField value={query} onChange={v=>set('q',v)}/>
  } display={{value:view,onChange:v=>set('view',v==='List'?'':v)}} tools={<>

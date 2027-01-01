@@ -1,5 +1,5 @@
 import { appPath, apps, categories, categoryIds, categoryPath } from './apps'
-import { match, modelPath, models, owner, shortName, providers, type Model } from './catalog'
+import { hasMode, match, modelPath, models, owner, shortName, providers, type Model } from './catalog'
 import { collectionPath, collections } from './collections'
 import { owners } from './owners'
 
@@ -63,12 +63,18 @@ function findModels(term: string) {
   return [...exact, ...partial]
 }
 
-export function searchResults(query: string, picker: boolean, exclude: string[]): Hit[] {
+export interface ModelFilters {
+  input: string
+  output: string
+  free: boolean
+}
+
+export function searchResults(query: string, filters: ModelFilters | undefined, exclude: string[]): Hit[] {
   const term = query.trim().toLowerCase()
-  if (!picker && !term) return []
+  if (!filters && !term) return []
 
   const path = term.startsWith('/') ? term : '/' + term
-  const hits = picker
+  const hits = filters
     ? []
     : destinations
         .filter((hit) => hit.to === path || hit.alias === path || match(hit.label, term))
@@ -77,8 +83,13 @@ export function searchResults(query: string, picker: boolean, exclude: string[])
 
   for (const model of findModels(term.replace(/^\//, ''))) {
     if (exclude.includes(model.id)) continue
+    if (filters) {
+      if (filters.input && !model.input.includes(filters.input.toLowerCase())) continue
+      if (!hasMode(model, filters.output)) continue
+      if (filters.free && !model.id.includes(':free')) continue
+    }
     hits.push({ model, label: model.name, to: modelPath(model), kind: 'Model', brand: owner(model) })
-    if (hits.length === 60) break
+    if (!filters && hits.length === 60) break
   }
   return hits
 }

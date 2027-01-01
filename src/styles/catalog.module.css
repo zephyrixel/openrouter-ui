@@ -267,6 +267,18 @@
 .tools .filter-button {
   display: none;
 }
+.filter-count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  padding-inline: var(--oru-space-1);
+  line-height: 20px;
+  border-radius: var(--oru-radius-circle);
+  background: var(--oru-accent);
+  color: var(--oru-bg);
+  font-size: var(--oru-font-xs);
+  font-variant-numeric: tabular-nums;
+}
 
 @media (max-width: 1220px) {
   .tools .order-select {
@@ -339,30 +351,40 @@
 }
 
 @media (max-width: 767px) {
-  /* Only the tab strip sticks, so the phone still has room for the results. */
+  /* The title scrolls out. Search, sort and the modality strip stay together. */
   .catalog-main {
-    --oru-header-height: 0px;
+    --oru-header-height: calc(2 * var(--oru-touch-target) + 10px);
   }
   .catalog-header {
-    position: static;
-    padding-block: var(--oru-space-1);
+    top: calc(var(--oru-top) - 36px);
+    padding: 0;
   }
   .catalog-title {
-    margin-bottom: var(--oru-space-1);
-  }
-  .catalog-title [data-slot='button'] {
-    padding: 0 9px;
-    font-size: var(--oru-font-sm);
+    min-height: 32px;
+    margin-bottom: var(--oru-space-2);
   }
   .catalog-title [data-slot='brand'] {
     display: none;
   }
-  .tools .filter-button span {
-    display: none;
-  }
   .tools .filter-button {
-    width: var(--oru-touch-target);
-    padding-inline: 0;
+    position: fixed;
+    z-index: 19;
+    right: max(var(--oru-space-6), env(safe-area-inset-right));
+    bottom: calc(var(--oru-action-bar, env(safe-area-inset-bottom)) + var(--oru-space-4));
+    border-radius: var(--oru-radius-pill);
+    background: var(--oru-bg);
+    box-shadow: var(--oru-shadow-popup);
+    padding-inline: var(--oru-space-4);
+  }
+  .filter-drawer[data-slot='drawer'] {
+    width: 100%;
+    border: none;
+  }
+  .filter-drawer [data-slot='check-row'] {
+    padding-inline: var(--oru-space-2);
+  }
+  .catalog-tabs [data-slot='tabs'] button {
+    padding-inline: var(--oru-space-2-5);
   }
   .tools .order-select,
   .tools .variant-select {
@@ -390,6 +412,13 @@
   }
   .model-card .usage {
     display: flex;
+  }
+  .model-card .copy-button {
+    display: none;
+  }
+  .model-card .category-tags > :is(a, button) {
+    min-height: 26px;
+    height: 26px;
   }
   .model-card .model-name [data-slot='brand'] {
     display: none;
@@ -446,20 +475,9 @@
   .catalog-title .discover-suffix {
     display: none;
   }
-  .tools .order-select > span,
-  .tools .order-select > svg:last-child {
-    display: none;
-  }
-  .tools .order-select > svg:first-child {
-    display: block;
-  }
-  .tools .order-select.active {
-    color: var(--oru-accent);
-    background: var(--oru-tint);
-  }
-  .tools .order-select {
-    flex: none;
-    width: 44px;
+  .tools [data-slot='select'] {
+    gap: var(--oru-space-1);
+    font-size: var(--oru-font-sm);
   }
 }
 
@@ -554,10 +572,17 @@
     --oru-sticky-tools: 0px;
   }
   .providers .catalog-header {
-    padding-top: var(--oru-space-3);
+    position: static;
+    padding: var(--oru-space-6) 0 var(--oru-space-4);
+  }
+  .providers .catalog-title {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: var(--oru-space-4);
   }
   .providers .tools [role='status'] {
     display: block;
+    font-size: var(--oru-font-md);
   }
   .providers .tools [data-slot='search-field'] {
     max-width: none;

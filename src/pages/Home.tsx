@@ -37,10 +37,20 @@ export default function Home(){
  </div></div>
  </section>
  <div className={layout.wrap}>
- <section aria-label="Teams that build on OpenRouter" className={styles.customers}>{customers.map(([name,width])=><img key={name} src={'/brand/'+name+'.svg'} alt={name==='loveable'?'Lovable':name} width={width}/>)}</section>
+ <section aria-label="Teams that build on OpenRouter" className={styles.customers}>
+   <div className={styles.logoTrack}>
+     {[false, true].map(duplicate => (
+       <div key={String(duplicate)} aria-hidden={duplicate}>
+         {customers.map(([name,width]) => (
+           <img key={name} src={'/brand/'+name+'.svg'} alt={name==='loveable'?'Lovable':name} width={width}/>
+         ))}
+       </div>
+     ))}
+   </div>
+ </section>
  <section className={clsx(styles.homeSection, layout.stack, layout.g24)}>
  <div className={layout.spread}><div className={clsx(layout.stack, layout.g4)}><h2>One API for every model</h2><p className={layout.muted}>800+ models for text, images, video, audio, and more from 100+ providers.</p></div><Action as={Link} to="/discover">Discover models <ArrowUpRight/></Action></div>
- <ModalityTabs display="counts" label="Featured modality" value={mode} onChange={setMode}/>
+ <ModalityTabs display="both" label="Featured modality" value={mode} onChange={setMode}/>
  <div className={layout.grid}>{featured.map(m=>{
  const {change,usage}=traffic(m)
  return <SummaryCard key={m.id} to={modelPath(m)} className={layout.g16}

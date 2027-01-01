@@ -1,17 +1,29 @@
 .pricing-page {
-  padding-block: var(--oru-space-16) 88px;
+  padding-block: 96px 88px;
 }
 .pricing-page header {
   align-items: center;
   text-align: center;
+  gap: var(--oru-space-6);
   padding-bottom: var(--oru-space-16);
+}
+.pricing-label {
+  color: var(--oru-accent);
+  text-transform: uppercase;
+  font-size: var(--oru-font-xs);
+  font-weight: var(--oru-weight-medium);
+  letter-spacing: 3px;
 }
 .pricing-page h1,
 .about-page h1 {
-  font-size: 48px;
+  font-size: 60px;
   line-height: 1.1;
   letter-spacing: -0.04em;
   font-weight: var(--oru-weight-bold);
+}
+.pricing-page h1 {
+  line-height: var(--oru-leading-tight);
+  letter-spacing: -0.025em;
 }
 .pricing-page header p,
 .about-page p {
@@ -21,6 +33,9 @@
 }
 .pricing-page header .plan-actions {
   margin-top: var(--oru-space-2);
+}
+.pricing-page header p {
+  line-height: var(--oru-leading-heading);
 }
 .plan-picker {
   display: none;
@@ -96,6 +111,9 @@
   text-align: center;
   gap: var(--oru-space-6);
 }
+.about-page .about-intro {
+  padding-block: 96px;
+}
 .about-intro p {
   max-width: 740px;
   line-height: var(--oru-leading-relaxed);
@@ -110,14 +128,21 @@
 }
 .about-intro dl > div {
   flex-direction: column-reverse;
+  border: 1px solid var(--oru-line);
+  border-radius: var(--oru-radius-lg);
+  background: var(--oru-surface);
+  padding: var(--oru-space-6) var(--oru-space-2);
+  gap: var(--oru-space-1);
 }
 .about-intro dd {
-  font-size: var(--oru-font-6xl);
+  font-size: var(--oru-font-5xl);
+  line-height: var(--oru-leading-tight);
   font-weight: var(--oru-weight-emphasis);
   letter-spacing: -0.04em;
 }
 .about-intro dt {
   color: var(--oru-muted);
+  font-size: var(--oru-font-xs);
 }
 .about-page article svg {
   width: 24px;
@@ -198,56 +223,84 @@
   }
 }
 @media (max-width: 767px) {
-  .pricing-page,
   .blog-page {
     padding-block: var(--oru-space-8) var(--oru-space-12);
   }
+  .pricing-page {
+    padding-block: var(--oru-space-16) var(--oru-space-12);
+  }
   .pricing-page header {
-    padding-bottom: var(--oru-space-6);
+    padding-bottom: var(--oru-space-12);
+    gap: var(--oru-space-5);
+  }
+  .pricing-page .plan-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
   .pricing-page header [data-slot='button'] {
     padding-inline: var(--oru-space-4);
   }
   .pricing-page h1,
-  .about-page h1,
+  .about-page h1 {
+    font-size: var(--oru-font-5xl);
+  }
   .blog-page h1 {
     font-size: var(--oru-font-4xl);
   }
   .plan-picker {
     display: block;
-    margin-bottom: var(--oru-space-4);
+    margin-bottom: var(--oru-space-6);
   }
   .plan-picker [data-slot='segmented'] {
     width: 100%;
+    height: 50px;
+    gap: var(--oru-space-0-5);
   }
   .plan-picker button {
-    padding-inline: 5px;
+    padding-inline: var(--oru-space-1);
+    height: var(--oru-touch-target);
     flex: 1;
-    font-size: var(--oru-font-xs);
+    font-size: clamp(var(--oru-font-xs), 3.6vw, var(--oru-font-md));
   }
   .price-table th:first-child {
-    width: 55%;
+    width: 50%;
   }
   .price-table [data-current='false'] {
     display: none;
   }
   .price-table :is(th, td) {
-    padding-block: var(--oru-space-3);
+    padding: var(--oru-space-2-5) var(--oru-space-4);
   }
   .price-table thead th {
-    height: 48px;
+    height: var(--oru-touch-target);
+    font-size: var(--oru-font-md);
+  }
+  .price-table [data-current='true'] {
+    text-align: center;
+    border-right: none;
   }
   .about-page section {
     padding-block: var(--oru-space-10);
   }
+  .about-page .about-intro {
+    padding-block: var(--oru-space-16) var(--oru-space-20);
+    gap: var(--oru-space-5);
+  }
+  .about-intro p {
+    font-size: var(--oru-font-lg);
+    line-height: var(--oru-leading-body);
+  }
   .about-intro dl {
-    margin-top: var(--oru-space-2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--oru-space-9);
   }
   .about-intro dd {
-    font-size: var(--oru-font-4xl);
+    font-size: var(--oru-font-3xl);
+    line-height: var(--oru-leading-body);
   }
   .about-page h2 {
-    font-size: 26px;
+    font-size: var(--oru-font-3xl);
   }
   .blog-feed {
     display: flex;

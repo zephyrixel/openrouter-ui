@@ -19,7 +19,7 @@ const goals=[
 ]
 export function About(){
  return <div className={clsx(layout.wrap, styles.aboutPage)}>
- <section className={clsx(styles.aboutIntro, layout.stack)}><img alt="" src="/favicon.svg" width="72" height="72"/>
+ <section className={clsx(styles.aboutIntro, layout.stack)}>
  <h1>About OpenRouter</h1>
  <p>OpenRouter is a unified interface for AI models. Developers and teams use a single API to discover, compare, and run models from providers around the world.</p>
  <dl className={clsx(layout.grid, layout.four)}>{[['1100T+','Monthly tokens'],['15M+','Global users'],['100+','Providers'],['800+','Models']].map(([value,label])=><div key={label} className={clsx(layout.stack, layout.g4)}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>

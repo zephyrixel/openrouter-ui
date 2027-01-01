@@ -47,6 +47,7 @@ export default function Pricing(){
  const [model,setModel]=useState(preset('openai/gpt-4o'))
  return <div className={clsx(layout.wrap, styles.pricingPage)}>
  <header className={clsx(layout.stack, layout.g16)}>
+ <span className={styles.pricingLabel}>OpenRouter pricing</span>
  <h1>Pricing</h1>
  <p>Plans for indie hackers, AI native startups, growing teams, and enterprises</p>
  <div className={clsx(layout.row, layout.g12,styles.planActions)}><Action as={Link} to="/docs" variant="primary" size="lg">Get started <ArrowRight/></Action><Action href="https://openrouter.ai/enterprise"  size="lg">Talk to sales</Action></div>

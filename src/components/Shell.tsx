@@ -51,7 +51,7 @@ function Navigation(){
  <Action className={shell.signup} variant="primary" href={official+'/sign-up'}>Sign up</Action>
  <Button size="icon" variant="ghost" className={shell.compactMenu} aria-label="Menu" aria-haspopup="dialog" aria-expanded={menu} onClick={()=>setMenu(true)}><MenuIcon/></Button>
  </div>
- <Modal title="Menu" closeAt={1221} open={menu} onOpenChange={setMenu} variant="drawer" className={shell.navDrawer}>
+ <Modal title="Menu" closeAt={1221} open={menu} onOpenChange={setMenu} variant="drawer" drawerSide="right" className={shell.navDrawer}>
    <nav className={layout.stack} aria-label="Site navigation">
      {menuGroups.map(([label, items]) => (
        <div key={label} role="group" aria-label={label}>

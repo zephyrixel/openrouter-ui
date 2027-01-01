@@ -92,6 +92,9 @@
   }
 }
 @media (max-width: 767px) {
+  .ranking-page {
+    padding-inline: var(--oru-space-6);
+  }
   .leaderboard {
     display: block;
   }
@@ -99,10 +102,13 @@
     display: inline-grid;
   }
   .ranking-page [data-slot='chapter-title'] {
-    margin-bottom: var(--oru-space-4);
+    margin-bottom: var(--oru-space-8);
+  }
+  .ranking-page [data-slot='chapter-title'] h2 {
+    line-height: var(--oru-leading-tight);
   }
   .ranking-page header {
-    margin-bottom: 22px;
+    margin-bottom: var(--oru-space-12);
   }
   .ranking-page [data-slot='chapter-content'] > section + section {
     margin-top: 38px;

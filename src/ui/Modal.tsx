@@ -1,5 +1,6 @@
 import { useEffect, type ComponentProps, type ReactNode } from 'react'
 import { Dialog } from '@base-ui/react/dialog'
+import { Drawer } from '@base-ui/react/drawer'
 import { X } from 'lucide-react'
 import clsx from 'clsx'
 import { Button } from './Button.js'
@@ -14,9 +15,11 @@ export type ModalProps = Pick<
   title: ReactNode
   children: ReactNode
   className?: string
+  backdropClassName?: string
   hideHeader?: boolean
   closeLabel?: string
   variant?: 'dialog' | 'drawer'
+  drawerSide?: 'left' | 'right'
   closeAt?: number
 }
 
@@ -26,9 +29,11 @@ export function Modal({
   title,
   children,
   className,
+  backdropClassName,
   hideHeader,
   closeLabel = 'Close',
   variant,
+  drawerSide = 'left',
   closeAt,
   ...props
 }: ModalProps) {
@@ -44,26 +49,31 @@ export function Modal({
     return () => wide.removeEventListener('change', closeOnResize)
   }, [open, closeAt, onOpenChange])
 
+  const drawer = variant === 'drawer'
+  const { Root, Portal, Backdrop, Popup, Title, Close } = drawer ? Drawer : Dialog
+  const popup = (
+    <Popup
+      data-slot={variant ?? 'dialog'}
+      className={clsx(styles.modal, drawer && styles.drawer, className)}
+      {...props}
+    >
+      <div className={hideHeader ? styles.srOnly : styles.modalHeader}>
+        <Title>{title}</Title>
+        {!hideHeader && (
+          <Close render={<Button size="icon" variant="ghost" />} aria-label={closeLabel}>
+            <X />
+          </Close>
+        )}
+      </div>
+      {children}
+    </Popup>
+  )
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className={styles.backdrop} />
-        <Dialog.Popup
-          data-slot={variant ?? 'dialog'}
-          className={clsx(styles.modal, variant === 'drawer' && styles.drawer, className)}
-          {...props}
-        >
-          <div className={hideHeader ? styles.srOnly : styles.modalHeader}>
-            <Dialog.Title>{title}</Dialog.Title>
-            {!hideHeader && (
-              <Dialog.Close render={<Button size="icon" variant="ghost" />} aria-label={closeLabel}>
-                <X />
-              </Dialog.Close>
-            )}
-          </div>
-          {children}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <Root open={open} onOpenChange={onOpenChange} {...(drawer && { swipeDirection: drawerSide })}>
+      <Portal>
+        <Backdrop className={clsx(styles.backdrop, drawer && styles.drawerBackdrop, backdropClassName)} />
+        {drawer ? <Drawer.Viewport className={styles.drawerViewport}>{popup}</Drawer.Viewport> : popup}
+      </Portal>
+    </Root>
   )
 }

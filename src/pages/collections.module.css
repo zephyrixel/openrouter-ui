@@ -70,7 +70,9 @@
   border-top: 1px solid var(--oru-line);
 }
 @media (max-width: 767px) {
-  .collections,
+  .collections {
+    padding: var(--oru-space-8) var(--oru-space-6) var(--oru-space-12);
+  }
   .collection-detail {
     padding-block: var(--oru-space-6) var(--oru-space-12);
   }
@@ -79,10 +81,7 @@
     font-size: var(--oru-font-title);
   }
   .collection-grid > a {
-    padding: var(--oru-space-4-5);
-  }
-  .collections .collection-grid {
-    gap: var(--oru-space-4);
+    min-height: 208px;
   }
 }
 

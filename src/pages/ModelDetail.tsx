@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import layout from '../styles/layout.module.css'
 import pages from '../styles/pages.module.css'
 import { CopyButton } from '../components/CopyButton'
-import {useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {Link,useParams} from 'react-router'
 import {Activity,AppWindow,ChartColumn,ChevronDown,CircleHelp,CodeXml,Coins,Compass,GitCompareArrows,Layers,MessageSquare,Timer,Trophy} from 'lucide-react'
 import {Action,Button,Choices,Modal,Sections} from '../ui'
@@ -22,21 +22,34 @@ const cutoffFormat=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric'
 function Intro({model:m}:{model:Model}){
  const [open,setOpen]=useState(false)
  const [expanded,setExpanded]=useState(false)
+ const heading=useRef<HTMLHeadingElement>(null)
+ const [pastTitle,setPastTitle]=useState(false)
+ useEffect(()=>{
+   const observer=new IntersectionObserver(([entry])=>{
+     setPastTitle(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0)
+   })
+   if(heading.current) observer.observe(heading.current)
+   return ()=>observer.disconnect()
+ },[])
  const metrics=[
  {name:'Modalities',value:<Formats model={m}/>},
  {name:'In / out price',value:<>{pricePair(m)} {m.prompt>0&&<small className={layout.muted}>per 1M</small>}</>},
  {name:'Context',value:lengthLabel(m.context)},{name:'Released',value:released(m)},
  {name:'Knowledge cutoff',value:cutoffs[m.id]?cutoffFormat.format(new Date(cutoffs[m.id])):'—'}
  ]
- return <section className={pages.modelIntro}>
+ return <>
+ <Link to="#main" className={pages.modelReturn} data-visible={pastTitle} aria-label={'Back to '+m.name}>
+   <Brand name={owner(m)} size={20}/><span className={layout.truncate}>{m.name}</span>
+ </Link>
+ <section className={pages.modelIntro}>
  <div className={clsx(layout.spread, pages.detailBar)}>
  <div className={layout.stack}>
- <h1 className={layout.row}><Brand name={owner(m)} size={28}/>{m.name}</h1>
+ <h1 ref={heading} className={layout.row}><Brand name={owner(m)} size={28}/>{m.name}</h1>
  <div className={clsx(layout.row, pages.modelId)}><span className={layout.muted}><Link to={ownerPath(m)}>{owner(m)}</Link>/{m.id.split('/')[1]}</span><CopyButton value={m.id}/><PinButton model={m}/></div>
  </div>
- <div className={clsx(layout.line,pages.detailActions)}><Action as={Link} to={compareLink([m])}><GitCompareArrows/>Compare</Action>
+ <div className={clsx(layout.line,layout.mobileActions,pages.detailActions)}><Action as={Link} to={compareLink([m])}><GitCompareArrows/>Compare</Action>
  <Button onClick={()=>setOpen(true)}><CodeXml/>API</Button>
- <Action as={Link} variant="primary" to={'/chat?models='+m.id}><MessageSquare/>Try this model</Action>
+ <Action as={Link} variant="primary" to={'/chat?models='+m.id} aria-label="Try this model"><MessageSquare/><span>Try<span className={layout.desktop}> this model</span></span></Action>
  </div>
  </div>
  <div className={pages.detailDescription}>
@@ -48,6 +61,7 @@ function Intro({model:m}:{model:Model}){
  <dl className={pages.detailMetrics}>{metrics.map(metric=><div className={clsx(layout.panel, layout.stack, layout.g4)} key={metric.name}><dt>{metric.name}</dt><dd>{metric.value}</dd></div>)}</dl>
  <Modal open={open} onOpenChange={setOpen} title="API"><div className={layout.pad}><RequestExample model={m}/></div></Modal>
  </section>
+ </>
 }
 function ProviderMetrics({model:m}:{model:Model}){
  const [level,setLevel]=useState('P50')

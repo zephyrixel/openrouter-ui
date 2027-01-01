@@ -591,8 +591,19 @@
   .modal:is([data-starting-style], [data-ending-style]) {
     opacity: 0;
   }
+  .drawer-viewport {
+    position: fixed;
+    z-index: var(--oru-z-dialog);
+    inset: 0;
+    pointer-events: none;
+  }
+  .drawer-backdrop {
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  }
   .modal.drawer {
-    transform: none;
+    pointer-events: auto;
+    /* Base UI writes an inline transform while dragging. A separate translate would double the movement. */
+    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     left: 0;
     top: 0;
     width: min(320px, 93vw);
@@ -600,6 +611,11 @@
     max-height: none;
     border-radius: 0;
     background: var(--oru-surface);
+  }
+  .modal.drawer[data-swipe-direction='right'] {
+    --oru-drawer-exit: 100%;
+    left: auto;
+    right: 0;
   }
   .modal.drawer .modal-header {
     position: sticky;
@@ -766,17 +782,26 @@
     .modal:not(.drawer):is([data-starting-style], [data-ending-style]) {
       scale: 0.98;
     }
-    .modal.drawer {
-      transition:
-        translate var(--oru-duration-reveal) var(--oru-ease-out),
-        opacity var(--oru-duration-quick);
-    }
-    .drawer:is([data-starting-style], [data-ending-style]) {
-      translate: var(--oru-drawer-exit, -100%) 0;
-    }
     :is(.tip, .menu-popup, .select-menu, .modal, .backdrop)[data-ending-style] {
       transition-duration: var(--oru-duration-quick);
       transition-timing-function: var(--oru-ease);
+    }
+    .drawer-backdrop,
+    .modal.drawer {
+      transition: opacity var(--oru-duration-drawer) var(--oru-ease-drawer);
+    }
+    .modal.drawer {
+      transition-property: transform;
+    }
+    .modal.drawer:is([data-starting-style], [data-ending-style]) {
+      opacity: 1;
+      transform: translateX(var(--oru-drawer-exit, -100%));
+    }
+    .modal.drawer[data-swipe-dismiss] {
+      transition-duration: calc(var(--oru-duration-drawer) * var(--drawer-swipe-strength, 1));
+    }
+    :is(.drawer-backdrop, .modal.drawer)[data-swiping] {
+      transition: none;
     }
   }
 }

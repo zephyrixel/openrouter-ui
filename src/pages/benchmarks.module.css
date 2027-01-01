@@ -80,7 +80,10 @@
 }
 @media (max-width: 767px) {
   .benchmark-page {
-    padding-block: var(--oru-space-6) 60px;
+    padding: var(--oru-space-12) var(--oru-space-6) 60px;
+  }
+  .benchmark-page .api-link {
+    width: 100%;
   }
   .benchmark-page [data-slot='chips'] {
     gap: var(--oru-space-1-5);

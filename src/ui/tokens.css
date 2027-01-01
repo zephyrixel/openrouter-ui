@@ -102,6 +102,8 @@
   --oru-duration-quick: 150ms;
   --oru-duration-normal: 200ms;
   --oru-duration-reveal: 250ms;
+  --oru-duration-drawer: 400ms;
+  --oru-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --oru-duration-pulse: 1.2s;
   --oru-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --oru-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
