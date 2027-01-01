@@ -1,0 +1,104 @@
+[
+  {
+    "href": "/blog/announcements/batch-api-update/",
+    "date": "December 21, 2026",
+    "title": "Scaling Batch API: reliable and half-price inference at scale",
+    "pic": "/blog/batch-api-update.webp"
+  },
+  {
+    "href": "/blog/announcements/openrouter-is-joining-stripe/",
+    "date": "Aug 19, 2026",
+    "title": "OpenRouter is Joining Stripe",
+    "pic": "/blog/openrouter-is-joining-stripe.webp"
+  },
+  {
+    "href": "/blog/announcements/fusion-beats-frontier/",
+    "date": "Jun 12, 2026",
+    "title": "Surpassing Frontier Performance with Fusion",
+    "pic": "/blog/fusion-beats-frontier.webp"
+  },
+  {
+    "href": "/blog/announcements/securing-the-inference-supply-chain/",
+    "date": "December 21, 2026",
+    "title": "Securing the inference supply chain: how OpenRouter tests and audits providers",
+    "pic": "/blog/securing-the-inference-supply-ch.webp"
+  },
+  {
+    "href": "/blog/announcements/provider-canary-testing/",
+    "date": "December 21, 2026",
+    "title": "Provider canary testing",
+    "pic": "/blog/provider-canary-testing.webp"
+  },
+  {
+    "href": "/blog/announcements/provider-security-transparency/",
+    "date": "December 21, 2026",
+    "title": "Provider security transparency on OpenRouter",
+    "pic": "/blog/provider-security-transparency.webp"
+  },
+  {
+    "href": "/blog/announcements/tee-encrypted-inference/",
+    "date": "December 21, 2026",
+    "title": "Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts",
+    "pic": "/blog/tee-encrypted-inference.webp"
+  },
+  {
+    "href": "/blog/announcements/verified-zdr/",
+    "date": "December 21, 2026",
+    "title": "Introducing Verified ZDR",
+    "pic": "/blog/verified-zdr.webp"
+  },
+  {
+    "href": "/blog/announcements/decisions-api-v1/",
+    "date": "December 15, 2026",
+    "title": "Decisions API v1: Decisions and Extractions, one endpoint",
+    "pic": "/blog/decisions-api-v1.webp"
+  },
+  {
+    "href": "/blog/insights/what-are-claude-skills/",
+    "date": "December 9, 2026",
+    "title": "What Are Claude Skills, and How Do They Work?",
+    "pic": "/blog/what-are-claude-skills.webp"
+  },
+  {
+    "href": "/blog/insights/ai-video-generation-api-pricing/",
+    "date": "December 7, 2026",
+    "title": "AI Video Generation API Pricing per Second: 28 Models Compared",
+    "pic": "/blog/ai-video-generation-api-pricing.webp"
+  },
+  {
+    "href": "/blog/insights/deepseek-vs-claude/",
+    "date": "December 7, 2026",
+    "title": "DeepSeek vs Claude: Price, Quality and Real Usage Compared",
+    "pic": "/blog/deepseek-vs-claude.webp"
+  },
+  {
+    "href": "/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/",
+    "date": "October 7, 2026",
+    "title": "How an AI Sales Agent Saved Our Sales Team 600 Hours a Month",
+    "pic": "/blog/how-an-ai-sales-agent-saved-our-.webp"
+  },
+  {
+    "href": "/blog/case-studies/descript-case-study/",
+    "date": "September 15, 2026",
+    "title": "Case Study: How Descript Took New Models Off the Engineering Queue",
+    "pic": "/blog/descript-case-study.webp"
+  },
+  {
+    "href": "/blog/tutorials/ai-2d-game-generator-nano-banana-3/",
+    "date": "December 14, 2026",
+    "title": "How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP",
+    "pic": "/blog/ai-2d-game-generator-nano-banana.webp"
+  },
+  {
+    "href": "/blog/tutorials/multi-model-landing-page-mcp/",
+    "date": "December 10, 2026",
+    "title": "Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages",
+    "pic": "/blog/multi-model-landing-page-mcp.webp"
+  },
+  {
+    "href": "/blog/tutorials/subagents/",
+    "date": "December 9, 2026",
+    "title": "Subagents: How They Work and When They Save Money",
+    "pic": "/blog/subagents.webp"
+  }
+]

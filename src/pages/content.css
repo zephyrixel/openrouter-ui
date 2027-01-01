@@ -1,0 +1,69 @@
+.pricing-page{padding-block:64px 88px}
+.pricing-page header{align-items:center;text-align:center;padding-bottom:64px}
+.pricing-page h1,.about-page h1{font-size:48px;line-height:1.1;letter-spacing:-.04em;font-weight:700}
+.pricing-page header p,.about-page p{font-size:16px;line-height:1.7;color:var(--muted)}
+.pricing-page header .row{margin-top:8px}
+.plan-picker{display:none}
+.price-table{border-radius:12px;margin-bottom:16px}
+.price-table table{white-space:normal;table-layout:fixed}
+.price-table th,.price-table td{padding:16px 20px;text-align:left;overflow-wrap:anywhere;border-right:1px solid var(--line)}
+.price-table th:last-child,.price-table td:last-child{border-right:0}
+.price-table th:first-child{width:27%}
+.price-table thead th{font-size:18px;font-weight:600;color:var(--text);height:72px}
+.price-table tbody th{background:none;color:var(--text)}
+.price-table tbody th a:hover{color:var(--accent)}
+.price-table tbody th svg{width:13px;color:var(--quiet)}
+.plan-details{margin:64px auto 0;max-width:800px}
+.plan-details h2{font-size:28px;margin-top:32px}
+.plan-details .section-panel p,.docs-page .section-panel p{color:var(--muted);padding:12px 8px}
+.about-page{max-width:1120px}
+.about-page section{padding-block:72px}
+.about-page section+section{border-top:1px solid var(--line)}
+.about-page h2,.docs-page h1{font-size:32px;font-weight:700}
+.about-intro{align-items:center;text-align:center;gap:24px}
+.about-intro p{max-width:740px;line-height:1.7;font-size:18px}
+[data-theme=dark] .about-intro img{filter:invert(1)}
+.about-intro dl{width:100%;margin-top:40px}
+.about-intro dl>div{flex-direction:column-reverse}
+.about-intro dd{font-size:40px;font-weight:650;letter-spacing:-.04em}
+.about-intro dt{color:var(--muted)}
+.about-page article svg{width:24px;height:24px}
+.about-page section:last-child{align-items:center;text-align:center}
+.blog-page{padding-block:56px 96px;max-width:1152px}
+.blog-page h1{font-size:40px;font-weight:700}
+.blog-page>.tabs{margin-block:28px 40px}
+.blog-feed{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:40px;margin-bottom:64px}
+.post:hover h2{text-decoration:underline;text-underline-offset:4px}
+.post img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.post h2{font-size:20px;font-weight:600;line-height:1.35}
+.post.featured h2{font-size:32px}
+.post p{font-size:16px;color:var(--muted)}
+.blog-page>.grid{margin-block:32px;gap:36px 24px}
+.blog-page>.btn{display:flex;margin:auto}
+.docs-page .chapter-content{max-width:800px;font-size:16px}
+.docs-page .chapter-title h2{font-size:20px}
+@media(max-width:900px){
+ .price-table :is(td,th){padding-inline:12px}
+ .blog-feed{gap:22px}
+ .post h2{font-size:16px}
+ .post.featured h2{font-size:24px}
+}
+@media(max-width:767px){
+ .pricing-page,.blog-page{padding-block:32px 48px}
+ .pricing-page header{padding-bottom:24px}
+ .pricing-page header .btn{padding-inline:16px}
+ .pricing-page h1,.about-page h1,.blog-page h1{font-size:32px}
+ .plan-picker{display:block;margin-bottom:16px}
+ .plan-picker .segmented{width:100%}
+ .plan-picker button{padding-inline:5px;flex:1;font-size:12px}
+ .price-table th:first-child{width:55%}
+ .price-table [data-current=false]{display:none}
+ .price-table :is(th,td){padding-block:12px}
+ .price-table thead th{height:48px}
+ .about-page section{padding-block:40px}
+ .about-intro dl{--cols:2;margin-top:8px}
+ .about-intro dd{font-size:32px}
+ .about-page h2{font-size:26px}
+ .blog-feed{display:flex;flex-direction:column;margin-bottom:28px}
+ .blog-page>.tabs{margin:16px 0 22px}
+}

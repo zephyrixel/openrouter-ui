@@ -1,0 +1,74 @@
+.catalog{display:grid;grid-template-columns:264px minmax(0,1fr);align-items:start;min-height:calc(100dvh - var(--top))}
+.filter-sidebar{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow:auto;scrollbar-width:thin;background:var(--surface);border-right:1px solid var(--line);padding:12px 20px 12px 24px}
+.filter-sidebar .section-panel>div,.drawer .section-panel>div{padding-bottom:8px;margin-top:-2px}
+.choices-scroll{max-height:280px;overflow:auto;scrollbar-width:thin}
+.filter-sidebar .field,.drawer .field{width:100%;margin-bottom:6px}
+.catalog-main{padding:0 var(--gutter);min-width:0;width:100%}
+.catalog-header,.catalog-tabs{background:var(--bg);position:sticky;top:var(--top);z-index:15}
+.catalog-header{padding:12px 0 16px}
+.catalog-tabs{top:calc(var(--top) + 108px);padding-bottom:8px;z-index:14}
+.catalog-title{height:32px;margin-bottom:16px}
+.catalog-title .inline-mark{border-radius:50%}
+.tools{display:flex;gap:8px;min-width:0}
+.tools .field{flex:1;min-width:90px}
+.tools .order-select{width:236px}
+.tools .variant-select{width:160px}
+.catalog-results{--sticky-tools:159px;padding:12px 2px 36px}
+.catalog-note{text-align:center;margin:20px auto}
+.result-count{margin:-8px 0 8px}
+.model-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 20px;transition:border-color .15s,box-shadow .15s}
+.model-card:hover{border-color:var(--strong-line);box-shadow:0 2px 6px #00000009}
+.model-card .title-line{gap:6px;flex:1;min-width:0}
+.model-card .model-name{font-weight:600;font-size:16px;line-height:1.35;min-width:0}
+.model-card .model-name::after{position:absolute;inset:0;content:'';border-radius:8px}
+.model-card .model-name:hover{text-decoration:underline}
+.model-name .row{gap:6px}
+.model-card :is(button,.category-tags a,.metadata a,.format){position:relative}
+.model-card .btn.icon{width:20px;height:20px}
+.model-card .btn.icon svg,.usage svg{width:14px;height:14px}
+.usage{flex:none;gap:4px}
+.formats{flex:none}
+.formats>svg{width:12px;color:var(--muted)}
+.format{display:grid;place-items:center;width:20px;height:20px;color:var(--blue);background:color-mix(in srgb,currentColor 12%,transparent);border-radius:6px}
+.format svg{width:13px;height:13px}
+.format-file,.format-decisions,.format-image{color:var(--green)}
+.format-video{color:#e44740}
+.format-audio,.format-speech,.format-transcription{color:#e08c17}
+.category-tags{gap:6px}
+.dots{display:flex;padding-left:2px}
+.dots i{width:6px;height:6px;background:#4682b4;border-radius:50%;margin-left:-2px}
+.dots i:nth-child(2){background:tomato}.dots i:nth-child(3){background:#f19339}
+.description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.625;overflow-wrap:anywhere}
+.metadata{display:flex;align-items:center;flex-wrap:wrap;color:var(--muted);gap:0 16px}
+.metadata a:hover{color:var(--accent);text-decoration:underline}
+.model-table td:first-child{max-width:360px}
+.pagination{justify-content:center;padding:24px 0}
+.drawer-bottom{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px}
+.drawer-bottom .btn{width:100%}
+@media(max-width:1220px){
+ .tools .order-select{width:165px}.tools .variant-select{width:140px}
+ .tools .pin-filter span,.tools .segmented button>span{display:none}
+ .tools .pin-filter,.tools .segmented button{padding-inline:8px}
+}
+@media(min-width:768px) and (max-width:1000px){
+ .tools .order-select,.tools .variant-select{width:40px;padding:0;justify-content:center}
+ .tools .select-trigger>span,.tools .select-trigger>svg:last-child{display:none}
+ .model-card .formats,.model-card .usage{display:none}
+}
+@media(max-width:767px){
+ .catalog{grid-template-columns:minmax(0,1fr)}
+ .catalog-title .btn{padding:0 7px;font-size:12px}
+ .catalog-title .inline-mark{display:none}
+ .tools{gap:5px}
+ .tools .select-trigger{width:29px;padding:0;justify-content:center;flex:none}
+ .tools .select-trigger>span,.tools .select-trigger>svg:last-child{display:none}
+ .tools .field{padding:0 7px;gap:5px;min-width:0}
+ .tools .pin-filter,.tools .segmented button{padding:0 6px;height:30px}
+ .tabs button{padding-inline:12px}
+ .model-card{padding:13px;gap:10px}
+ .model-card .formats,.model-card .usage{display:none}
+ .model-card .model-name{font-size:14px;flex:1}
+ .category-tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .metadata{font-size:12px;gap:2px 12px}
+ .pagination{gap:2px}.pagination .btn.md{padding:0 7px}
+}

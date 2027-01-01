@@ -1,0 +1,1933 @@
+[
+  {
+    "name": "AI21",
+    "slug": "ai21",
+    "location": "IL",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "AionLabs",
+    "slug": "aion-labs",
+    "location": "PL",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1300000,
+      "monthly": 34700000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "AkashML",
+    "slug": "akashml",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 12600000,
+      "monthly": 649900000,
+      "modelCount": 12
+    }
+  },
+  {
+    "name": "Alchemy",
+    "slug": "alchemy",
+    "location": "—",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 196400000,
+      "monthly": 1300000000000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Alibaba",
+    "slug": "alibaba",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 291900000,
+      "monthly": 12600000000000,
+      "modelCount": 57
+    }
+  },
+  {
+    "name": "Amazon Bedrock",
+    "slug": "amazon-bedrock",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 549100000,
+      "monthly": 24500000000000,
+      "modelCount": 67
+    }
+  },
+  {
+    "name": "Amazon Nova",
+    "slug": "amazon-nova",
+    "location": "US",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "Ambient",
+    "slug": "ambient",
+    "location": "US",
+    "terms": false,
+    "privacy": false,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 16500000,
+      "monthly": 740200000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "Ant Digital",
+    "slug": "antdigital",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 866000000000,
+      "monthly": 558800000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Anthropic",
+    "slug": "anthropic",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 558500000,
+      "monthly": 19500000000000,
+      "modelCount": 19
+    }
+  },
+  {
+    "name": "Anyscale",
+    "slug": "anyscale",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 394300000,
+      "monthly": 3800000000000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Arcee AI",
+    "slug": "arcee-ai",
+    "location": "US",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "AssemblyAI",
+    "slug": "assemblyai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 8500,
+      "monthly": 1300000000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "AtlasCloud",
+    "slug": "atlas-cloud",
+    "location": "US",
+    "terms": false,
+    "privacy": true
+  },
+  {
+    "name": "Avian",
+    "slug": "avian",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Azure",
+    "slug": "azure",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 565000000,
+      "monthly": 14400000000000,
+      "modelCount": 92
+    }
+  },
+  {
+    "name": "Baidu",
+    "slug": "baidu",
+    "location": "CN",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 1500000000000,
+      "monthly": 9700000000000,
+      "modelCount": 12
+    }
+  },
+  {
+    "name": "BaseTen",
+    "slug": "baseten",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 128500000,
+      "monthly": 5300000000000,
+      "modelCount": 21
+    }
+  },
+  {
+    "name": "Black Forest Labs",
+    "slug": "black-forest-labs",
+    "location": "DE",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 410900000000,
+      "monthly": 12500000,
+      "modelCount": 11
+    }
+  },
+  {
+    "name": "Celeris",
+    "slug": "celeris",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 8500000,
+      "monthly": 34400000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Cerebras",
+    "slug": "cerebras",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 2500000,
+      "monthly": 125100000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "Chutes",
+    "slug": "chutes",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 16300000,
+      "monthly": 546400000,
+      "modelCount": 20
+    }
+  },
+  {
+    "name": "Cirrascale",
+    "slug": "cirrascale",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Clarifai",
+    "slug": "clarifai",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Claude Platform on AWS",
+    "slug": "claude-on-aws",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 556300000,
+      "monthly": 21500000000000,
+      "modelCount": 13
+    }
+  },
+  {
+    "name": "Cloudflare",
+    "slug": "cloudflare",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1000000000000,
+      "monthly": 21700000000000,
+      "modelCount": 14
+    }
+  },
+  {
+    "name": "Cohere",
+    "slug": "cohere",
+    "location": "CA",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1100000000000,
+      "monthly": 33000000000000,
+      "modelCount": 25
+    }
+  },
+  {
+    "name": "Confidential AI",
+    "slug": "confidential-ai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 40000000,
+      "monthly": 313000000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "CoreWeave",
+    "slug": "coreweave",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1200000000000,
+      "monthly": 24500000000000,
+      "modelCount": 25
+    }
+  },
+  {
+    "name": "Cosine",
+    "slug": "cosine",
+    "location": "—",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "Crucible",
+    "slug": "crucible",
+    "location": "—",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "Crusoe",
+    "slug": "crusoe",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 168100000,
+      "monthly": 7000000000000,
+      "modelCount": 10
+    }
+  },
+  {
+    "name": "Darkbloom",
+    "slug": "darkbloom",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 27300000,
+      "monthly": 647100000,
+      "modelCount": 12
+    }
+  },
+  {
+    "name": "Databricks",
+    "slug": "databricks",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Decart",
+    "slug": "decart",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 90000000,
+      "monthly": 2100000000000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Deepgram",
+    "slug": "deepgram",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 115000,
+      "monthly": 5100000000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "DeepInfra",
+    "slug": "deepinfra",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 2500000000000,
+      "monthly": 71900000000000,
+      "modelCount": 104
+    }
+  },
+  {
+    "name": "DeepSeek",
+    "slug": "deepseek",
+    "location": "CN",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Yes",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 497300000,
+      "monthly": 89500000000000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "DekaLLM",
+    "slug": "dekallm",
+    "location": "ID",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 17900000,
+      "monthly": 468800000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "DigitalOcean",
+    "slug": "digitalocean",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 274700000,
+      "monthly": 10500000000000,
+      "modelCount": 16
+    }
+  },
+  {
+    "name": "Doubleword",
+    "slug": "doubleword",
+    "location": "GB",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 640100000,
+      "monthly": 9600000000000,
+      "modelCount": 12
+    }
+  },
+  {
+    "name": "ElevenLabs",
+    "slug": "elevenlabs",
+    "location": "GB",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 23800000000,
+      "monthly": 451400000000,
+      "modelCount": 16
+    }
+  },
+  {
+    "name": "FakeProvider",
+    "slug": "fake-provider",
+    "location": "US",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "Featherless",
+    "slug": "featherless",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 23800000,
+      "monthly": 463000000,
+      "modelCount": 13
+    }
+  },
+  {
+    "name": "Fireworks",
+    "slug": "fireworks",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1900000000000,
+      "monthly": 44600000000000,
+      "modelCount": 19
+    }
+  },
+  {
+    "name": "Fish Audio",
+    "slug": "fish-audio",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 53100000000,
+      "monthly": 779000000000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "Friendli",
+    "slug": "friendli",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 75500000,
+      "monthly": 2000000000000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "GMICloud",
+    "slug": "gmicloud",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Google",
+    "slug": "google-vertex",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1500000000000,
+      "monthly": 55700000000000,
+      "modelCount": 66
+    }
+  },
+  {
+    "name": "Google AI Studio",
+    "slug": "google-ai-studio",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "55 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 305200000,
+      "monthly": 12200000000000,
+      "modelCount": 38
+    }
+  },
+  {
+    "name": "Groq",
+    "slug": "groq",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 10400000,
+      "monthly": 438900000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "HeyGen",
+    "slug": "heygen",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 304600000000,
+      "monthly": 13100000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "Hyperbolic",
+    "slug": "hyperbolic",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 293200000,
+      "monthly": 1900000000000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "Inception",
+    "slug": "inception",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Inceptron",
+    "slug": "inceptron",
+    "location": "SE",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 51900000,
+      "monthly": 1700000000000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "Inferact vLLM",
+    "slug": "inferact-vllm",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 36200000,
+      "monthly": 11100000000000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "InferenceNet",
+    "slug": "inference-net",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 793900000,
+      "monthly": 25400000000000,
+      "modelCount": 12
+    }
+  },
+  {
+    "name": "Infermatic",
+    "slug": "infermatic",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Inflection",
+    "slug": "inflection",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Inworld",
+    "slug": "inworld",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 402300000,
+      "monthly": 3200000000000,
+      "modelCount": 16
+    }
+  },
+  {
+    "name": "Io Net",
+    "slug": "io-net",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 10000000,
+      "monthly": 470500000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Ionstream",
+    "slug": "ionstream",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 217800000,
+      "monthly": 4300000000000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Juice",
+    "slug": "juice",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 11300000000,
+      "monthly": 434600000000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Krea",
+    "slug": "krea",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 12000000000,
+      "monthly": 2000000000000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "KT",
+    "slug": "kt",
+    "location": "KR",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 42000000,
+      "monthly": 937500000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "LangChain",
+    "slug": "langchain",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 4200000,
+      "monthly": 200600000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Liquid",
+    "slug": "liquid",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Yes",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 40300000,
+      "monthly": 2600000000000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "Makora",
+    "slug": "makora",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 46000000,
+      "monthly": 3800000000000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "Mancer 2",
+    "slug": "mancer",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Mara",
+    "slug": "mara",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Meta",
+    "slug": "meta",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 241200000,
+      "monthly": 34400000000000,
+      "modelCount": 11
+    }
+  },
+  {
+    "name": "Minimax",
+    "slug": "minimax",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 1200000000000,
+      "monthly": 22400000000000,
+      "modelCount": 10
+    }
+  },
+  {
+    "name": "Mistral",
+    "slug": "mistral",
+    "location": "FR",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 997800000,
+      "monthly": 11600000000000,
+      "modelCount": 26
+    }
+  },
+  {
+    "name": "Modal",
+    "slug": "modal",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 519900000,
+      "monthly": 10400000000000,
+      "modelCount": 17
+    }
+  },
+  {
+    "name": "ModelRun",
+    "slug": "modelrun",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 1100000000000,
+      "monthly": 19900000000000,
+      "modelCount": 7
+    }
+  },
+  {
+    "name": "Modular",
+    "slug": "modular",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Moonshot AI",
+    "slug": "moonshotai",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 183000000,
+      "monthly": 3800000000000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Morph",
+    "slug": "morph",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1700000000000,
+      "monthly": 45800000000000,
+      "modelCount": 13
+    }
+  },
+  {
+    "name": "Near AI",
+    "slug": "near-ai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 18400000,
+      "monthly": 734700000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Nebius",
+    "slug": "nebius",
+    "location": "NL",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 82700000000,
+      "monthly": 6600000000000,
+      "modelCount": 16
+    }
+  },
+  {
+    "name": "Nex AGI",
+    "slug": "nex-agi",
+    "location": "CN",
+    "terms": false,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": false,
+      "provisional": true,
+      "daily": 22100000,
+      "monthly": 573100000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "NextBit",
+    "slug": "nextbit",
+    "location": "ES",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 26100000,
+      "monthly": 1000000000000,
+      "modelCount": 9
+    }
+  },
+  {
+    "name": "Novita",
+    "slug": "novita",
+    "location": "CN",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Nscale",
+    "slug": "nscale",
+    "location": "GB",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Nvidia",
+    "slug": "nvidia",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Yes",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 660100000,
+      "monthly": 27400000000000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "Ollama",
+    "slug": "ollama",
+    "location": "—",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "OpenAI",
+    "slug": "openai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 1700000000000,
+      "monthly": 60300000000000,
+      "modelCount": 61
+    }
+  },
+  {
+    "name": "OpenInference",
+    "slug": "open-inference",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 115300000,
+      "monthly": 363300000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Ornn",
+    "slug": "ornn",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Parallel",
+    "slug": "parallel",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 158900000000,
+      "monthly": 2600000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Parasail",
+    "slug": "parasail",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 1100000000000,
+      "monthly": 13600000000000,
+      "modelCount": 44
+    }
+  },
+  {
+    "name": "Pareto Inference",
+    "slug": "pareto-inference",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 564900000,
+      "monthly": 14000000000000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "ParetoAlpha",
+    "slug": "pareto-alpha",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Particle AI",
+    "slug": "particle-ai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 726800000,
+      "monthly": 26700000000000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "Pearl Research",
+    "slug": "pearl-research",
+    "location": "IL",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 495100000,
+      "monthly": 16500000000000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "Perceptron",
+    "slug": "perceptron",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 18400000000,
+      "monthly": 917100000000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Perplexity",
+    "slug": "perplexity",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 610500000,
+      "monthly": 10700000000000,
+      "modelCount": 14
+    }
+  },
+  {
+    "name": "Phala",
+    "slug": "phala",
+    "location": "US",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Poolside",
+    "slug": "poolside",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "PrimaLabs",
+    "slug": "primalabs",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 248200000,
+      "monthly": 2700000000000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "PrimeIntellect",
+    "slug": "primeintellect",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 632600000,
+      "monthly": 12600000000000,
+      "modelCount": 29
+    }
+  },
+  {
+    "name": "Quiver",
+    "slug": "quiver",
+    "location": "—",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "Recraft",
+    "slug": "recraft",
+    "location": "GB",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "1 day retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 562200000000,
+      "monthly": 16200000,
+      "modelCount": 18
+    }
+  },
+  {
+    "name": "Recursive",
+    "slug": "recursive",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 59000000,
+      "monthly": 1500000000000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Reflection",
+    "slug": "reflection",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 324500000000,
+      "monthly": 29800000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Reka",
+    "slug": "reka",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 240900000,
+      "monthly": 4400000000000,
+      "modelCount": 13
+    }
+  },
+  {
+    "name": "Relace",
+    "slug": "relace",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 266200000,
+      "monthly": 43900000000000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "Respan",
+    "slug": "respan",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 2300000,
+      "monthly": 99600000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "River",
+    "slug": "river",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 191100000,
+      "monthly": 13000000000000,
+      "modelCount": 9
+    }
+  },
+  {
+    "name": "Runway",
+    "slug": "runway",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 0,
+      "monthly": 0,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Sail Research",
+    "slug": "sail-research",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 778200000,
+      "monthly": 22600000000000,
+      "modelCount": 8
+    }
+  },
+  {
+    "name": "Sakana AI",
+    "slug": "sakana",
+    "location": "JP",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 38200000000,
+      "monthly": 4300000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "SambaNova",
+    "slug": "sambanova",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 518000000000,
+      "monthly": 16000000,
+      "modelCount": 4
+    }
+  },
+  {
+    "name": "ScaleDown",
+    "slug": "scaledown",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 47200000,
+      "monthly": 2300000000000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Seed",
+    "slug": "seed",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": false,
+      "provisional": false,
+      "daily": 4800000,
+      "monthly": 88700000,
+      "modelCount": 18
+    }
+  },
+  {
+    "name": "SiliconFlow",
+    "slug": "siliconflow",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 107400000,
+      "monthly": 2700000000000,
+      "modelCount": 38
+    }
+  },
+  {
+    "name": "Sourceful",
+    "slug": "sourceful",
+    "location": "GB",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 23100000000,
+      "monthly": 455200000000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "Speechify",
+    "slug": "speechify",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 340900,
+      "monthly": 28700000000,
+      "modelCount": 1
+    }
+  },
+  {
+    "name": "Stealth",
+    "slug": "stealth",
+    "location": "—",
+    "terms": true,
+    "privacy": false
+  },
+  {
+    "name": "StepFun",
+    "slug": "stepfun",
+    "location": "CN",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 297300000,
+      "monthly": 6100000000000,
+      "modelCount": 6
+    }
+  },
+  {
+    "name": "StreamLake",
+    "slug": "streamlake",
+    "location": "CN",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 42500000,
+      "monthly": 3300000000000,
+      "modelCount": 12
+    }
+  },
+  {
+    "name": "Subquadratic",
+    "slug": "subquadratic",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": true,
+      "provisional": true,
+      "daily": 32800000,
+      "monthly": 414300000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Switchpoint",
+    "slug": "switchpoint",
+    "location": "US",
+    "terms": false,
+    "privacy": false
+  },
+  {
+    "name": "Tencent",
+    "slug": "tencent",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 2900000000000,
+      "monthly": 50300000000000,
+      "modelCount": 7
+    }
+  },
+  {
+    "name": "Tenstorrent",
+    "slug": "tenstorrent",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": false,
+      "provisional": false,
+      "daily": 15100000,
+      "monthly": 1300000000000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Thinking Machines",
+    "slug": "thinkingmachines",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "Unknown",
+      "retention": "Unknown",
+      "byok": false,
+      "provisional": true,
+      "daily": 28900000,
+      "monthly": 229300000,
+      "modelCount": 2
+    }
+  },
+  {
+    "name": "Tinfoil",
+    "slug": "tinfoil",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 16200000,
+      "monthly": 169900000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Together",
+    "slug": "together",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 3200000000000,
+      "monthly": 41900000000000,
+      "modelCount": 22
+    }
+  },
+  {
+    "name": "TypeSafe",
+    "slug": "typesafe",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 970400000,
+      "monthly": 29300000000000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "Unbiased",
+    "slug": "unbiased",
+    "location": "—",
+    "terms": true,
+    "privacy": true
+  },
+  {
+    "name": "Upstage",
+    "slug": "upstage",
+    "location": "KR",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 1200000000000,
+      "monthly": 19300000000000,
+      "modelCount": 5
+    }
+  },
+  {
+    "name": "Venice",
+    "slug": "venice",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 43900000,
+      "monthly": 1900000000000,
+      "modelCount": 7
+    }
+  },
+  {
+    "name": "VoyageAI by MongoDB",
+    "slug": "voyageai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 11300000,
+      "monthly": 553900000,
+      "modelCount": 9
+    }
+  },
+  {
+    "name": "Wafer",
+    "slug": "wafer",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Zero retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 835600000,
+      "monthly": 25700000000000,
+      "modelCount": 14
+    }
+  },
+  {
+    "name": "xAI",
+    "slug": "xai",
+    "location": "US",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 39200000,
+      "monthly": 1400000000000,
+      "modelCount": 13
+    }
+  },
+  {
+    "name": "Xiaomi",
+    "slug": "xiaomi",
+    "location": "CN",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "30 days retention",
+      "byok": true,
+      "provisional": false,
+      "daily": 235300000,
+      "monthly": 9400000000000,
+      "modelCount": 3
+    }
+  },
+  {
+    "name": "Z.AI",
+    "slug": "z-ai",
+    "location": "SG",
+    "terms": true,
+    "privacy": true,
+    "summary": {
+      "training": "No",
+      "retention": "Retains prompts",
+      "byok": true,
+      "provisional": false,
+      "daily": 73400000,
+      "monthly": 4200000000000,
+      "modelCount": 9
+    }
+  }
+]
