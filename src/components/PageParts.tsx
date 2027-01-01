@@ -1,17 +1,20 @@
+import clsx from 'clsx'
+import layout from '../styles/layout.module.css'
+import pages from '../styles/pages.module.css'
 import {useEffect,useState,type ReactNode} from 'react'
 import {Link,useLocation} from 'react-router'
 import {ChevronRight,ArrowRight,type LucideIcon} from 'lucide-react'
-import {Action,Empty} from '../ui/controls'
+import {Action,Empty} from '../ui'
 import {revealSelection} from '../ui/revealSelection'
 
 export function NotFound({item='Page'}:{item?:string}){
- return <div className="wrap page"><Empty title={item+' not found'}><p>This page is unavailable in the local snapshot.</p><Action to="/models">Browse models <ArrowRight/></Action></Empty></div>
+ return <div className={clsx(layout.wrap, layout.page)}><Empty title={item+' not found'}><p>This page is unavailable in the local snapshot.</p><Action as={Link} to="/models">Browse models <ArrowRight/></Action></Empty></div>
 }
 export function Breadcrumbs({items}:{items:[string,string?][]}){
- return <nav className="row crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{items.map(([label,href])=><span key={label} className="row"><ChevronRight/>{href?<Link to={href}>{label}</Link>:<span aria-current="page">{label}</span>}</span>)}</nav>
+ return <nav className={clsx(layout.row, pages.crumbs)} aria-label="Breadcrumb"><Link to="/">Home</Link>{items.map(([label,href])=><span key={label} className={layout.row}><ChevronRight/>{href?<Link to={href}>{label}</Link>:<span aria-current="page">{label}</span>}</span>)}</nav>
 }
 export function PageHeading({title,description,children}:{title:string;description?:ReactNode;children?:ReactNode}){
- return <div className="spread page-heading"><div className="stack g4"><h1>{title}</h1>{description&&<p className="muted">{description}</p>}</div>{children}</div>
+ return <div className={clsx(layout.spread, pages.pageHeading)}><div className={clsx(layout.stack, layout.g4)}><h1>{title}</h1>{description&&<p className={layout.muted}>{description}</p>}</div>{children}</div>
 }
 
 export type Chapter=[string,LucideIcon]
@@ -38,13 +41,13 @@ export function ChapterLayout({chapters,children}:{chapters:Chapter[];children:R
    window.removeEventListener('resize',update)
  }
  },[chapters,hash])
- return <div className="chapters">
+ return <div data-slot="chapters" className={pages.chapters}>
  <aside><nav aria-label="On this page">{chapters.map(([title,Icon])=>
- <Link key={title} className="row" ref={active===anchor(title)?revealSelection:undefined} aria-current={active===anchor(title)?'location':undefined} to={search+'#'+anchor(title)}><Icon/>{title}</Link>)}</nav></aside>
- <div className="chapter-content">{children}</div>
+ <Link key={title} className={layout.row} ref={active===anchor(title)?revealSelection:undefined} aria-current={active===anchor(title)?'location':undefined} to={search+'#'+anchor(title)}><Icon/>{title}</Link>)}</nav></aside>
+ <div data-slot="chapter-content" className={pages.chapterContent}>{children}</div>
  </div>
 }
 export function ChapterTitle({chapter,description,children}:{chapter:Chapter;description?:ReactNode;children?:ReactNode}){
  const [label,Icon]=chapter
- return <div className="spread chapter-title"><div className="stack g4"><h2 className="row"><Icon/>{label}</h2>{description&&<p className="muted">{description}</p>}</div>{children}</div>
+ return <div data-slot="chapter-title" className={clsx(layout.spread, pages.chapterTitle)}><div className={clsx(layout.stack, layout.g4)}><h2 className={layout.row}><Icon/>{label}</h2>{description&&<p className={layout.muted}>{description}</p>}</div>{children}</div>
 }

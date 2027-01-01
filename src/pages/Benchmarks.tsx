@@ -1,12 +1,14 @@
+import clsx from 'clsx'
+import styles from './benchmarks.module.css'
+import layout from '../styles/layout.module.css'
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowUpRight,Boxes,Brain,CodeXml,FileBox,GitBranch,Image,ScanSearch,SquareTerminal,type LucideIcon} from 'lucide-react'
-import {Action,Choices,Modal} from '../ui/controls'
+import {Action,Choices,Modal} from '../ui'
 import { usePreview } from '../ui/usePreview'
 import {Brand} from '../components/Brand'
 import {models,owner,shortName,hasMode,modelPath,compareLink,sample} from '../data/catalog'
 import {byUsage,frontier,visualModels} from '../data/examples'
-import './benchmarks.css'
 
 type TestCase=[string,string,string?]
 type Suite={name:string;icon:LucideIcon;summary:string;benchmarks:TestCase[]}
@@ -42,33 +44,33 @@ function results(benchmark:TestCase){
 export default function Benchmarks(){
  const [category,setCategory]=useState('All')
  const {selection:selected,show,dialog}=usePreview<TestCase>()
- return <div className="wrap benchmark-page stack">
- <section className="spread">
- <div className="stack g12"><h1>Benchmarks</h1>
+ return <div className={clsx(layout.wrap, styles.benchmarkPage, layout.stack)}>
+ <section className={layout.spread}>
+ <div className={clsx(layout.stack, layout.g12)}><h1>Benchmarks</h1>
  <p>Independent, reproducible measurements of the knobs you can actually set on an OpenRouter request. Explore model choice, routing strategies, and how quality, cost and latency change across different tasks. This local preview uses illustrative evaluation results.</p>
- <div className="line g16 muted"><span>{suites.flatMap(s=>s.benchmarks).length} benchmarks</span><span>1,841,391 task evaluations</span><span>Last run Jan 1, 2027</span></div></div>
- <a className="panel panel-link" href="https://openrouter.ai/docs"><strong className="row"><CodeXml/>Benchmarks API <ArrowUpRight/></strong><span className="muted">Fetch benchmark results and metadata via the API</span></a>
+ <div className={clsx(layout.line, layout.g16, layout.muted)}><span>{suites.flatMap(s=>s.benchmarks).length} benchmarks</span><span>1,841,391 task evaluations</span><span>Last run Jan 1, 2027</span></div></div>
+ <a className={clsx(layout.panel, layout.panelLink, styles.apiLink)} href="https://openrouter.ai/docs"><strong className={layout.row}><CodeXml/>Benchmarks API <ArrowUpRight/></strong><span className={layout.muted}>Fetch benchmark results and metadata via the API</span></a>
  </section>
  <Choices kind="chips" label="Benchmark category" items={['All',...suites.map(s=>s.name)]} value={category} onChange={setCategory}/>
  {suites.filter(s=>category==='All'||s.name===category).map(({name,icon:Icon,summary,benchmarks})=>
- <section className="stack g12 suite" key={name}>
- <div className="stack g4"><h2 className="row"><Icon/>{name}</h2><p className="muted">{summary}</p></div>
- <div className="panel">
- <div className="benchmark-row benchmark-head muted"><span>Benchmark</span><span>Quality</span><span>Value</span><span>Speed</span></div>
+ <section className={clsx(layout.stack, layout.g12, styles.suite)} key={name}>
+ <div className={clsx(layout.stack, layout.g4)}><h2 className={layout.row}><Icon/>{name}</h2><p className={layout.muted}>{summary}</p></div>
+ <div className={clsx(layout.panel,styles.scores)}>
+ <div className={clsx(styles.benchmarkRow, styles.benchmarkHead, layout.muted)}><span>Benchmark</span><span>Quality</span><span>Value</span><span>Speed</span></div>
  {benchmarks.map(test=>{
  const [label,description]=test
  const ranked=results(test)
  const best=[ranked[0],ranked.toSorted((a,b)=>a.cost.localeCompare(b.cost))[0],ranked.toSorted((a,b)=>parseFloat(a.speed)-parseFloat(b.speed))[0]]
- return <button key={label} className="benchmark-row" onClick={()=>show(test)}>
- <span className="stack g4"><strong>{label}</strong><span className="muted">{description}</span><small>{ranked.length} models · Last run Dec 21, 2026</small></span>
- {best.map(({m,quality,cost,speed},i)=><span className="stack g4" key={i}><b>{[quality,cost,speed][i]}</b><span className="row muted"><Brand name={owner(m)} size={18}/><span className="truncate">{shortName(m)}</span></span></span>)}
+ return <button key={label} className={styles.benchmarkRow} onClick={()=>show(test)}>
+ <span className={clsx(layout.stack, layout.g4)}><strong>{label}</strong><span className={layout.muted}>{description}</span><small>{ranked.length} models · Last run Dec 21, 2026</small></span>
+ {best.map(({m,quality,cost,speed},i)=><span className={clsx(layout.stack, layout.g4)} key={i}><b>{[quality,cost,speed][i]}</b><span className={clsx(layout.row, layout.muted)}><Brand name={owner(m)} size={18}/><span className={layout.truncate}>{shortName(m)}</span></span></span>)}
  </button>
  })}
  </div></section>)}
- <Modal title={selected?.[0]??'Benchmark'} {...dialog} className="benchmark-modal">
- {selected&&<div className="pad stack g16"><p>{selected[1]}</p><div className="table-wrap">
+ <Modal title={selected?.[0]??'Benchmark'} {...dialog} className={styles.benchmarkModal}>
+ {selected&&<div className={clsx(layout.pad, layout.stack, layout.g16)}><p>{selected[1]}</p><div className={layout.tableWrap}>
  <table><thead><tr><th>Model</th><th>Quality</th><th>Value</th><th>Speed</th></tr></thead><tbody>
  {results(selected).map(({m,quality,cost,speed})=><tr key={m.id}><td><Link to={modelPath(m)}>{shortName(m)}</Link></td><td>{quality}</td><td>{cost}</td><td>{speed}</td></tr>)}</tbody></table>
- </div><small className="demo">Local evaluation examples</small><Action to={compareLink(candidates(selected).slice(0,3))}>Compare models</Action></div>}</Modal>
+ </div><small className={layout.demo}>Local evaluation examples</small><Action as={Link} to={compareLink(candidates(selected).slice(0,3))}>Compare models</Action></div>}</Modal>
  </div>
 }

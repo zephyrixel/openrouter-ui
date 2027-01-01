@@ -1,0 +1,198 @@
+.hero {
+  height: 700px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--oru-space-10);
+}
+.hero-art,
+.hero-art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-art {
+  z-index: -1;
+  mask-image: linear-gradient(transparent, black 16%, black 75%, transparent 97%);
+}
+.hero-art canvas {
+  mask-image: linear-gradient(90deg, transparent 0%, #0003 15%, #0008 35%, black 70%);
+}
+.hero-glyph {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: 29%;
+  left: calc(68% - 100px);
+  mask: url(/favicon.svg) center/contain no-repeat;
+  background:
+    radial-gradient(#64748b 0.7px, transparent 1px) 0/3px 3px,
+    linear-gradient(145deg, #aeb7c5, #d0d8e2 45%, #8c98aa);
+  opacity: 0.85;
+}
+[data-theme='dark'] .hero-glyph {
+  opacity: 0.6;
+}
+.hero-copy {
+  width: 512px;
+  gap: var(--oru-space-5);
+}
+.hero h1 {
+  font-size: 72px;
+  line-height: 1.1;
+  font-weight: var(--oru-weight-bold);
+  letter-spacing: -0.04em;
+}
+.hero-copy p {
+  font-size: var(--oru-font-lg);
+  line-height: var(--oru-leading-relaxed);
+  color: var(--oru-muted);
+}
+.hero-copy [data-slot='button'][data-size='lg'] {
+  padding-inline: 31px;
+  gap: var(--oru-space-2);
+}
+.hero-copy [data-slot='button'] svg {
+  color: var(--oru-muted);
+}
+.hero-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--oru-space-0-5);
+}
+.hero-stats dt {
+  font-size: var(--oru-font-xs);
+  color: var(--oru-muted);
+  line-height: var(--oru-leading-body);
+  font-weight: var(--oru-weight-medium);
+}
+.hero-stats dd {
+  font-size: var(--oru-font-lg);
+  font-weight: var(--oru-weight-semibold);
+  line-height: var(--oru-leading-tight);
+  letter-spacing: -0.025em;
+}
+.customers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oru-space-6);
+  padding-block: var(--oru-space-20) var(--oru-space-14);
+}
+.customers img {
+  min-width: 0;
+  max-height: 26px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.65);
+  opacity: 0.78;
+}
+[data-theme='dark'] .customers img {
+  filter: brightness(0) invert(1);
+}
+.home-section {
+  padding-block: var(--oru-space-20);
+}
+.home-section + .home-section {
+  border-top: 1px solid var(--oru-line);
+}
+.home-section h2 {
+  font-size: var(--oru-font-5xl);
+  letter-spacing: -0.025em;
+  font-weight: var(--oru-weight-bold);
+}
+.split > div > [data-slot='button'] {
+  align-self: flex-start;
+}
+.home-section .features svg {
+  width: 24px;
+  height: 24px;
+  color: var(--oru-accent);
+}
+.home-section.split {
+  align-items: center;
+  gap: var(--oru-space-16);
+}
+.route-diagram {
+  padding: var(--oru-space-9);
+}
+.route-diagram .route-bar {
+  display: block;
+  height: 12px;
+}
+@media (max-width: 960px) {
+  .hero-glyph {
+    left: calc(82% - 80px);
+    width: 160px;
+  }
+  .hero h1 {
+    font-size: 62px;
+  }
+  .hero-copy {
+    width: 470px;
+  }
+  .home-section.split {
+    gap: var(--oru-space-8);
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+  }
+  .hero-art {
+    position: relative;
+    height: 340px;
+  }
+  .hero-art canvas {
+    mask-image: none;
+  }
+  .hero-glyph {
+    width: 136px;
+    height: 136px;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .hero-inner {
+    height: auto;
+    padding: var(--oru-space-8) var(--oru-gutter) 0;
+  }
+  .hero-copy {
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: var(--oru-font-5xl);
+    letter-spacing: -0.025em;
+  }
+  .hero-copy [data-slot='button'][data-size='lg'] {
+    padding-inline: clamp(var(--oru-space-3), calc(25vw - var(--oru-space-16)), 31px);
+  }
+  .hero-stats {
+    gap: var(--oru-space-3) var(--oru-space-8);
+    flex-wrap: wrap;
+  }
+  .customers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-block: var(--oru-space-7);
+    gap: var(--oru-space-4-5);
+  }
+  .home-section {
+    padding-block: 46px;
+  }
+  .home-section h2 {
+    font-size: var(--oru-font-title-sm);
+  }
+  .route-diagram {
+    padding: var(--oru-space-4);
+  }
+  .route-diagram > div {
+    gap: var(--oru-space-2);
+  }
+}

@@ -1,7 +1,10 @@
+import clsx from 'clsx'
+import layout from '../styles/layout.module.css'
+import pages from '../styles/pages.module.css'
 import { useState } from 'react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { sample } from '../data/catalog'
-import { Choices } from '../ui/controls'
+import { Choices } from '../ui'
 
 const palette = ['#8764ed', '#499fe6', '#50bc9a', '#e8b047', '#fb8267', '#a3acbf']
 const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
@@ -31,9 +34,9 @@ export function TrendChart({
     return point
   })
   return (
-    <figure className="trend stack">
-      <div className="spread">
-        <figcaption className="demo">{title} · demo</figcaption>
+    <figure className={clsx(pages.trend, layout.stack)}>
+      <div className={layout.spread}>
+        <figcaption className={layout.demo}>{title} · demo</figcaption>
         <Choices items={periods} label={title + ' time range'} value={period} onChange={setPeriod} />
       </div>
       <SeriesChart
@@ -59,7 +62,7 @@ export function SeriesChart({ series, data, height, unit, label }: SeriesProps) 
   const [hidden, setHidden] = useState<string[]>([])
   return (
     <>
-      <div className="chart" role="img" aria-label={label}>
+      <div className={pages.chart} role="img" aria-label={label}>
         <ResponsiveContainer
           width="100%"
           height={height}
@@ -67,15 +70,15 @@ export function SeriesChart({ series, data, height, unit, label }: SeriesProps) 
           initialDimension={{ width: 740, height }}
         >
           <AreaChart data={data} margin={{ left: 0, top: 8, right: 10, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="4 3" />
+            <CartesianGrid vertical={false} stroke="var(--oru-line)" strokeDasharray="4 3" />
             <XAxis dataKey="date" tickLine={false} axisLine={false} minTickGap={32} tickMargin={10} />
             <YAxis axisLine={false} tickLine={false} width={50} tickFormatter={(v) => v + unit} />
             <Tooltip
               contentStyle={{
-                background: 'var(--surface)',
-                border: '1px solid var(--line)',
-                borderRadius: 8,
-                boxShadow: 'var(--popup)',
+                background: 'var(--oru-surface)',
+                border: '1px solid var(--oru-line)',
+                borderRadius: 'var(--oru-radius-lg)',
+                boxShadow: 'var(--oru-shadow-popup)',
               }}
             />
             {series.map((name, j) => (
@@ -100,13 +103,13 @@ export function SeriesChart({ series, data, height, unit, label }: SeriesProps) 
         </ResponsiveContainer>
       </div>
       {series.length > 1 && (
-        <div className="line g16 legend">
+        <div className={clsx(layout.line, layout.g16, pages.legend)}>
           {series.map((name, j) => (
             <button
               key={name}
               type="button"
               aria-pressed={!hidden.includes(name)}
-              className="row"
+              className={layout.row}
               onClick={() =>
                 setHidden(
                   hidden.includes(name)
@@ -117,7 +120,7 @@ export function SeriesChart({ series, data, height, unit, label }: SeriesProps) 
                 )
               }
             >
-              <i className="dot" style={{ background: palette[j % palette.length] }} />
+              <i className={layout.dot} style={{ background: palette[j % palette.length] }} />
               {name}
             </button>
           ))}

@@ -1,0 +1,78 @@
+.components-page h1 {
+  font-size: var(--oru-font-4xl);
+}
+.components-page [data-slot='chapter-title'] h2 {
+  font-size: var(--oru-font-2xl);
+}
+.components-page [data-slot='chapter-content'] > section {
+  padding-bottom: var(--oru-space-9);
+  border-bottom: 1px solid var(--oru-line);
+}
+.components-page [data-slot='chapter-content'] > section:last-child {
+  border: 0;
+  padding: 0;
+}
+.components-page [data-slot='chapter-content'] > section + section {
+  margin-top: var(--oru-space-9);
+}
+.swatch {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+}
+.swatch > div:first-child {
+  height: 68px;
+  border-bottom: 1px solid var(--oru-line);
+}
+.swatch > div:last-child {
+  flex-wrap: nowrap;
+  gap: var(--oru-space-1);
+  padding: var(--oru-space-1) var(--oru-space-3);
+}
+/* Four-column tablet layouts can have narrower cards than two-column phones. */
+@container (max-width: 175px) {
+  .swatch code {
+    font-size: var(--oru-font-xs);
+  }
+  .swatch > div:last-child {
+    padding-inline: var(--oru-space-2);
+  }
+}
+/* Keep variable names intact when the copy button no longer fits beside them. */
+@container (max-width: 150px) {
+  .swatch > div:last-child {
+    min-height: var(--oru-touch-target);
+  }
+  .swatch [data-slot='button'] {
+    position: absolute;
+    inset-block-start: var(--oru-space-3);
+    inset-inline-end: var(--oru-space-2);
+    width: var(--oru-touch-target);
+    height: var(--oru-touch-target);
+    background: var(--oru-surface);
+    border-color: var(--oru-line);
+    box-shadow: var(--oru-shadow-sm);
+  }
+  .swatch [data-slot='button']:hover {
+    color: var(--oru-accent);
+  }
+}
+.components-page code {
+  overflow-wrap: anywhere;
+}
+.components-page kbd {
+  display: flex;
+  gap: var(--oru-space-1);
+}
+.components-page kbd svg {
+  width: 12px;
+  height: 12px;
+}
+.components-page :global(#actions) button {
+  text-transform: capitalize;
+}
+@media (max-width: 767px) {
+  .components-page .swatches {
+    --oru-cols: 2;
+  }
+}

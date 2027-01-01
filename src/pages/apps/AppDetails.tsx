@@ -1,7 +1,11 @@
+import clsx from 'clsx'
+import styles from './apps.module.css'
+import layout from '../../styles/layout.module.css'
+import pages from '../../styles/pages.module.css'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowUpRight, GitCompareArrows, MessageSquare } from 'lucide-react'
-import { Action, Choices, Dropdown } from '../../ui/controls'
+import { Action, Choices, Dropdown } from '../../ui'
 import { NotFound } from '../../components/PageParts'
 import { ModelName, PinButton } from '../../components/Brand'
 import { SeriesChart } from '../../components/TrendChart'
@@ -19,7 +23,6 @@ import {
   type App,
 } from '../../data/apps'
 import { AppIcon, AppRanking } from './AppRanking'
-import './apps.css'
 
 const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 const intervals = ['Daily', 'Weekly']
@@ -37,7 +40,7 @@ function UsageChart({ items, interval = 'Daily' }: { items: App[]; interval?: st
   })
   const names = items.map((app) => app.name)
   return (
-    <div className="trend stack g12">
+    <div className={clsx(pages.trend, layout.stack, layout.g12)}>
       <SeriesChart
         data={data}
         series={names}
@@ -57,8 +60,8 @@ function CategoryBoard({ items }: { items: App[] }) {
   return (
     <>
       <UsageChart key={period} items={leaders} />
-      <div className="spread app-period">
-        <span className="demo">Daily usage in billions · local example</span>
+      <div className={clsx(layout.spread, styles.heading)}>
+        <span className={layout.demo}>Daily usage in billions · local example</span>
         <Dropdown label="Ranking period" value={period} onChange={setPeriod} items={periods} />
       </div>
       <AppRanking items={items} period={period} />
@@ -71,21 +74,21 @@ export function AppCategory() {
   const category = categoryIds.find((id) => id === params.category)
   if (!category) return <NotFound item="App category" />
   return (
-    <div className="wrap stack g24 app-detail">
+    <div className={clsx(layout.wrap, layout.stack, layout.g24, styles.appDetail)}>
       <h1>{categories[category]} Rankings</h1>
-      <nav className="row" aria-label="Breadcrumb">
-        <Link to="/apps" className="link">
+      <nav className={layout.row} aria-label="Breadcrumb">
+        <Link to="/apps" className={layout.link}>
           Apps
         </Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{categories[category]}</span>
       </nav>
       <CategoryBoard key={category} items={inCategory(category)} />
-      <nav aria-label="More app categories" className="line">
+      <nav aria-label="More app categories" className={layout.line}>
         {categoryIds
           .filter((id) => id !== category)
           .map((id) => (
-            <Link key={id} className="pill" to={categoryPath(id)}>
+            <Link key={id} className={clsx(layout.pill,styles.category)} to={categoryPath(id)}>
               {categories[id]}
             </Link>
           ))}
@@ -97,12 +100,12 @@ export function AppCategory() {
 function AppUsage({ app }: { app: App }) {
   const [interval, setUsageInterval] = useState(intervals[0])
   return (
-    <section className="panel">
-      <div className="spread app-section-heading">
+    <section className={layout.panel}>
+      <div className={clsx(layout.spread,styles.heading, styles.appSectionHeading)}>
         <h2>{app.name} OpenRouter Usage</h2>
         <Choices label="Usage interval" items={intervals} value={interval} onChange={setUsageInterval} />
       </div>
-      <div className="pad">
+      <div className={clsx(layout.pad,styles.sectionBody)}>
         <UsageChart items={[app]} interval={interval} />
       </div>
     </section>
@@ -118,29 +121,29 @@ function AppModels({ app }: { app: App }) {
     .sort((a, b) => b.percent - a.percent)
   const top = ranked.slice(0, 3).map((row) => row.model)
   return (
-    <section className="panel">
-      <div className="spread app-section-heading">
+    <section className={layout.panel}>
+      <div className={clsx(layout.spread,styles.heading, styles.appSectionHeading)}>
         <h2>Top models used by {app.name} this month</h2>
       </div>
-      <ol className="app-models">
+      <ol className={styles.appModels}>
         {ranked.map(({ model, percent }, index) => (
-          <li className="row g12" key={model.id}>
-            <span className="muted rank-number">{index + 1}.</span>
-            <Link className="grow" to={modelPath(model)}>
+          <li className={clsx(layout.row, layout.g12)} key={model.id}>
+            <span className={clsx(layout.muted, styles.rankNumber)}>{index + 1}.</span>
+            <Link className={layout.grow} to={modelPath(model)}>
               <ModelName model={model} />
             </Link>
             <meter min={0} max={100} value={percent} aria-label={model.name + ' usage share'} />
-            <span className="app-volume">{percent.toFixed(1)}%</span>
+            <span className={styles.appVolume}>{percent.toFixed(1)}%</span>
             <PinButton model={model} />
           </li>
         ))}
       </ol>
-      <div className="pad line">
-        <Action to={compareLink(top)}>
+      <div className={clsx(layout.pad, layout.line,styles.sectionBody)}>
+        <Action as={Link} to={compareLink(top)}>
           <GitCompareArrows />
           Compare top models
         </Action>
-        <Link className="link row" to="/apps">
+        <Link className={clsx(layout.link, layout.row)} to="/apps">
           All apps <ArrowUpRight />
         </Link>
       </div>
@@ -163,43 +166,43 @@ export default function AppDetails() {
     ['Weekly growth', '+' + app.growth + '%'],
   ]
   return (
-    <div className="wrap stack g24 app-detail">
-      <div className="stack app-summary">
-        <div className="spread">
-          <div className="row">
+    <div className={clsx(layout.wrap, layout.stack, layout.g24, styles.appDetail)}>
+      <div className={clsx(layout.stack, styles.appSummary)}>
+        <div className={clsx(layout.spread, styles.heading)}>
+          <div className={layout.row}>
             <AppIcon app={app} size={38} />
             <h1>{app.name}</h1>
           </div>
-          <div className="line">
-            <Action variant="primary" to={'/chat?models=' + app.model.id}>
+          <div className={layout.line}>
+            <Action as={Link} variant="primary" to={'/chat?models=' + app.model.id}>
               <MessageSquare />
               Try in chat
             </Action>
-            <Action to="/apps">All apps</Action>
+            <Action as={Link} to="/apps">All apps</Action>
           </div>
         </div>
         <p>{app.description}</p>
-        <dl className="grid four">
+        <dl className={clsx(layout.grid, layout.four)}>
           {metrics.map(([label, value]) => (
-            <div className="stack g4" key={label}>
-              <dt className="muted">{label}</dt>
+            <div className={clsx(layout.stack, layout.g4)} key={label}>
+              <dt className={layout.muted}>{label}</dt>
               <dd>{value}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div className="line">
+      <div className={layout.line}>
         {app.categories.map((category) => {
           const index = ranking
             .filter((row) => row.app.categories.includes(category))
             .findIndex((row) => row.app === app)
           return (
-            <Link className="pill" key={category} to={categoryPath(category)}>
+            <Link className={clsx(layout.pill,styles.category)} key={category} to={categoryPath(category)}>
               #{index + 1} in {categories[category]}
             </Link>
           )
         })}
-        <span className="demo">Illustrative app data</span>
+        <span className={layout.demo}>Illustrative app data</span>
       </div>
       <AppUsage app={app} />
       <AppModels app={app} />

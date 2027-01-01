@@ -1,3 +1,7 @@
+import clsx from 'clsx'
+import layout from '../styles/layout.module.css'
+import pages from '../styles/pages.module.css'
+import { CopyButton } from '../components/CopyButton'
 import {useState,type ReactNode} from 'react'
 import {Link,useSearchParams} from 'react-router'
 import {ArrowUpRight,ChevronsUpDown,Plus,X} from 'lucide-react'
@@ -6,14 +10,14 @@ import {comparisons,performanceFor,scoreFor} from '../data/examples'
 import {Brand,ModelName,Formats,PinButton} from '../components/Brand'
 import {SearchDialog} from '../components/Search'
 import {Breadcrumbs} from '../components/PageParts'
-import {Action,Button,CheckRow,CopyButton} from '../ui/controls'
+import {Action,Button,CheckRow} from '../ui'
 
 export function Presets(){
- return <section aria-label="Popular comparisons" className="grid four presets">{comparisons.map(group=>
- <Link key={group.name} to={compareLink(group.models)} className="panel panel-link stack">
- <span className="row">{group.models.map((m,index)=><span key={m.id} className="row">{index>0&&<small>VS</small>}<Brand name={owner(m)} size={28}/></span>)}<ArrowUpRight/></span>
- <h3>{group.name}</h3><p className="muted">{group.description}</p>
- <p className="truncate">{group.models.map(shortName).join(' · ')}</p>
+ return <section aria-label="Popular comparisons" className={clsx(layout.grid, layout.four, pages.presets)}>{comparisons.map(group=>
+ <Link key={group.name} to={compareLink(group.models)} className={clsx(layout.panel, layout.panelLink, layout.stack)}>
+ <span className={layout.row}>{group.models.map((m,index)=><span key={m.id} className={layout.row}>{index>0&&<small>VS</small>}<Brand name={owner(m)} size={28}/></span>)}<ArrowUpRight/></span>
+ <h3>{group.name}</h3><p className={layout.muted}>{group.description}</p>
+ <p className={layout.truncate}>{group.models.map(shortName).join(' · ')}</p>
  </Link>)}</section>
 }
 type Row=[string,(m:Model)=>string|number]
@@ -30,16 +34,16 @@ function ComparisonTable({items}:{items:Model[]}){
  if(diff&&items.length>1&&new Set(values).size===1)return null
  return <tr key={label}><th scope="row">{label}</th>{items.map((m,i)=><td key={m.id}>{values[i]}</td>)}</tr>
  }
- return <section className="stack g12"><div className="spread"><h2>Model comparison</h2>
+ return <section className={clsx(layout.stack, layout.g12)}><div className={layout.spread}><h2>Model comparison</h2>
  {items.length>1&&<CheckRow label="Only differences" checked={diff} onChange={setDiff}/>}</div>
- <div className="table-wrap"><table className="comparison">
- <thead><tr><th>Model</th>{items.map(m=><th key={m.id}><div className="row"><Link to={modelPath(m)}>{shortName(m)}</Link><PinButton model={m}/></div></th>)}</tr></thead>
+ <div className={layout.tableWrap}><table className={pages.comparison}>
+ <thead><tr><th>Model</th>{items.map(m=><th key={m.id}><div className={layout.row}><Link to={modelPath(m)}>{shortName(m)}</Link><PinButton model={m}/></div></th>)}</tr></thead>
  <tbody>
  {(!diff||new Set(items.map(m=>[m.input,m.output].join(' / '))).size>1)&&row('Modalities',m=><Formats model={m}/>)}
  {stats.map(([name,read])=>row(name,read))}
  {parameters.map(name=>row(name,m=>m.parameters.includes(name)?'Yes':'—'))}
  </tbody></table></div>
- <p className="demo">Intelligence and performance scores are examples for this local comparison.</p>
+ <p className={layout.demo}>Intelligence and performance scores are examples for this local comparison.</p>
  </section>
 }
 
@@ -53,24 +57,30 @@ export default function Compare(){
  next[Math.min(slot??0,items.length)]=model
  update(next)
  }
- return <div className="wrap compare-page stack g24">
+ return <div className={clsx(layout.wrap, pages.comparePage, layout.stack, layout.g24)}>
  <Breadcrumbs items={[[ 'Compare' ]]}/>
- <div className="compare-intro stack">
+ <div className={clsx(pages.compareIntro, layout.stack)}>
  <h1>AI Model Comparison</h1>
  <p>Compare AI models by key metrics including benchmarks, price, context length, and other model features. Browse the <Link to="/models">model catalog</Link> or explore <Link to="/rankings">model rankings</Link> to find more models. Learn how to use them with the <Link to="/docs">OpenRouter API</Link>.</p></div>
- <div className="compare-slots" style={{gridTemplateColumns:'repeat('+Math.max(2,items.length)+',minmax(0,1fr))'}}>
+ <div className={pages.compareSlots} style={{gridTemplateColumns:'repeat('+Math.max(2,items.length)+',minmax(0,1fr))'}}>
  {Array.from({length:Math.max(2,items.length)},(_,i)=>{
  const m=items[i]
- return <div className="row panel compare-slot" key={i}><button className="row grow" aria-label={m?'Replace '+m.name:'Select a model'} onClick={()=>setSlot(i)}>
- {m?<ModelName model={m}/>:<><Plus/>Select a model</>}<ChevronsUpDown/></button>
- {m&&<Button size="icon" variant="ghost" aria-label={'Remove '+m.name} onClick={()=>update(items.filter(item=>item!==m))}><X/></Button>}</div>
+ if(!m)return <button key={i} className={clsx(layout.row, layout.panel, pages.compareSlot)} onClick={()=>setSlot(i)}>
+   <span><Plus/></span>Select a model
+ </button>
+ return <div className={clsx(layout.row, layout.panel, pages.compareSlot)} key={i}>
+   <button className={clsx(layout.row, layout.grow)} aria-label={'Replace '+m.name} onClick={()=>setSlot(i)}>
+     <ModelName model={m}/><ChevronsUpDown/>
+   </button>
+   <Button size="icon" variant="ghost" aria-label={'Remove '+m.name} onClick={()=>update(items.filter(item=>item!==m))}><X/></Button>
+ </div>
  })}
  </div>
  {!items.length?<Presets/>:<>
- <div className="spread compare-actions"><div className="line">
+ <div className={clsx(layout.spread, pages.compareActions)}><div className={layout.line}>
  {items.length>=2&&items.length<4&&<Button onClick={()=>setSlot(items.length)}><Plus/>Add model</Button>}
- <Action to={'/chat?models='+items.map(m=>m.id).join(',')}>Try in chat</Action></div>
- <div className="row"><CopyButton label="Copy comparison link" value={window.location.href}/><Button variant="ghost" onClick={()=>update([])}>Clear all</Button></div></div>
+ <Action as={Link} to={'/chat?models='+items.map(m=>m.id).join(',')}>Try in chat</Action></div>
+ <div className={layout.row}><CopyButton label="Copy comparison link" value={window.location.href}/><Button variant="ghost" onClick={()=>update([])}>Clear all</Button></div></div>
  <ComparisonTable items={items}/>
  </>}
  <SearchDialog open={slot!==null} onClose={()=>setSlot(null)} onPick={pick} exclude={items.map(m=>m.id)}/>

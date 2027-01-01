@@ -1,3 +1,4 @@
+import styles from '../pages/home.module.css'
 import {useEffect,useRef} from 'react'
 import {usePreferences} from './preferences'
 
@@ -78,5 +79,5 @@ export function HeroCanvas(){
  resize.observe(el);visibility.observe(el)
  return ()=>{motion.removeEventListener('change',sync);resize.disconnect();visibility.disconnect();cancelAnimationFrame(frame)}
  },[dark])
- return <div aria-hidden="true" className="hero-art"><canvas ref={canvas}/><div className="hero-glyph"/></div>
+ return <div aria-hidden="true" className={styles.heroArt}><canvas ref={canvas}/><div className={styles.heroGlyph}/></div>
 }

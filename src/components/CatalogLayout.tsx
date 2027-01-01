@@ -1,6 +1,9 @@
+import clsx from 'clsx'
+import catalogStyles from '../styles/catalog.module.css'
+import layout from '../styles/layout.module.css'
 import {useState,type ReactNode} from 'react'
 import {List,Table2,SlidersHorizontal} from 'lucide-react'
-import {Button,Choices,Modal} from '../ui/controls'
+import {Button,Choices,Modal} from '../ui'
 import {modeCounts,modalities} from '../data/catalog'
 import {modeIcons} from './Brand'
 type CatalogProps = {
@@ -14,15 +17,15 @@ type CatalogProps = {
 export function CatalogLayout({filters, header, search, tools, children}: CatalogProps) {
   const [drawer, setDrawer] = useState(false)
   return (
-    <div className="catalog">
-      <aside className="filter-sidebar" aria-label="Filters">{filters}</aside>
-      <section className="catalog-main">
-        <div className="catalog-header">
-          <div className="spread catalog-title">{header}</div>
-          <div className="tools">
-            <div className="catalog-search">
+    <div className={catalogStyles.catalog}>
+      <aside className={catalogStyles.filterSidebar} aria-label="Filters">{filters}</aside>
+      <section className={catalogStyles.catalogMain}>
+        <div className={catalogStyles.catalogHeader}>
+          <div className={clsx(layout.spread, catalogStyles.catalogTitle)}>{header}</div>
+          <div className={catalogStyles.tools}>
+            <div className={catalogStyles.catalogSearch}>
               {search}
-              <Button className="filter-button" aria-haspopup="dialog" aria-expanded={drawer} onClick={()=>setDrawer(true)}>
+              <Button className={catalogStyles.filterButton} aria-haspopup="dialog" aria-expanded={drawer} onClick={()=>setDrawer(true)}>
                 <SlidersHorizontal/>Filters
               </Button>
             </div>
@@ -36,10 +39,10 @@ export function CatalogLayout({filters, header, search, tools, children}: Catalo
         closeAt={1024}
         open={drawer}
         onOpenChange={setDrawer}
-        className="drawer filter-drawer"
+        variant="drawer" className={catalogStyles.filterDrawer}
       >
-        <div className="drawer-filters">{filters}</div>
-        <div className="drawer-bottom">
+        <div className={catalogStyles.drawerFilters}>{filters}</div>
+        <div className={catalogStyles.drawerBottom}>
           <Button variant="primary" onClick={()=>setDrawer(false)}>Show results</Button>
         </div>
       </Modal>

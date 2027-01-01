@@ -6,7 +6,7 @@ test('model author links show the full inventory, answer questions and open the 
 }) => {
   const openai = models.filter((m) => /^~?openai\//.test(m.id))
   await page.goto('/openai/gpt-4o')
-  await page.locator('.model-id').getByRole('link', { name: 'openai' }).click()
+  await page.locator('.oru-pages__model-id').getByRole('link', { name: 'openai' }).click()
   await expect(page).toHaveURL(/\/openai$/)
   const cards = page.getByRole('article')
   await expect(cards).toHaveCount(30)
@@ -17,7 +17,7 @@ test('model author links show the full inventory, answer questions and open the 
   await expect(cards).toHaveCount(30)
   await page.getByRole('button', { name: /largest context window/ }).click()
   const max = openai.reduce((a, b) => (a.context >= b.context ? a : b))
-  await expect(page.locator('.model-questions .section-panel a').first()).toHaveAttribute(
+  await expect(page.locator('.oru-catalog__model-questions .oru-controls__section-panel a').first()).toHaveAttribute(
     'href',
     '/' + max.id,
   )
@@ -36,7 +36,7 @@ test('collection aliases retain pins, order and display format across a reload',
   await page.getByRole('button', { name: 'Context', exact: true }).click()
   await page.reload()
   await expect(page.getByLabel('Sort models')).toContainText('Context: High to Low')
-  const rows = page.locator('.model-table tbody tr')
+  const rows = page.locator('.oru-catalog__model-table tbody tr')
   await expect(rows).toHaveCount(12)
   const ids = await rows
     .locator('td:first-child a')

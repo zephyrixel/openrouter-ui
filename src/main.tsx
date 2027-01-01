@@ -1,17 +1,13 @@
+import layout from './styles/layout.module.css'
 import {StrictMode,Suspense,lazy,useLayoutEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BrowserRouter,Routes,Route,useLocation} from 'react-router'
 import {Tooltip} from '@base-ui/react/tooltip'
 import {Shell} from './components/Shell'
 import {PreferencesProvider} from './components/preferences'
+import {Loading} from './components/Loading'
 import {SearchDialog} from './components/Search'
 import {NotFound} from './components/PageParts'
-import './styles/base.css'
-import './styles/controls.css'
-import './styles/shell.css'
-import './styles/catalog.css'
-import './styles/pages.css'
-import './styles/motion.css'
 
 const Benchmarks=lazy(()=>import('./pages/Benchmarks'))
 const Collections=lazy(()=>import('./pages/Collections'))
@@ -52,7 +48,7 @@ function App(){
  return <PreferencesProvider search={()=>setSearch(true)}>
  <Tooltip.Provider delay={350}>
  <Shell>
- <Suspense fallback={<p className="wrap page muted" role="status">Loading…</p>}>
+ <Suspense fallback={<Loading/>}>
  <Routes key={pathname}>
  <Route path="/components" element={<Components/>}/>
  <Route path="/pricing" element={<Pricing/>}/>
@@ -83,4 +79,5 @@ function App(){
  </Tooltip.Provider>
  </PreferencesProvider>
 }
+document.documentElement.classList.add(layout.app)
 createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><App/></BrowserRouter></StrictMode>)

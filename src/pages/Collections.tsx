@@ -1,6 +1,9 @@
+import clsx from 'clsx'
+import styles from './collections.module.css'
+import layout from '../styles/layout.module.css'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowRight, GitCompareArrows } from 'lucide-react'
-import { Action, Dropdown } from '../ui/controls'
+import { Action, Dropdown } from '../ui'
 import { DisplayMode } from '../components/CatalogLayout'
 import { option } from '../components/catalogState'
 import { NotFound } from '../components/PageParts'
@@ -9,7 +12,6 @@ import { ModelQuestions } from '../components/ModelQuestions'
 import { compareLink, lengthLabel, modelPath, shortName } from '../data/catalog'
 import { collectionPath, collections } from '../data/collections'
 import { sorters } from '../data/modelOrder'
-import './collections.css'
 
 type Collection = (typeof collections)[number]
 
@@ -25,10 +27,10 @@ function CollectionModels({ group }: { group: Collection }) {
   }
 
   return (
-    <section className="stack collection-models" aria-label="Collection models">
-      <div className="spread">
+    <section className={clsx(layout.stack, styles.collectionModels)} aria-label="Collection models">
+      <div className={clsx(layout.spread,styles.collectionHeader)}>
         <h2>{group.name} on OpenRouter</h2>
-        <div className="line">
+        <div className={layout.line}>
           <Dropdown
             label="Sort models"
             value={order}
@@ -41,7 +43,7 @@ function CollectionModels({ group }: { group: Collection }) {
       {view === 'Table' ? (
         <ModelTable items={items} onSort={(value) => update('sort', value)} />
       ) : (
-        <div className="collection-list">
+        <div className={styles.collectionList}>
           {items.map((model) => (
             <ModelCard key={model.id} model={model} summary />
           ))}
@@ -55,29 +57,29 @@ function CollectionDetail({ group }: { group: Collection }) {
   const leaders = group.items.slice(0, 3)
   const longest = group.items.reduce((a, b) => (a.context >= b.context ? a : b))
   return (
-    <div className="wrap collection-detail stack">
-      <div className="stack g16">
-        <nav aria-label="Breadcrumb" className="row muted">
-          <Link to="/collections" className="link">
+    <div className={clsx(layout.wrap, styles.collectionDetail, layout.stack)}>
+      <div className={clsx(layout.stack, layout.g16)}>
+        <nav aria-label="Breadcrumb" className={clsx(layout.row, layout.muted)}>
+          <Link to="/collections" className={layout.link}>
             Collections
           </Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{group.name}</span>
         </nav>
-        <div className="stack">
+        <div className={layout.stack}>
           <h1>{group.title}</h1>
-          <p className="muted">Model rankings updated January 2027 · illustrative weekly usage</p>
+          <p className={layout.muted}>Model rankings updated January 2027 · illustrative weekly usage</p>
           <p>{group.description}</p>
         </div>
       </div>
-      <div className="collection-guide stack">
+      <div className={clsx(styles.collectionGuide, layout.stack)}>
         <p>{group.guide}</p>
         <p>
           This selection includes {group.items.length} models. The most popular are{' '}
           {leaders.map((m, i) => (
             <span key={m.id}>
               {i === 2 ? ' and ' : i ? ', ' : ''}
-              <Link className="link" to={modelPath(m)}>
+              <Link className={layout.link} to={modelPath(m)}>
                 {shortName(m)}
               </Link>
             </span>
@@ -85,9 +87,9 @@ function CollectionDetail({ group }: { group: Collection }) {
           .
         </p>
       </div>
-      <div className="line g12">
-        <Action to="/models">Browse All Models</Action>
-        <Action variant="primary" to={compareLink(leaders)}>
+      <div className={clsx(layout.line, layout.g12)}>
+        <Action as={Link} to="/models">Browse All Models</Action>
+        <Action as={Link} variant="primary" to={compareLink(leaders)}>
           <GitCompareArrows />
           Compare top three
         </Action>
@@ -110,7 +112,7 @@ function CollectionDetail({ group }: { group: Collection }) {
                   label: 'Which model has the largest context window?',
                   content: (
                     <p>
-                      <Link className="link" to={modelPath(longest)}>
+                      <Link className={layout.link} to={modelPath(longest)}>
                         {shortName(longest)}
                       </Link>{' '}
                       supports up to {lengthLabel(longest.context)} tokens, the largest context window in
@@ -125,7 +127,7 @@ function CollectionDetail({ group }: { group: Collection }) {
             content: (
               <p>
                 Pin the models you want to keep, then open{' '}
-                <Link className="link" to="/components#pinned-models">
+                <Link className={layout.link} to="/components#pinned-models">
                   Pinned models
                 </Link>{' '}
                 and choose Compare pinned.
@@ -134,13 +136,13 @@ function CollectionDetail({ group }: { group: Collection }) {
           },
         ]}
       />
-      <section className="stack g16 related-collections">
+      <section className={clsx(layout.stack, layout.g16, styles.relatedCollections)}>
         <h2>Explore more collections</h2>
-        <nav className="line g12" aria-label="Explore more collections">
+        <nav className={clsx(layout.line, layout.g12)} aria-label="Explore more collections">
           {collections
             .filter((item) => item !== group)
             .map((item) => (
-              <Link className="link" key={item.slug} to={collectionPath(item.slug)}>
+              <Link className={layout.link} key={item.slug} to={collectionPath(item.slug)}>
                 {item.name}
               </Link>
             ))}
@@ -157,25 +159,25 @@ export default function Collections() {
     return group ? <CollectionDetail key={group.slug} group={group} /> : <NotFound item="Collection" />
   }
   return (
-    <div className="wrap collections stack g32">
-      <div className="stack g4">
+    <div className={clsx(layout.wrap, styles.collections, layout.stack, layout.g32)}>
+      <div className={clsx(layout.stack, layout.g4)}>
         <h1>AI Model Collections</h1>
-        <p className="muted">Model rankings updated January 2027.</p>
+        <p className={layout.muted}>Model rankings updated January 2027.</p>
         <p>
           Pick a collection to compare pricing, context length and throughput, then explore the providers
           behind each model. Rankings in this local catalog use sample usage data.
         </p>
       </div>
-      <div className="grid two">
+      <div className={clsx(layout.grid, layout.two,styles.collectionGrid)}>
         {collections.map((group) => (
-          <Link key={group.slug} to={collectionPath(group.slug)} className="panel panel-link stack">
+          <Link key={group.slug} to={collectionPath(group.slug)} className={clsx(layout.panel, layout.panelLink, layout.stack)}>
             <h2>{group.title}</h2>
-            <p className="muted">{group.description}</p>
+            <p className={layout.muted}>{group.description}</p>
             <p>
               {group.items.length} models, ranked by weekly usage. Top models include{' '}
               {group.items.slice(0, 2).map(shortName).join(' and ')}.
             </p>
-            <strong className="row">
+            <strong className={layout.row}>
               View collection <ArrowRight />
             </strong>
           </Link>

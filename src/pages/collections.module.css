@@ -1,0 +1,95 @@
+.collections,
+.collection-detail {
+  padding-block: var(--oru-space-12) 72px;
+  line-height: var(--oru-leading-heading);
+}
+.collections {
+  max-width: 1140px;
+}
+.collections h1,
+.collection-detail h1 {
+  font-size: var(--oru-font-5xl);
+  font-weight: var(--oru-weight-bold);
+}
+.collections h1 {
+  margin-bottom: var(--oru-space-1);
+}
+.collections > div > p:last-child {
+  font-size: var(--oru-font-lg);
+}
+.collections .collection-grid {
+  gap: var(--oru-space-6);
+}
+.collection-grid > a {
+  padding: var(--oru-space-6);
+  min-height: 228px;
+}
+.collection-grid > a p + p {
+  margin-top: auto;
+  padding-block: var(--oru-space-2);
+}
+.collection-grid > a:hover strong {
+  color: var(--oru-accent);
+}
+.collection-detail {
+  max-width: 912px;
+  gap: var(--oru-space-6);
+}
+.collection-detail [data-slot='button'][data-size='md'] {
+  height: 40px;
+}
+.collection-detail > section {
+  margin-top: var(--oru-space-2);
+}
+.collection-detail > section > .collection-header {
+  flex-wrap: wrap;
+}
+.collection-detail [data-slot='select'] {
+  max-width: 100%;
+}
+.collection-guide {
+  font-size: var(--oru-font-lg);
+  line-height: var(--oru-leading-body);
+  gap: 0;
+}
+.collection-models {
+  line-height: var(--oru-leading-body);
+}
+.collection-models [data-slot='model-table'] :is(th, td) {
+  padding-inline: var(--oru-space-2);
+}
+.collection-models [data-slot='model-table'] td:first-child {
+  max-width: 238px;
+}
+.collection-list [data-slot='model-summary'] {
+  padding-block: var(--oru-space-5);
+  border-bottom: 1px solid var(--oru-line);
+}
+.related-collections {
+  padding-top: var(--oru-space-8);
+  border-top: 1px solid var(--oru-line);
+}
+@media (max-width: 767px) {
+  .collections,
+  .collection-detail {
+    padding-block: var(--oru-space-6) var(--oru-space-12);
+  }
+  .collections h1,
+  .collection-detail h1 {
+    font-size: var(--oru-font-title);
+  }
+  .collection-grid > a {
+    padding: var(--oru-space-4-5);
+  }
+  .collections .collection-grid {
+    gap: var(--oru-space-4);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.collection-grid > a strong) {
+    transition-property: var(--oru-transition-properties);
+    transition-duration: var(--oru-duration-quick);
+    transition-timing-function: var(--oru-ease);
+  }
+}

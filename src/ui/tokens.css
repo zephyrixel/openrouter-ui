@@ -1,0 +1,127 @@
+/* Public tokens. The library only registers custom properties on the document. */
+:root {
+  --oru-bg: #fcfcfe;
+  --oru-surface: #fff;
+  --oru-field: #fff;
+  --oru-text: #03080a;
+  --oru-muted: #505456;
+  --oru-quiet: #6b6f78;
+  --oru-ink: 3 8 10;
+  --oru-accent: #7624f4;
+  --oru-tint: #f3ecff;
+  --oru-green: #13835d;
+  --oru-red: #cf4242;
+  --oru-blue: #2175e3;
+  --oru-warning: #a16009;
+
+  --oru-line: rgb(var(--oru-ink) / 0.08);
+  --oru-strong-line: rgb(var(--oru-ink) / 0.3);
+  --oru-hover: rgb(var(--oru-ink) / 0.02);
+  --oru-soft: rgb(var(--oru-ink) / 0.03);
+  --oru-selected: color-mix(in srgb, var(--oru-accent) 8%, transparent);
+  --oru-accent-hover: color-mix(in srgb, var(--oru-accent) 88%, transparent);
+  --oru-accent-active: color-mix(in srgb, var(--oru-accent) 80%, transparent);
+  --oru-placeholder: color-mix(in srgb, var(--oru-muted) 70%, transparent);
+  --oru-scrollbar: color-mix(in srgb, var(--oru-muted) 30%, transparent);
+  --oru-overlay: rgb(0 0 0 / 0.5);
+  --oru-disabled-opacity: 0.48;
+
+  --oru-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --oru-mono: 'Geist Mono Variable', monospace;
+  --oru-font-xs: 12px;
+  --oru-font-sm: 13px;
+  --oru-font-md: 14px;
+  --oru-font-lg: 16px;
+  --oru-font-xl: 18px;
+  --oru-font-2xl: 20px;
+  --oru-font-3xl: 24px;
+  --oru-font-4xl: 32px;
+  --oru-font-5xl: 36px;
+  --oru-font-6xl: 40px;
+  --oru-font-title-sm: 28px;
+  --oru-font-title: 30px;
+  --oru-weight-body: 450;
+  --oru-weight-medium: 500;
+  --oru-weight-semibold: 600;
+  --oru-weight-emphasis: 650;
+  --oru-weight-bold: 700;
+  --oru-leading-tight: 1.2;
+  --oru-leading-heading: 1.35;
+  --oru-leading-body: 1.625;
+  --oru-leading-relaxed: 1.7;
+
+  /* Spacing is a 4px scale with half steps for compact controls. */
+  --oru-space-0-5: 2px;
+  --oru-space-1: 4px;
+  --oru-space-1-5: 6px;
+  --oru-space-2: 8px;
+  --oru-space-2-5: 10px;
+  --oru-space-3: 12px;
+  --oru-space-3-5: 14px;
+  --oru-space-4: 16px;
+  --oru-space-4-5: 18px;
+  --oru-space-5: 20px;
+  --oru-space-6: 24px;
+  --oru-space-7: 28px;
+  --oru-space-8: 32px;
+  --oru-space-9: 36px;
+  --oru-space-10: 40px;
+  --oru-space-12: 48px;
+  --oru-space-14: 56px;
+  --oru-space-16: 64px;
+  --oru-space-20: 80px;
+
+  --oru-radius-xs: 2px;
+  --oru-radius-sm: 4px;
+  --oru-radius-md: 6px;
+  --oru-radius-lg: 8px;
+  --oru-radius-xl: 10px;
+  --oru-radius-2xl: 12px;
+  --oru-radius-bubble: 18px;
+  --oru-radius-pill: 999px;
+  --oru-radius-circle: 50%;
+
+  --oru-shadow-color: rgb(0 0 0 / 0.1);
+  --oru-shadow-sm: 0 1px 3px var(--oru-shadow-color), 0 1px 2px -1px var(--oru-shadow-color);
+  --oru-shadow-popup: 0 4px 6px -1px var(--oru-shadow-color), 0 2px 4px -2px var(--oru-shadow-color);
+  --oru-shadow-dialog: 0 10px 15px -3px var(--oru-shadow-color), 0 4px 6px -4px var(--oru-shadow-color);
+  --oru-shadow-input: 0 1px 4px var(--oru-line);
+  --oru-shadow-divider: 1px 0 var(--oru-line);
+  --oru-shadow-outline: 0 0 0 1px var(--oru-line);
+  --oru-focus-ring: 0 0 0 3px rgb(var(--oru-ink) / 0.06);
+
+  --oru-control-sm: 26px;
+  --oru-control-md: 32px;
+  --oru-control-lg: 44px;
+  --oru-touch-target: 44px;
+  --oru-icon-size: 16px;
+  --oru-z-backdrop: 110;
+  --oru-z-dialog: 111;
+  --oru-z-popup: 140;
+
+  --oru-duration-quick: 150ms;
+  --oru-duration-normal: 200ms;
+  --oru-duration-reveal: 250ms;
+  --oru-duration-pulse: 1.2s;
+  --oru-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --oru-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --oru-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --oru-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --oru-transition-properties: color, background-color, border-color, box-shadow, opacity, translate;
+}
+
+:root[data-theme='dark'] {
+  --oru-bg: #03080a;
+  --oru-surface: #080d0f;
+  --oru-ink: 252 252 254;
+  --oru-text: #fcfcfe;
+  --oru-field: rgb(var(--oru-ink) / 0.04);
+  --oru-muted: #9fa1a3;
+  --oru-quiet: #989b9d;
+  --oru-accent: #c8ff00;
+  --oru-tint: #212b0e;
+  --oru-green: #58d8ab;
+  --oru-blue: #76aaf7;
+  --oru-red: #ff7676;
+  --oru-warning: #ffc56b;
+}

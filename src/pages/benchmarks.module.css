@@ -1,0 +1,114 @@
+.benchmark-page {
+  padding-block: var(--oru-space-12) var(--oru-space-20);
+  gap: var(--oru-space-6);
+}
+.benchmark-page > section:first-child {
+  align-items: flex-start;
+  gap: var(--oru-space-8);
+  margin-bottom: var(--oru-space-4);
+}
+.benchmark-page > section:first-child > div {
+  max-width: 768px;
+}
+.benchmark-page h1 {
+  font-size: var(--oru-font-3xl);
+}
+.benchmark-page > section:first-child p {
+  font-size: var(--oru-font-lg);
+  line-height: var(--oru-leading-relaxed);
+}
+.benchmark-page .api-link {
+  padding: var(--oru-space-2-5) var(--oru-space-3);
+  min-width: min(100%, 384px);
+  line-height: 1.6;
+}
+.benchmark-page .api-link svg:last-child {
+  margin-left: auto;
+}
+.suite h2 svg {
+  width: 21px;
+  height: 21px;
+}
+.suite p,
+.benchmark-row {
+  line-height: var(--oru-leading-heading);
+}
+.suite > .scores {
+  border-radius: var(--oru-radius-2xl);
+  overflow: hidden;
+}
+.suite + .suite {
+  margin-top: var(--oru-space-4);
+}
+.benchmark-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 160px);
+  gap: var(--oru-space-4);
+  text-align: left;
+  padding: var(--oru-space-4) var(--oru-space-5);
+}
+.benchmark-head {
+  padding-block: 9px;
+}
+.suite button {
+  border-top: 1px solid var(--oru-line);
+  min-height: 108px;
+}
+.suite button:hover {
+  background: var(--oru-soft);
+}
+.suite button strong {
+  font-size: var(--oru-font-lg);
+  font-weight: var(--oru-weight-medium);
+}
+.suite button small {
+  margin-top: var(--oru-space-1-5);
+  color: var(--oru-quiet);
+}
+.benchmark-modal[data-slot='dialog'] {
+  width: min(680px, calc(100% - 24px));
+}
+@media (max-width: 960px) {
+  .benchmark-row {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 112px);
+  }
+  .benchmark-page > section:first-child {
+    flex-wrap: wrap;
+    gap: var(--oru-space-3-5);
+  }
+}
+@media (max-width: 767px) {
+  .benchmark-page {
+    padding-block: var(--oru-space-6) 60px;
+  }
+  .benchmark-page [data-slot='chips'] {
+    gap: var(--oru-space-1-5);
+  }
+  .benchmark-row {
+    display: flex;
+    gap: var(--oru-space-2);
+    padding: var(--oru-space-3-5);
+    flex-wrap: wrap;
+  }
+  .benchmark-row > span:first-child {
+    width: 100%;
+  }
+  .benchmark-row > span:not(:first-child) {
+    flex: 1;
+  }
+  .benchmark-head {
+    display: none;
+  }
+  .benchmark-row > span:not(:first-child) span {
+    font-size: var(--oru-font-xs);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.benchmark-row) {
+    transition-property: var(--oru-transition-properties);
+    transition-duration: var(--oru-duration-quick);
+    transition-timing-function: var(--oru-ease);
+  }
+}

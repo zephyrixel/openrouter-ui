@@ -1,0 +1,32 @@
+.owner-page {
+  max-width: 768px;
+  padding-block: var(--oru-space-20);
+  overflow-wrap: anywhere;
+}
+.owner-page h2 {
+  font-size: var(--oru-font-lg);
+  line-height: var(--oru-leading-heading);
+  font-weight: var(--oru-weight-medium);
+}
+.inventory-links {
+  line-height: var(--oru-leading-heading);
+}
+.owner-models {
+  list-style: none;
+}
+.owner-models li {
+  padding: 33px 0;
+  border-bottom: 1px solid var(--oru-line);
+}
+.inventory-toggle {
+  width: 100%;
+  margin-top: var(--oru-space-4);
+}
+@media (max-width: 767px) {
+  .owner-page {
+    padding-block: var(--oru-space-8);
+  }
+  .owner-models li {
+    padding: var(--oru-space-5) 0;
+  }
+}

@@ -1,0 +1,779 @@
+@import './tokens.css';
+@layer oru-reset, oru-controls, oru-layout;
+@layer oru-controls {
+  /* The controls must also work without the application reset or its fonts. */
+  :where(
+    .btn,
+    .field,
+    .select-trigger,
+    .segmented,
+    .tabs,
+    .chips,
+    .tip,
+    .select-menu,
+    .check-row,
+    .sections,
+    .modal,
+    .empty
+  ),
+  :where(.field, .segmented, .tabs, .chips, .check-row, .select-menu, .sections, .modal-header) * {
+    box-sizing: border-box;
+  }
+  :where(
+    .btn,
+    .field,
+    .select-trigger,
+    .segmented,
+    .tabs,
+    .chips,
+    .tip,
+    .select-menu,
+    .check-row,
+    .sections,
+    .modal,
+    .empty
+  ) {
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+  }
+  :where(.btn, .select-trigger, .section-trigger, .tabs button, .chips button, .segmented button) {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.field) input {
+    font: inherit;
+    letter-spacing: inherit;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+  }
+  :where(.field) input::placeholder {
+    color: var(--oru-placeholder);
+  }
+  :where(
+      .btn,
+      .select-trigger,
+      .field,
+      .tabs,
+      .segmented,
+      .chips,
+      .check-row,
+      .section-trigger,
+      .select-item,
+      .empty
+    )
+    svg {
+    display: block;
+    width: var(--oru-icon-size);
+    height: var(--oru-icon-size);
+    stroke-width: 2;
+    flex: none;
+  }
+  :where(
+    .btn,
+    .select-trigger,
+    .section-trigger,
+    .checkbox,
+    .tabs button,
+    .chips button,
+    .segmented button
+  ):focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: 2px;
+  }
+  :where(
+    .btn,
+    .select-trigger,
+    .section-trigger,
+    .tabs button,
+    .chips button,
+    .segmented button
+  ):disabled,
+  :where(.field, .check-row, .select-item)[data-disabled] {
+    opacity: var(--oru-disabled-opacity);
+    cursor: default;
+  }
+  :where(.sections) {
+    line-height: inherit;
+  }
+  :where(.segmented) {
+    color: inherit;
+  }
+  :where(.sections) h3,
+  .modal-header h2,
+  .empty h3 {
+    margin: 0;
+    padding: 0;
+    font-weight: var(--oru-weight-semibold);
+  }
+  .modal-header h2 {
+    line-height: var(--oru-leading-tight);
+  }
+  .empty h3 {
+    font-size: var(--oru-font-lg);
+    line-height: var(--oru-leading-heading);
+  }
+  .check-row small {
+    font-size: var(--oru-font-xs);
+    line-height: 1.5;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .empty {
+    min-height: 240px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--oru-space-2);
+    text-align: center;
+    color: var(--oru-muted);
+    padding: var(--oru-space-5);
+  }
+  .empty > svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+    color: var(--oru-quiet);
+  }
+  .empty h3 {
+    color: var(--oru-text);
+  }
+  .empty :is(.btn, a) {
+    margin-top: var(--oru-space-2);
+  }
+  .btn,
+  .select-trigger,
+  .field,
+  .segmented,
+  .select-item,
+  .chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--oru-space-1-5);
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-md);
+    height: var(--oru-control-md);
+    white-space: nowrap;
+    padding: 0 var(--oru-space-3);
+  }
+  .btn,
+  .chips button {
+    font-weight: var(--oru-weight-medium);
+    justify-content: center;
+    flex: none;
+  }
+  .btn.outline,
+  .chips button {
+    background: var(--oru-bg);
+    color: var(--oru-text);
+  }
+  .btn.primary {
+    background: var(--oru-accent);
+    color: var(--oru-bg);
+    border-color: transparent;
+  }
+  .btn.ghost,
+  .btn.text {
+    border-color: transparent;
+  }
+  .btn.ghost {
+    color: var(--oru-muted);
+  }
+  .btn.text {
+    color: var(--oru-accent);
+    padding-inline: 0;
+  }
+  .btn.soft {
+    background: var(--oru-tint);
+    color: var(--oru-accent);
+    border-color: transparent;
+  }
+  .btn:is(.outline, .ghost):hover,
+  .chips button:hover {
+    background: var(--oru-soft);
+    color: var(--oru-accent);
+  }
+  .btn:is(.outline, .ghost):active,
+  .chips button:active {
+    background: var(--oru-hover);
+  }
+  .btn.primary:hover {
+    background: var(--oru-accent-hover);
+  }
+  .btn.primary:active {
+    background: var(--oru-accent-active);
+  }
+  .btn.soft:hover {
+    border-color: var(--oru-accent);
+  }
+  .btn.text:hover {
+    text-decoration: underline;
+  }
+  .btn:is([aria-pressed='true'], [data-popup-open]) {
+    color: var(--oru-accent);
+    background: var(--oru-selected);
+  }
+  :is(.btn, .chips button, .tabs button, .segmented button, .section-trigger):disabled {
+    pointer-events: none;
+  }
+  .btn.icon {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+  .btn.sm {
+    height: var(--oru-control-sm);
+    padding-inline: var(--oru-space-2);
+    font-size: var(--oru-font-xs);
+  }
+  .btn.lg {
+    height: var(--oru-control-lg);
+    padding-inline: var(--oru-space-6);
+    gap: var(--oru-space-3);
+  }
+  .btn .chev,
+  .chev {
+    width: 12px;
+    height: 12px;
+  }
+  .field,
+  .select-trigger {
+    min-width: 0;
+    color: var(--oru-muted);
+    background: var(--oru-field);
+  }
+  .field {
+    gap: var(--oru-space-2);
+  }
+  .field > svg {
+    stroke-width: 1.5;
+  }
+  .field:hover,
+  .input:hover,
+  .select-trigger:is(:hover, [data-popup-open]) {
+    border-color: var(--oru-strong-line);
+  }
+  .field input {
+    width: 100%;
+    color: var(--oru-text);
+    height: 100%;
+    padding: 0;
+    outline: 0;
+  }
+  .field .btn {
+    width: 22px;
+    height: 22px;
+    margin-right: calc(-1 * var(--oru-space-1-5));
+  }
+  .field:focus-within,
+  .input:focus {
+    outline: 0;
+    box-shadow: var(--oru-focus-ring);
+    border-color: var(--oru-strong-line);
+  }
+  @media (forced-colors: active) {
+    .field:focus-within,
+    .input:focus {
+      outline: 2px solid Highlight;
+    }
+  }
+  .input {
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-md);
+    background: var(--oru-field);
+    padding: var(--oru-space-2) var(--oru-space-3);
+    width: 100%;
+  }
+  .select-trigger {
+    color: var(--oru-text);
+    gap: var(--oru-space-2);
+  }
+  .select-trigger > svg:first-child {
+    width: 14px;
+    height: 14px;
+  }
+  .select-trigger > span {
+    flex: 1;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .select-trigger svg:last-child {
+    color: var(--oru-muted);
+    margin-left: auto;
+  }
+  .float {
+    z-index: var(--oru-z-popup);
+  }
+  .tip {
+    background: var(--oru-text);
+    color: var(--oru-bg);
+    font-size: var(--oru-font-xs);
+    padding: 5px 9px;
+    border-radius: var(--oru-radius-md);
+    box-shadow: var(--oru-shadow-popup);
+    max-width: 260px;
+    line-height: 1.45;
+  }
+  .select-menu,
+  .menu-popup {
+    border: 1px solid var(--oru-line);
+    background: var(--oru-surface);
+    box-shadow: var(--oru-shadow-popup);
+    border-radius: var(--oru-radius-md);
+    max-height: min(320px, var(--available-height));
+    overflow: auto;
+    padding: var(--oru-space-1);
+    min-width: max(150px, var(--anchor-width));
+    outline: none;
+    color: var(--oru-text);
+  }
+  .select-item,
+  .menu-link {
+    padding: var(--oru-space-1-5) var(--oru-space-2);
+    height: auto;
+    min-height: 35px;
+    border: none;
+    font-weight: var(--oru-weight-medium);
+    display: flex;
+    gap: var(--oru-space-2);
+    align-items: center;
+    border-radius: var(--oru-radius-sm);
+    cursor: pointer;
+    outline: 0;
+  }
+  .select-item > span + span {
+    margin-left: auto;
+  }
+  .select-item svg {
+    color: var(--oru-accent);
+    width: 14px;
+    height: 14px;
+  }
+  .select-item[data-highlighted],
+  .menu-link[data-highlighted],
+  .menu-link:hover {
+    background: var(--oru-hover);
+  }
+  .select-item[data-selected] {
+    background: var(--oru-selected);
+    color: var(--oru-accent);
+  }
+  .select-item[data-highlighted][data-selected] {
+    background: color-mix(in srgb, var(--oru-accent) 12%, transparent);
+  }
+  .check-row {
+    display: flex;
+    gap: var(--oru-space-2);
+    align-items: center;
+    cursor: pointer;
+    height: 36px;
+    padding: 0 var(--oru-space-2);
+    color: var(--oru-muted);
+    border-radius: var(--oru-radius-md);
+  }
+  .check-row:hover {
+    background: var(--oru-hover);
+  }
+  .check-row > span:nth-child(2) {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .check-row small {
+    color: var(--oru-quiet);
+  }
+  .checkbox {
+    background: var(--oru-soft);
+    border: 1px solid var(--oru-strong-line);
+    width: 16px;
+    height: 16px;
+    border-radius: var(--oru-radius-sm);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .checkbox:is([data-checked], [data-indeterminate]) {
+    background: var(--oru-accent);
+    border-color: var(--oru-accent);
+    color: var(--oru-bg);
+  }
+  .checkbox svg {
+    width: 14px;
+    height: 14px;
+  }
+  .section-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    width: 100%;
+    text-align: left;
+    padding: var(--oru-space-3) var(--oru-space-2);
+    border-radius: var(--oru-radius-md);
+    line-height: var(--oru-leading-body);
+    font-size: var(--oru-font-md);
+    font-weight: var(--oru-weight-medium);
+    white-space: nowrap;
+  }
+  .section-trigger > svg:first-child:not(.chev) {
+    stroke-width: 1.5;
+  }
+  .section-trigger:hover .chev {
+    color: var(--oru-text);
+  }
+  .section-trigger.active {
+    color: var(--oru-accent);
+  }
+  .section-trigger .chev {
+    margin-left: auto;
+    color: var(--oru-muted);
+    width: 16px;
+    height: 16px;
+  }
+  .section-trigger[data-panel-open] .chev {
+    transform: rotate(180deg);
+  }
+  .section-panel {
+    overflow: hidden;
+    height: var(--accordion-panel-height);
+  }
+  .section-panel[data-starting-style],
+  .section-panel[data-ending-style] {
+    height: 0;
+  }
+  .section-panel > div {
+    padding-bottom: var(--oru-space-2);
+  }
+  .segmented,
+  .tabs,
+  .chips {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+  .segmented {
+    padding: 0 var(--oru-space-0-5);
+    gap: 0;
+    background: var(--oru-soft);
+    width: fit-content;
+  }
+  .segmented button,
+  .tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--oru-space-1-5);
+    color: var(--oru-muted);
+    font-weight: var(--oru-weight-medium);
+    white-space: nowrap;
+    border-radius: var(--oru-radius-sm);
+    padding: var(--oru-space-1) var(--oru-space-2-5);
+  }
+  .segmented,
+  .tabs {
+    position: relative;
+    isolation: isolate;
+  }
+  .segmented::before,
+  .tabs::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    translate: var(--oru-choice-x) 0;
+    width: var(--oru-choice-width, 0px);
+  }
+  .segmented::before {
+    top: 50%;
+    transform: translateY(-50%);
+    height: var(--oru-choice-height);
+    border-radius: var(--oru-radius-sm);
+    background: var(--oru-bg);
+    box-shadow: var(--oru-shadow-sm);
+  }
+  .segmented button:focus-visible {
+    outline-offset: -2px;
+  }
+  .tabs::before {
+    bottom: 0;
+    height: 2px;
+    background: var(--oru-accent);
+  }
+  .tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--oru-line);
+  }
+  .tabs button {
+    height: 42px;
+    border-radius: 0;
+    padding: var(--oru-space-2) var(--oru-space-4) 11px;
+  }
+  .tabs button:focus-visible {
+    outline-offset: -2px;
+  }
+  :is(.tabs, .segmented) button:hover {
+    color: var(--oru-text);
+  }
+  :is(.tabs, .segmented) button[aria-pressed='true'] {
+    color: var(--oru-accent);
+  }
+  .count {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (forced-colors: active) {
+    :is(.tabs, .segmented) button[aria-pressed='true'] {
+      border-bottom: 2px solid Highlight;
+    }
+  }
+  .chips {
+    gap: var(--oru-space-2);
+    flex-wrap: wrap;
+  }
+  .chips button[aria-pressed='true'] {
+    background: var(--oru-text);
+    color: var(--oru-bg);
+  }
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--oru-overlay);
+    z-index: var(--oru-z-backdrop);
+  }
+  .modal {
+    position: fixed;
+    z-index: var(--oru-z-dialog);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(480px, calc(100% - 28px));
+    max-height: calc(100dvh - 38px);
+    overflow: auto;
+    outline: none;
+    border-radius: var(--oru-radius-lg);
+    background: var(--oru-surface);
+    border: 1px solid var(--oru-line);
+    box-shadow: var(--oru-shadow-dialog);
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px var(--oru-space-4-5);
+    border-bottom: 1px solid var(--oru-line);
+  }
+  .modal-header h2 {
+    font-size: var(--oru-font-lg);
+  }
+  .backdrop:is([data-starting-style], [data-ending-style]),
+  .modal:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+  .modal.drawer {
+    transform: none;
+    left: 0;
+    top: 0;
+    width: min(320px, 93vw);
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    background: var(--oru-surface);
+  }
+  .modal.drawer .modal-header {
+    position: sticky;
+    top: 0;
+    background: inherit;
+    z-index: 2;
+  }
+  .drawer .sections {
+    padding: var(--oru-space-3) var(--oru-space-4);
+  }
+
+  .modal,
+  .select-menu,
+  .menu-popup {
+    overscroll-behavior: contain;
+  }
+  .drawer {
+    scroll-padding-block: 80px;
+  }
+  .drawer .modal-header {
+    padding-top: max(var(--oru-space-3), env(safe-area-inset-top));
+  }
+  .drawer .section-trigger {
+    white-space: normal;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) {
+    .field input {
+      font-size: var(--oru-font-lg);
+    }
+    :where(
+      .btn,
+      .select-trigger,
+      .section-trigger,
+      .tabs button,
+      .chips button,
+      .segmented button,
+      .check-row,
+      .select-item
+    ) {
+      touch-action: manipulation;
+    }
+    .btn.md,
+    .chips button,
+    .select-trigger,
+    .field {
+      min-height: 40px;
+    }
+    .btn.icon {
+      min-width: 36px;
+      min-height: 36px;
+    }
+    .field .btn.icon {
+      margin-right: -7px;
+    }
+    .select-item,
+    .menu-link,
+    .check-row,
+    .modal-header .btn.icon {
+      min-height: var(--oru-touch-target);
+    }
+    .modal-header {
+      padding: var(--oru-space-2-5) var(--oru-space-3) var(--oru-space-2-5) var(--oru-space-4-5);
+    }
+    .modal-header .btn.icon {
+      width: var(--oru-touch-target);
+    }
+    .section-trigger {
+      min-height: var(--oru-touch-target);
+      white-space: normal;
+    }
+    .segmented {
+      min-height: 40px;
+      max-width: 100%;
+    }
+    .segmented button {
+      min-height: 38px;
+    }
+
+    .tabs button {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+      padding: var(--oru-space-2) var(--oru-space-2-5);
+    }
+  }
+  :where(.modal, .menu-popup, .select-menu) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--oru-scrollbar) transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      .btn,
+      .select-trigger,
+      .field,
+      .input,
+      .chips button,
+      .checkbox,
+      .check-row,
+      .section-trigger,
+      .tabs button,
+      .segmented button,
+      .menu-link,
+      .select-item
+    ) {
+      transition-property: var(--oru-transition-properties);
+      transition-duration: var(--oru-duration-quick);
+      transition-timing-function: var(--oru-ease);
+    }
+    .checkbox,
+    .segmented button {
+      transition-timing-function: var(--oru-ease-out);
+    }
+    .tabs::before,
+    .segmented::before {
+      transition:
+        translate var(--oru-duration-reveal) var(--oru-ease-in-out),
+        width var(--oru-duration-reveal) var(--oru-ease-in-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn :global(.lucide-arrow-right) {
+        transition: translate var(--oru-duration-quick);
+      }
+      .btn:hover :global(.lucide-arrow-right) {
+        translate: 2px;
+      }
+    }
+    .checkbox[data-checked] svg,
+    .btn[aria-pressed='true'] > svg {
+      animation: select-in var(--oru-duration-quick) var(--oru-ease-out);
+    }
+    @keyframes select-in {
+      from {
+        scale: 0.8;
+        opacity: 0.35;
+      }
+    }
+    .section-trigger .chev {
+      transition: transform var(--oru-duration-reveal) var(--oru-ease-out);
+    }
+    .section-panel {
+      transition: height var(--oru-duration-reveal) var(--oru-ease-out);
+    }
+    .tip,
+    .menu-popup,
+    .select-menu,
+    .modal {
+      transition:
+        opacity var(--oru-duration-reveal) var(--oru-ease-out),
+        scale var(--oru-duration-reveal) var(--oru-ease-out);
+    }
+    .tip,
+    .menu-popup,
+    .select-menu {
+      transform-origin: var(--transform-origin);
+    }
+    :is(.tip, .menu-popup, .select-menu):is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      scale: 0.97;
+    }
+    .backdrop {
+      transition: opacity var(--oru-duration-reveal) var(--oru-ease-out);
+    }
+    .modal:not(.drawer):is([data-starting-style], [data-ending-style]) {
+      scale: 0.98;
+    }
+    .modal.drawer {
+      transition:
+        translate var(--oru-duration-reveal) var(--oru-ease-out),
+        opacity var(--oru-duration-quick);
+    }
+    .drawer:is([data-starting-style], [data-ending-style]) {
+      translate: var(--oru-drawer-exit, -100%) 0;
+    }
+    :is(.tip, .menu-popup, .select-menu, .modal, .backdrop)[data-ending-style] {
+      transition-duration: var(--oru-duration-quick);
+      transition-timing-function: var(--oru-ease);
+    }
+  }
+}

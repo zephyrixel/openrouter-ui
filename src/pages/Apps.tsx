@@ -1,7 +1,12 @@
+import clsx from 'clsx'
+import styles from './apps/apps.module.css'
+import catalogStyles from '../styles/catalog.module.css'
+import layout from '../styles/layout.module.css'
+import pages from '../styles/pages.module.css'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, ArrowUpRight, TrendingUp } from 'lucide-react'
-import { Action, Button, Dropdown, Empty, Modal, SearchField } from '../ui/controls'
+import { Action, Button, Dropdown, Empty, Modal, SearchField } from '../ui'
 import { usePreview } from '../ui/usePreview'
 import { match, modelPath, shortName } from '../data/catalog'
 import {
@@ -18,7 +23,6 @@ import {
   type Category,
 } from '../data/apps'
 import { AppIcon, AppItem, AppRanking } from './apps/AppRanking'
-import './apps/apps.css'
 
 const categoryNames = ['All apps', ...Object.values(categories)]
 
@@ -26,10 +30,10 @@ function CategoryCard({ category }: { category: Category }) {
   const name = categories[category]
   const top = rankApps(inCategory(category), 'Today').slice(0, 5)
   return (
-    <section className="panel pad stack g12">
-      <div className="spread">
+    <section className={clsx(layout.panel, layout.pad, layout.stack, layout.g12)}>
+      <div className={clsx(layout.spread,styles.heading)}>
         <h2>Top {name}</h2>
-        <Link className="link" to={categoryPath(category)} aria-label={'View all ' + name}>
+        <Link className={layout.link} to={categoryPath(category)} aria-label={'View all ' + name}>
           View all
         </Link>
       </div>
@@ -52,10 +56,10 @@ function Directory() {
       (category === categoryNames[0] || app.categories.some((id) => categories[id] === category)),
   )
   return (
-    <section id="apps" className="stack g16">
-      <div className="spread">
+    <section id="apps" className={clsx(layout.stack, layout.g16)}>
+      <div className={clsx(layout.spread,styles.heading)}>
         <h2>Global Ranking</h2>
-        <div className="line">
+        <div className={layout.line}>
           <SearchField value={query} onChange={setQuery} placeholder="Search apps..." />
           <Dropdown label="App category" items={categoryNames} value={category} onChange={setCategory} />
           <Dropdown label="Ranking period" items={periods} value={period} onChange={setPeriod} />
@@ -75,7 +79,7 @@ function Directory() {
           </Button>
         </Empty>
       )}
-      <p className="demo">Usage, growth and model suggestions are illustrative.</p>
+      <p className={layout.demo}>Usage, growth and model suggestions are illustrative.</p>
     </section>
   )
 }
@@ -84,23 +88,23 @@ function QuickView({ selection: app, dialog }: ReturnType<typeof usePreview<App>
   return (
     <Modal title={app?.name ?? 'App'} {...dialog}>
       {app && (
-        <div className="stack g16 pad">
+        <div className={clsx(layout.stack, layout.g16, layout.pad)}>
           <p>{app.description}</p>
-          <div className="spread">
+          <div className={clsx(layout.spread,styles.heading)}>
             <span>{formatUsage(app.weekly)} tokens</span>
-            <span className="positive">+{app.growth}% this week</span>
+            <span className={pages.positive}>+{app.growth}% this week</span>
           </div>
-          <div className="stack g4">
+          <div className={clsx(layout.stack, layout.g4)}>
             <small>Suggested model · local example</small>
-            <Link className="row link" to={modelPath(app.model)}>
+            <Link className={clsx(layout.row, layout.link)} to={modelPath(app.model)}>
               {shortName(app.model)} <ArrowUpRight />
             </Link>
           </div>
-          <div className="line">
-            <Action variant="primary" to={appPath(app)}>
+          <div className={layout.line}>
+            <Action as={Link} variant="primary" to={appPath(app)}>
               View app details <ArrowRight />
             </Action>
-            <Action to={'/chat?models=' + app.model.id}>Try in chat</Action>
+            <Action as={Link} to={'/chat?models=' + app.model.id}>Try in chat</Action>
           </div>
         </div>
       )}
@@ -113,50 +117,50 @@ export default function Apps() {
   const popular = rankApps(apps, 'This Week').slice(0, 4)
   const trending = apps.toSorted((a, b) => b.growth - a.growth).slice(0, 8)
   return (
-    <div className="wrap apps-page">
+    <div className={clsx(layout.wrap, styles.appsPage)}>
       <h1>App &amp; Agent Rankings</h1>
-      <section className="app-popular">
+      <section className={styles.appPopular}>
         <h2>Most Popular</h2>
-        <p className="muted">
+        <p className={layout.muted}>
           Largest public apps and agents opting into usage tracking on OpenRouter.{' '}
-          <Link className="link" to="#apps">
+          <Link className={layout.link} to="#apps">
             View more →
           </Link>
         </p>
-        <div className="grid four">
+        <div className={clsx(layout.grid, layout.four)}>
           {popular.map(({ app }) => (
             <button
               key={app.slug}
-              className="app-card panel panel-link pad stack g4"
+              className={clsx(styles.appCard, layout.panel, layout.panelLink, layout.pad, layout.stack, layout.g4)}
               onClick={() => preview.show(app)}
               aria-haspopup="dialog"
             >
-              <span className="app-badge">
+              <span className={styles.appBadge}>
                 <AppIcon app={app} size={24} />
               </span>
               <strong>{app.name}</strong>
-              <p className="description muted">{app.description}</p>
+              <p className={clsx(catalogStyles.description, layout.muted)}>{app.description}</p>
               <span>{formatUsage(app.weekly)} tokens</span>
             </button>
           ))}
         </div>
       </section>
-      <section className="stack g12">
-        <div className="spread">
+      <section className={clsx(layout.stack, layout.g12)}>
+        <div className={clsx(layout.spread,styles.heading)}>
           <h2>Trending</h2>
-          <span className="muted">Fastest growing this week</span>
+          <span className={layout.muted}>Fastest growing this week</span>
         </div>
-        <div className="app-trends row g12">
+        <div className={clsx(styles.appTrends, layout.row, layout.g12)}>
           {trending.map((app) => (
-            <Link key={app.slug} to={appPath(app)} className="panel stack g12">
-              <span className="app-badge">
+            <Link key={app.slug} to={appPath(app)} className={clsx(layout.panel, layout.stack, layout.g12)}>
+              <span className={styles.appBadge}>
                 <AppIcon app={app} size={28} />
               </span>
-              <div className="stack g4">
-                <strong className="truncate">{app.name}</strong>
-                <div className="spread">
+              <div className={clsx(layout.stack, layout.g4)}>
+                <strong className={layout.truncate}>{app.name}</strong>
+                <div className={clsx(layout.spread,styles.heading)}>
                   <span>{formatUsage(app.weekly)}</span>
-                  <span className="positive row g4">
+                  <span className={clsx(pages.positive, layout.row, layout.g4)}>
                     <TrendingUp />+{app.growth}%
                   </span>
                 </div>
@@ -165,7 +169,7 @@ export default function Apps() {
           ))}
         </div>
       </section>
-      <section aria-label="Top apps by category" className="grid app-categories">
+      <section aria-label="Top apps by category" className={clsx(layout.grid, styles.appCategories)}>
         {categoryIds.map((id) => (
           <CategoryCard key={id} category={id} />
         ))}

@@ -10,6 +10,27 @@ async function expectTouchTarget(control: Locator) {
 test.describe('touch navigation', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
 
+  test('theme variable names stay on one line clear of the copy buttons', async ({ page }) => {
+    await page.goto('/components')
+    const controls = page.getByRole('button', { name: /^Copy .+ variable$/ })
+    await expect(controls).toHaveCount(8)
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 360, 390, 1001, 1024]) {
+      await page.setViewportSize({ width, height: 844 })
+      const collisions = await controls.evaluateAll((buttons) =>
+        buttons.filter((button) => {
+          const code = button.parentElement!.querySelector('code')!
+          const label = code.getBoundingClientRect()
+          const action = button.getBoundingClientRect()
+          const wraps = label.height > parseFloat(getComputedStyle(code).lineHeight) + 1
+          const overlaps = label.right > action.left && label.top < action.bottom
+          return wraps || code.scrollWidth > code.clientWidth || overlaps
+        }).length,
+      )
+      expect(collisions, `swatches at ${width}px`).toBe(0)
+    }
+  })
+
   test('the menu marks the current page and search opens an app by touch', async ({ page }) => {
     await page.goto('/models')
     const menu = page.getByRole('button', { name: 'Menu', exact: true })
@@ -67,7 +88,7 @@ test.describe('touch navigation', () => {
     await page.getByRole('button', { name: 'Pinned', exact: true }).tap()
     await expect(page.getByRole('article')).toHaveCount(1)
     await page.getByRole('button', { name: 'Table', exact: true }).tap()
-    await expect(page.locator('.model-table tbody tr')).toHaveCount(1)
+    await expect(page.locator('.oru-catalog__model-table tbody tr')).toHaveCount(1)
     const root = page.locator('html')
     await expect(root).toHaveJSProperty('clientWidth', 320)
     await expect(root).toHaveJSProperty('scrollWidth', 320)
@@ -110,7 +131,7 @@ test.describe('touch navigation', () => {
       .toHaveAttribute('aria-current', 'true')
     await panel.getByRole('button', { name: 'New chat', exact: true }).tap()
     await expect(panel).toBeHidden()
-    const input = page.locator('.chat-input textarea')
+    const input = page.locator('.oru-chat__chat-input textarea')
     await input.fill('Compare costs')
     await page.setViewportSize({ width: 844, height: 390 })
     await expect(input).toHaveValue('Compare costs')
@@ -118,10 +139,10 @@ test.describe('touch navigation', () => {
     const send = page.getByRole('button', { name: 'Send message' })
     await expect(send).toBeInViewport({ ratio: 1 })
     await send.tap()
-    await expect(page.locator('.bubble')).toHaveText('Compare costs')
+    await expect(page.locator('.oru-chat__bubble')).toHaveText('Compare costs')
     await page.setViewportSize({ width: 1024, height: 768 })
     await expect(history).toBeHidden()
-    await expect(page.locator('aside .chat-history')).toBeVisible()
-    await expect(page.locator('.bubble')).toBeInViewport()
+    await expect(page.locator('aside .oru-chat__chat-history')).toBeVisible()
+    await expect(page.locator('.oru-chat__bubble')).toBeInViewport()
   })
 })

@@ -1,7 +1,11 @@
+import clsx from 'clsx'
+import catalogStyles from '../styles/catalog.module.css'
+import layout from '../styles/layout.module.css'
+import { Link } from 'react-router'
 import {useState} from 'react'
 import {useParamsState,usePagination,selected,option} from '../components/catalogState'
 import {ArrowDownWideNarrow,Layers,Pin,GitCompareArrows,Box,Clock,Files,GitBranch,Shapes,SlidersHorizontal,Tags,ScrollText,Coins,MessageSquare,Globe,Database,ShieldCheck,ChartNoAxesCombined,PlugZap,ArrowRightLeft} from 'lucide-react'
-import {CheckRow,Empty,Dropdown,Button,Action,SearchField,Sections} from '../ui/controls'
+import {CheckRow,Empty,Dropdown,Button,Action,SearchField,Sections} from '../ui'
 import {CatalogLayout,DisplayMode,ModalityTabs} from '../components/CatalogLayout'
 import {ModelCard,ModelTable,PageControls} from '../components/Models'
 import {usePreferences} from '../components/preferences'
@@ -53,7 +57,7 @@ function Filters(){
  const values=selected(params,key)
  return {label,icon,active:!!values.length,content:<>
  {key==='series'&&<SearchField value={query} onChange={setQuery} placeholder="Search series..."/>}
- <div className="choices-scroll">{options.filter(s=>key!=='series'||match(s,query)).map(s=><CheckRow label={s} key={s} checked={values.includes(s)} onChange={()=>toggle(key,s)}/>)}</div></>}
+ <div className={catalogStyles.choicesScroll}>{options.filter(s=>key!=='series'||match(s,query)).map(s=><CheckRow label={s} key={s} checked={values.includes(s)} onChange={()=>toggle(key,s)}/>)}</div></>}
  })}/>
  </>
 }
@@ -77,22 +81,22 @@ export default function Catalog(){
  const sort=(v:string)=>set('sort',v==='Newest'?'':v)
  return <CatalogLayout filters={<Filters/>} header={<>
  <h1>Models</h1>
- <div className="row"><Action to="/compare"><GitCompareArrows/>Compare</Action><Action to="/discover" aria-label="Discover Models"><span>Discover<span className="discover-suffix"> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
+ <div className={layout.row}><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action><Action as={Link} to="/discover" aria-label="Discover Models"><span>Discover<span className={catalogStyles.discoverSuffix}> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
  </>} search={
  <SearchField value={query} onChange={v=>set('q',v)}/>
  } tools={<>
- <Dropdown value={order} label="Sort models" items={Object.keys(sorters)} onChange={sort} icon={ArrowDownWideNarrow} className={order==='Newest'?'order-select':'order-select active'}/>
- <Dropdown value={variant} label="Model variants" items={variants} onChange={v=>set('variant',v==='All variants'?'':v)} icon={Layers} className={variant===variants[0]?'variant-select':'variant-select active'}/>
- <Button className="pin-filter" aria-pressed={pinned} aria-label="Pinned" onClick={()=>set('pinned',pinned?'':'1')}><Pin/><span>Pinned</span></Button>
+ <Dropdown value={order} label="Sort models" items={Object.keys(sorters)} onChange={sort} icon={ArrowDownWideNarrow} className={clsx(catalogStyles.orderSelect,order!=='Newest'&&catalogStyles.active)}/>
+ <Dropdown value={variant} label="Model variants" items={variants} onChange={v=>set('variant',v==='All variants'?'':v)} icon={Layers} className={clsx(catalogStyles.variantSelect,variant!==variants[0]&&catalogStyles.active)}/>
+ <Button className={catalogStyles.pinFilter} aria-pressed={pinned} aria-label="Pinned" onClick={()=>set('pinned',pinned?'':'1')}><Pin/><span>Pinned</span></Button>
  <DisplayMode value={view} onChange={v=>set('view',v==='List'?'':v)}/>
  </>}>
- <div className="catalog-tabs"><ModalityTabs withCounts value={mode} onChange={v=>set('mode',v==='All'?'':v)}/></div>
- <div className="catalog-results">
- {params.size>0&&<div className="spread muted result-count"><span role="status">{hits.length} of {models.length} models</span><Button variant="text" onClick={reset}>Reset</Button></div>}
+ <div className={catalogStyles.catalogTabs}><ModalityTabs withCounts value={mode} onChange={v=>set('mode',v==='All'?'':v)}/></div>
+ <div className={catalogStyles.catalogResults}>
+ {params.size>0&&<div className={clsx(layout.spread, layout.muted, catalogStyles.resultCount)}><span role="status">{hits.length} of {models.length} models</span><Button variant="text" onClick={reset}>Reset</Button></div>}
  {!current.length?<Empty title={pinned?'No pinned models found':'No models found'}><Button onClick={reset}>Clear filters</Button></Empty>:
- view==='List'?<div className="stack">{current.map(m=><ModelCard model={m} key={m.id}/>)}</div>:<ModelTable items={current} onSort={sort}/>}
+ view==='List'?<div className={layout.stack}>{current.map(m=><ModelCard model={m} key={m.id}/>)}</div>:<ModelTable items={current} onSort={sort}/>}
  <PageControls {...pagination}/>
- <p className="demo catalog-note">Local catalog snapshot · Usage, rankings and routing flags are illustrative.</p>
+ <p className={clsx(layout.demo, catalogStyles.catalogNote)}>Local catalog snapshot · Usage, rankings and routing flags are illustrative.</p>
  </div>
  </CatalogLayout>
 }

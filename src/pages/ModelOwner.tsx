@@ -1,3 +1,6 @@
+import clsx from 'clsx'
+import layout from '../styles/layout.module.css'
+import styles from './owner.module.css'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
@@ -16,8 +19,7 @@ import {
 } from '../data/catalog'
 import { owners } from '../data/owners'
 import { byUsage } from '../data/examples'
-import { Button } from '../ui/controls'
-import './owner.css'
+import { Button } from '../ui'
 
 const firstPage = 30
 function Inventory({ items }: { items: Model[] }) {
@@ -25,7 +27,7 @@ function Inventory({ items }: { items: Model[] }) {
   const visible = expanded ? items : items.slice(0, firstPage)
   return (
     <section aria-label="Models">
-      <ul className="owner-models" id="owner-inventory">
+      <ul className={styles.ownerModels} id="owner-inventory">
         {visible.map((model) => (
           <li key={model.id}>
             <ModelCard summary model={model} />
@@ -34,7 +36,7 @@ function Inventory({ items }: { items: Model[] }) {
       </ul>
       {items.length > firstPage && (
         <Button
-          className="inventory-toggle"
+          className={styles.inventoryToggle}
           aria-expanded={expanded}
           aria-controls="owner-inventory"
           onClick={() => setExpanded(!expanded)}
@@ -58,7 +60,7 @@ function Inventory({ items }: { items: Model[] }) {
 
 function ModelLink({ model }: { model: Model }) {
   return (
-    <Link className="link" to={modelPath(model)}>
+    <Link className={layout.link} to={modelPath(model)}>
       {shortName(model)}
     </Link>
   )
@@ -80,24 +82,24 @@ export default function ModelOwner() {
   const catalog = '/models?series=' + id
 
   return (
-    <div className="wrap owner-page stack g24" key={id}>
-      <div className="stack g12">
-        <h1 className="row g12">
+    <div className={clsx(layout.wrap, styles.ownerPage, layout.stack, layout.g24)} key={id}>
+      <div className={clsx(layout.stack, layout.g12)}>
+        <h1 className={clsx(layout.row, layout.g12)}>
           <Brand name={id} size={24} />
           {name}
         </h1>
         <p>
           Explore {items.length} {name} {items.length === 1 ? 'model' : 'models'} available through the{' '}
-          <Link className="link" to="/docs">
+          <Link className={layout.link} to="/docs">
             OpenRouter unified API
           </Link>
           . This catalog includes {outputs} output. Compare release dates, context windows and pricing,
           or open a model to see its providers and supported parameters.
         </p>
       </div>
-      <div className="spread inventory-links">
-        <span className="muted">Latest release · {released(newest)}</span>
-        <Link className="link row" to={catalog}>
+      <div className={clsx(layout.spread, styles.inventoryLinks)}>
+        <span className={layout.muted}>Latest release · {released(newest)}</span>
+        <Link className={clsx(layout.link, layout.row)} to={catalog}>
           Filter in Models <ArrowRight />
         </Link>
       </div>
@@ -109,10 +111,10 @@ export default function ModelOwner() {
       />
       <Inventory items={items} />
       {leaders.length > 1 && (
-        <section className="stack g12">
+        <section className={clsx(layout.stack, layout.g12)}>
           <h2>Popular comparisons</h2>
           {leaders.slice(1).map((m) => (
-            <Link key={m.id} className="row link" to={compareLink([leaders[0], m])}>
+            <Link key={m.id} className={clsx(layout.row, layout.link)} to={compareLink([leaders[0], m])}>
               {shortName(leaders[0])} vs {shortName(m)} <ArrowRight />
             </Link>
           ))}

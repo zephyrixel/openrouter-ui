@@ -1,6 +1,8 @@
+import { Loading } from './Loading'
+import shell from '../styles/shell.module.css'
 import { lazy, Suspense } from 'react'
 import type { Model } from '../data/catalog'
-import { Modal } from '../ui/controls'
+import { Modal } from '../ui'
 
 const SearchPalette = lazy(() => import('./SearchPalette'))
 
@@ -18,9 +20,9 @@ export function SearchDialog({ open, title = 'Select a model', ...props }: Searc
       onOpenChange={visible => { if (!visible) props.onClose() }}
       title={props.onPick ? title : 'Search'}
       hideHeader
-      className="palette"
+      className={shell.palette}
     >
-      <Suspense fallback={<p className="pad muted" role="status">Loading search…</p>}>
+      <Suspense fallback={<Loading search />}>
         <SearchPalette {...props} title={title} />
       </Suspense>
     </Modal>

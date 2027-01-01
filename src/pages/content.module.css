@@ -1,0 +1,268 @@
+.pricing-page {
+  padding-block: var(--oru-space-16) 88px;
+}
+.pricing-page header {
+  align-items: center;
+  text-align: center;
+  padding-bottom: var(--oru-space-16);
+}
+.pricing-page h1,
+.about-page h1 {
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: var(--oru-weight-bold);
+}
+.pricing-page header p,
+.about-page p {
+  font-size: var(--oru-font-lg);
+  line-height: var(--oru-leading-relaxed);
+  color: var(--oru-muted);
+}
+.pricing-page header .plan-actions {
+  margin-top: var(--oru-space-2);
+}
+.plan-picker {
+  display: none;
+}
+.price-table {
+  border-radius: var(--oru-radius-2xl);
+  margin-bottom: var(--oru-space-4);
+}
+.price-table table {
+  white-space: normal;
+  table-layout: fixed;
+}
+.price-table th,
+.price-table td {
+  padding: var(--oru-space-4) var(--oru-space-5);
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-right: 1px solid var(--oru-line);
+}
+.price-table th:last-child,
+.price-table td:last-child {
+  border-right: 0;
+}
+.price-table th:first-child {
+  width: 27%;
+}
+.price-table thead th {
+  font-size: var(--oru-font-xl);
+  font-weight: var(--oru-weight-semibold);
+  color: var(--oru-text);
+  height: 72px;
+}
+.price-table tbody th {
+  background: none;
+  color: var(--oru-text);
+}
+.price-table tbody th a:hover {
+  color: var(--oru-accent);
+}
+.price-table tbody th svg {
+  width: 13px;
+  color: var(--oru-quiet);
+}
+.plan-details {
+  margin: var(--oru-space-16) auto 0;
+  max-width: 800px;
+}
+.plan-details h2 {
+  font-size: var(--oru-font-title-sm);
+  margin-top: var(--oru-space-8);
+}
+.plan-details [data-slot='section-panel'] p,
+.docs-page [data-slot='section-panel'] p {
+  color: var(--oru-muted);
+  padding: var(--oru-space-3) var(--oru-space-2);
+}
+.about-page {
+  max-width: 1120px;
+}
+.about-page section {
+  padding-block: 72px;
+}
+.about-page section + section {
+  border-top: 1px solid var(--oru-line);
+}
+.about-page h2,
+.docs-page h1 {
+  font-size: var(--oru-font-4xl);
+  font-weight: var(--oru-weight-bold);
+}
+.about-intro {
+  align-items: center;
+  text-align: center;
+  gap: var(--oru-space-6);
+}
+.about-intro p {
+  max-width: 740px;
+  line-height: var(--oru-leading-relaxed);
+  font-size: var(--oru-font-xl);
+}
+[data-theme='dark'] .about-intro img {
+  filter: invert(1);
+}
+.about-intro dl {
+  width: 100%;
+  margin-top: var(--oru-space-10);
+}
+.about-intro dl > div {
+  flex-direction: column-reverse;
+}
+.about-intro dd {
+  font-size: var(--oru-font-6xl);
+  font-weight: var(--oru-weight-emphasis);
+  letter-spacing: -0.04em;
+}
+.about-intro dt {
+  color: var(--oru-muted);
+}
+.about-page article svg {
+  width: 24px;
+  height: 24px;
+}
+.about-page section:last-child {
+  align-items: center;
+  text-align: center;
+}
+.blog-page {
+  padding-block: var(--oru-space-14) 96px;
+  max-width: 1152px;
+}
+.blog-page h1 {
+  font-size: var(--oru-font-6xl);
+  font-weight: var(--oru-weight-bold);
+}
+.blog-page > [data-slot='tabs'] {
+  margin-block: var(--oru-space-7) var(--oru-space-10);
+}
+.blog-feed {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: var(--oru-space-10);
+  margin-bottom: var(--oru-space-16);
+}
+.post:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.post img {
+  width: 100%;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  border-radius: var(--oru-radius-xl);
+  border: 1px solid var(--oru-line);
+  background: var(--oru-soft);
+}
+.post h2 {
+  font-size: var(--oru-font-2xl);
+  font-weight: var(--oru-weight-semibold);
+  line-height: var(--oru-leading-heading);
+}
+.post.featured h2 {
+  font-size: var(--oru-font-4xl);
+}
+.post p {
+  font-size: var(--oru-font-lg);
+  color: var(--oru-muted);
+}
+.blog-page > .posts {
+  margin-block: var(--oru-space-8);
+  gap: var(--oru-space-9) var(--oru-space-6);
+}
+.blog-page > [data-slot='button'] {
+  display: flex;
+  margin: auto;
+}
+.docs-page [data-slot='chapter-content'] {
+  max-width: 800px;
+  font-size: var(--oru-font-lg);
+}
+.docs-page [data-slot='chapter-title'] h2 {
+  font-size: var(--oru-font-2xl);
+}
+@media (max-width: 900px) {
+  .price-table :is(td, th) {
+    padding-inline: var(--oru-space-3);
+  }
+  .blog-feed {
+    gap: 22px;
+  }
+  .post h2 {
+    font-size: var(--oru-font-lg);
+  }
+  .post.featured h2 {
+    font-size: var(--oru-font-3xl);
+  }
+}
+@media (max-width: 767px) {
+  .pricing-page,
+  .blog-page {
+    padding-block: var(--oru-space-8) var(--oru-space-12);
+  }
+  .pricing-page header {
+    padding-bottom: var(--oru-space-6);
+  }
+  .pricing-page header [data-slot='button'] {
+    padding-inline: var(--oru-space-4);
+  }
+  .pricing-page h1,
+  .about-page h1,
+  .blog-page h1 {
+    font-size: var(--oru-font-4xl);
+  }
+  .plan-picker {
+    display: block;
+    margin-bottom: var(--oru-space-4);
+  }
+  .plan-picker [data-slot='segmented'] {
+    width: 100%;
+  }
+  .plan-picker button {
+    padding-inline: 5px;
+    flex: 1;
+    font-size: var(--oru-font-xs);
+  }
+  .price-table th:first-child {
+    width: 55%;
+  }
+  .price-table [data-current='false'] {
+    display: none;
+  }
+  .price-table :is(th, td) {
+    padding-block: var(--oru-space-3);
+  }
+  .price-table thead th {
+    height: 48px;
+  }
+  .about-page section {
+    padding-block: var(--oru-space-10);
+  }
+  .about-intro dl {
+    margin-top: var(--oru-space-2);
+  }
+  .about-intro dd {
+    font-size: var(--oru-font-4xl);
+  }
+  .about-page h2 {
+    font-size: 26px;
+  }
+  .blog-feed {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--oru-space-7);
+  }
+  .blog-page > [data-slot='tabs'] {
+    margin: var(--oru-space-4) 0 22px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.price-table tbody th a) {
+    transition-property: var(--oru-transition-properties);
+    transition-duration: var(--oru-duration-quick);
+    transition-timing-function: var(--oru-ease);
+  }
+}

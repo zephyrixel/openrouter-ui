@@ -1,10 +1,13 @@
+import clsx from 'clsx'
+import styles from './content.module.css'
+import layout from '../styles/layout.module.css'
+import pages from '../styles/pages.module.css'
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowRight,Check,Minus} from 'lucide-react'
-import {Action,Choices,Sections} from '../ui/controls'
+import {Action,Choices,Sections} from '../ui'
 import {CostCalculator} from '../components/CostCalculator'
 import {preset} from '../data/catalog'
-import './content.css'
 
 const tiers=['Free','Standard','Business','Enterprise']
 type Feature=[string,number|string[],string?]
@@ -42,26 +45,26 @@ const questions=[
 export default function Pricing(){
  const [tier,setTier]=useState(tiers[0])
  const [model,setModel]=useState(preset('openai/gpt-4o'))
- return <div className="wrap pricing-page">
- <header className="stack g16">
+ return <div className={clsx(layout.wrap, styles.pricingPage)}>
+ <header className={clsx(layout.stack, layout.g16)}>
  <h1>Pricing</h1>
  <p>Plans for indie hackers, AI native startups, growing teams, and enterprises</p>
- <div className="row g12"><Action to="/docs" variant="primary" size="lg">Get started <ArrowRight/></Action><a href="https://openrouter.ai/enterprise" className="btn lg outline">Talk to sales</a></div>
+ <div className={clsx(layout.row, layout.g12,styles.planActions)}><Action as={Link} to="/docs" variant="primary" size="lg">Get started <ArrowRight/></Action><Action href="https://openrouter.ai/enterprise"  size="lg">Talk to sales</Action></div>
  </header>
- <div className="plan-picker"><Choices label="Pricing plan" items={tiers} value={tier} onChange={setTier}/></div>
- <div className="table-wrap price-table">
+ <div className={styles.planPicker}><Choices label="Pricing plan" items={tiers} value={tier} onChange={setTier}/></div>
+ <div className={clsx(layout.tableWrap, styles.priceTable)}>
  <table><thead><tr><th scope="col">Feature</th>{tiers.map(name=><th key={name} data-current={tier===name} scope="col">{name}</th>)}</tr></thead>
  <tbody>{features.map(([name,values,link])=><tr key={name}>
- <th scope="row">{link?<Link to={link} className="row">{name}<ArrowRight/></Link>:name}</th>
- {tiers.map((t,i)=><td key={t} data-current={tier===t}>{typeof values==='number'?i>=values?<Check aria-label="Yes" className="positive"/>:<Minus aria-label="No" className="quiet"/>:values[i]}</td>)}
+ <th scope="row">{link?<Link to={link} className={layout.row}>{name}<ArrowRight/></Link>:name}</th>
+ {tiers.map((t,i)=><td key={t} data-current={tier===t}>{typeof values==='number'?i>=values?<Check aria-label="Yes" className={pages.positive}/>:<Minus aria-label="No" className={layout.quiet}/>:values[i]}</td>)}
  </tr>)}</tbody></table>
  </div>
- <p className="demo">Local snapshot from January 2027. See <a href="https://openrouter.ai/pricing" className="link">official pricing</a> for current plans and terms.</p>
- <div className="stack g24 plan-details">
+ <p className={layout.demo}>Local snapshot from January 2027. See <a href="https://openrouter.ai/pricing" className={layout.link}>official pricing</a> for current plans and terms.</p>
+ <div className={clsx(layout.stack, layout.g24, styles.planDetails)}>
  <CostCalculator model={model} choose={setModel}/>
  <h2>Frequently Asked Questions</h2>
  <Sections groups={questions.map(([label,text])=>({label,content:<p>{text}</p>}))}/>
- <div className="line"><Action to="/collections/free">Free models</Action><Action to="/compare">Compare prices</Action></div>
+ <div className={layout.line}><Action as={Link} to="/collections/free">Free models</Action><Action as={Link} to="/compare">Compare prices</Action></div>
  </div>
  </div>
 }

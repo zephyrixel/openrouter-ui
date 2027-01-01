@@ -44,7 +44,7 @@ test('blocked browser storage allows in-page pin, theme and notice changes', asy
   await page.goto('/models')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await page.getByRole('button', { name: 'Dismiss' }).click()
-  await expect(page.locator('.notice')).toHaveCount(0)
+  await expect(page.locator('.oru-shell__notice')).toHaveCount(0)
   await expect(page.getByText(/couldn.t save .*announcement/i)).toBeVisible()
   await page.getByRole('button', { name: 'Pin model', exact: true }).first().click()
   await expect(page.getByText(/couldn.t save .*pinned models/i)).toBeVisible()
