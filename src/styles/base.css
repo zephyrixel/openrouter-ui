@@ -34,7 +34,6 @@ code,pre,kbd{font-family:var(--mono)}
 kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
-body{min-width:320px}
 #root{isolation:isolate}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .shell{--top:calc(var(--nav-h) + var(--bar,0px));min-height:100dvh;display:flex;flex-direction:column}
@@ -65,8 +64,7 @@ body{min-width:320px}
 .grid.two{--cols:2}.grid.four{--cols:4}
 .empty{min-height:240px;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center;color:var(--muted);padding:20px}
 .empty>svg{width:26px;height:26px}
-.panel-link{transition:border-color .15s,box-shadow .15s,transform .15s}
-.panel-link:hover{border-color:var(--strong-line);box-shadow:var(--popup);transform:translateY(-1px)}
+.panel-link:hover{border-color:var(--strong-line);box-shadow:var(--popup)}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;height:26px;border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:500;white-space:nowrap;border-radius:999px}
 button.pill:hover,a.pill:hover{background:var(--hover)}
 .dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--color,var(--accent))}
@@ -85,6 +83,5 @@ td a:hover{text-decoration:underline}
 td:first-child{font-weight:500}
 .table-wrap .row{gap:6px}
 @media(max-width:1000px){.grid,.grid.four{--cols:2}}
-@media(max-width:767px){:root{--gutter:16px;--nav-h:48px;--notice-h:40px;scrollbar-gutter:auto}.desktop{display:none!important}.page{padding-block:22px 50px}.pad{padding:16px}.grid,.grid.four,.grid.two{--cols:1}.g32{gap:24px}.spread{flex-wrap:wrap}th,td{padding-inline:12px}}
+@media(max-width:767px){:root{--gutter:16px;--nav-h:52px;--notice-h:44px;scrollbar-gutter:auto}.desktop{display:none!important}.page{padding-block:22px 50px}.pad{padding:16px}.grid,.grid.four,.grid.two{--cols:1}.g32{gap:24px}.spread{flex-wrap:wrap}th,td{padding-inline:12px}}
 @media(min-width:768px){.mobile{display:none!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

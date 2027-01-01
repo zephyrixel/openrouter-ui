@@ -16,7 +16,7 @@ async function box(page:Page,selector:string,dimensions:Partial<Record<'x'|'y'|'
  }
 }
 
-test('desktop reference sizes at 1440 × 960, DPR 1',async({page})=>{
+test('desktop reference sizes for home, catalog and search at 1440 × 960, DPR 1',async({page})=>{
  await visit(page,'/')
  await box(page,'.top-nav',{height:56})
  await box(page,'.wordmark span',{width:131,height:24})
@@ -34,14 +34,30 @@ test('desktop reference sizes at 1440 × 960, DPR 1',async({page})=>{
  await box(page,'.model-card',{x:290,y:272,width:1109,height:178})
  await box(page,'.model-card + .model-card',{y:458,height:144})
  await page.locator('.nav-search').click()
+ await expect(page.getByRole('combobox',{name:'Global search'})).toBeFocused()
  await box(page,'.palette',{width:672,height:595})
  await page.keyboard.press('Escape')
+})
+
+test('desktop reference sizes for providers, models and collections',async({page})=>{
  await visit(page,'/providers')
  await box(page,'.tools .field',{width:320,height:40})
  await box(page,'.providers-table',{y:230})
  await visit(page,'/openai/gpt-4o')
  await box(page,'.chapters nav',{width:200})
  await box(page,'.chapter-content',{x:313})
+ await visit(page,'/openai')
+ await box(page,'.owner-page h1',{x:353,y:181,width:720,height:24})
+ await box(page,'.owner-page .trend',{y:352,height:320})
+ await box(page,'.owner-models li',{y:696,height:177})
+ await visit(page,'/collections')
+ await box(page,'.collections .panel',{x:167,y:298,width:534,height:228})
+ await visit(page,'/collections/image-models')
+ await box(page,'.collection-detail h1',{x:281,y:184,width:864,height:43})
+ await box(page,'.collection-list .model-summary',{width:864,height:151})
+})
+
+test('desktop reference sizes for comparison, analytics and chat',async({page})=>{
  await visit(page,'/compare')
  await box(page,'.compare-slot',{width:602,height:60})
  await expect(page.locator('.presets a')).toHaveCount(4)
@@ -50,6 +66,14 @@ test('desktop reference sizes at 1440 × 960, DPR 1',async({page})=>{
  await visit(page,'/rankings')
  await box(page,'.rank-tabs',{x:97,y:125})
  await box(page,'.chapter-content',{x:321,y:201})
+ await visit(page,'/apps')
+ await box(page,'.app-card',{x:97,y:248,width:296,height:160})
+ await box(page,'.app-trends a',{x:97,y:500,width:192,height:146})
+ await box(page,'.app-categories>section',{x:97,y:709,width:395,height:432})
+ await visit(page,'/apps/claude-code')
+ await box(page,'.app-summary dl',{x:289,y:257,width:848,height:71})
+ await box(page,'.app-detail>section',{y:406,height:425})
+ await box(page,'.app-detail .chart',{x:310,width:806,height:320})
  await visit(page,'/benchmarks')
  await box(page,'.chips button',{height:32})
  await expect(page.locator('button.benchmark-row').first()).toHaveCSS('display','grid')
@@ -58,8 +82,8 @@ test('desktop reference sizes at 1440 × 960, DPR 1',async({page})=>{
  await box(page,'.chat-input',{width:896,height:90})
 })
 
-const pages=['/','/models','/models?view=Table','/providers','/providers/openai','/openai/gpt-4o','/compare','/compare?models=openai/gpt-4o,anthropic/claude-opus-5.6,google/gemini-4-neon,openai/gpt-6.2-astra','/discover','/rankings','/apps','/benchmarks','/collections','/collections/free','/chat','/pricing','/docs','/about','/blog','/components']
-for(const width of [1920,1440,1280,1024,768,390]){
+const pages=['/','/models','/models?view=Table','/providers','/providers/openai','/openai','/openai/gpt-4o','/compare','/compare?models=openai/gpt-4o,anthropic/claude-opus-5.6,google/gemini-4-neon,openai/gpt-6.2-astra','/discover','/rankings','/apps','/apps/claude-code','/apps/category/coding','/benchmarks','/collections','/collections/free','/collections/image-models','/chat','/pricing','/docs','/about','/blog','/components']
+for(const width of [1920,1440,1280,1024,768,390,320]){
  test('all public views load locally and contain horizontal scrolling at '+width+'px',async({page})=>{
  test.setTimeout(150000)
  const errors:string[]=[]
@@ -70,7 +94,7 @@ for(const width of [1920,1440,1280,1024,768,390]){
  errors.push('remote dependency')
  return route.abort()
  })
- await page.setViewportSize({width,height:width===390?844:960})
+ await page.setViewportSize({width,height:width===320?640:width===390?844:960})
  for(const path of pages){
  await visit(page,path)
  await page.evaluate(async()=>{

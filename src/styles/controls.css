@@ -1,4 +1,4 @@
-.btn,.select-trigger,.field,.segmented,.select-item,.chips button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--radius);height:32px;white-space:nowrap;padding:0 12px;transition:background .15s,color .15s,border-color .15s}
+.btn,.select-trigger,.field,.segmented,.select-item,.chips button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--radius);height:32px;white-space:nowrap;padding:0 12px}
 .btn,.chips button{font-weight:500;justify-content:center;flex:none}
 .btn.outline,.chips button{background:var(--bg);box-shadow:var(--shadow)}
 .btn.primary{background:var(--accent);color:var(--bg);border-color:transparent}
@@ -11,7 +11,6 @@
 .btn.primary:hover{background:var(--accent-hover)}
 .btn.soft:hover{border-color:var(--accent)}
 .btn.text:hover{text-decoration:underline}
-.btn:active{transform:translateY(1px)}
 .btn[aria-pressed=true],.btn[data-popup-open]{color:var(--accent);background:var(--tint)}
 .btn.icon{width:30px;height:30px;padding:0}
 .btn.sm{height:26px;padding-inline:8px;font-size:12px}
@@ -42,9 +41,9 @@
 .section-trigger{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:12px 8px;border-radius:6px;line-height:1.625;font-size:14px;font-weight:500;white-space:nowrap}
 .section-trigger:hover{background:var(--hover)}
 .section-trigger.active{color:var(--accent)}
-.section-trigger .chev{margin-left:auto;transition:transform .15s}
+.section-trigger .chev{margin-left:auto}
 .section-trigger[data-panel-open] .chev{transform:rotate(180deg)}
-.section-panel{overflow:hidden;transition:height .18s;height:var(--accordion-panel-height)}
+.section-panel{overflow:hidden;height:var(--accordion-panel-height)}
 .section-panel[data-starting-style],.section-panel[data-ending-style]{height:0}
 .section-panel>div{padding-bottom:8px}
 .segmented,.tabs,.chips{display:flex;align-items:center;flex:none}
@@ -59,11 +58,35 @@
 .count{font-variant-numeric:tabular-nums;color:var(--muted)}
 .chips{gap:8px;flex-wrap:wrap}
 .chips button[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.backdrop{position:fixed;inset:0;background:#08071655;z-index:110;transition:opacity .15s}
-.modal{position:fixed;z-index:111;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 28px));max-height:calc(100dvh - 38px);overflow:auto;outline:none;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--popup);transition:opacity .15s}
+.backdrop{position:fixed;inset:0;background:#08071655;z-index:110}
+.modal{position:fixed;z-index:111;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 28px));max-height:calc(100dvh - 38px);overflow:auto;outline:none;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--popup)}
 .modal-header{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}
 .modal-header h2{font-size:16px}
 .backdrop:is([data-starting-style],[data-ending-style]),.modal:is([data-starting-style],[data-ending-style]){opacity:0}
 .modal.drawer{transform:none;left:0;top:0;width:min(320px,93vw);height:100dvh;max-height:none;border-radius:0;background:var(--surface)}
 .modal.drawer .modal-header{position:sticky;top:0;background:inherit;z-index:2}
 .drawer .sections{padding:12px 16px}
+
+.modal,.select-menu,.menu-popup,.suggestions{overscroll-behavior:contain}
+.drawer{scroll-padding-block:80px}
+.drawer .modal-header{padding-top:max(12px,env(safe-area-inset-top))}
+.drawer .drawer-bottom{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.drawer .section-trigger{white-space:normal}
+.drawer .section-panel .choices-scroll .check-row{height:44px;margin-bottom:0}
+
+@media (max-width:767px), (pointer:coarse) {
+  input:not([type=checkbox]), textarea, select { font-size: 16px }
+  :where(a, button, label, [role=option]) { touch-action: manipulation }
+  .btn.md, .chips button, .select-trigger, .field { min-height: 40px }
+  .btn.icon { min-width: 36px; min-height: 36px }
+  .field .btn.icon { margin-right: -7px }
+  .select-item, .menu-link, .check-row, .modal-header .btn.icon { min-height: 44px }
+  .select-item { height: auto }
+  .modal-header { padding: 10px 12px 10px 18px }
+  .modal-header .btn.icon { width: 44px }
+  .section-trigger { min-height: 44px; white-space: normal }
+  .segmented { min-height: 40px; max-width: 100% }
+  .segmented button { min-height: 38px }
+  .legend { gap: 4px 12px }
+  .legend button { min-height: 36px; overflow-wrap: anywhere }
+}

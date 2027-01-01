@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowUpRight,Boxes,Brain,CodeXml,FileBox,GitBranch,Image,ScanSearch,SquareTerminal,type LucideIcon} from 'lucide-react'
 import {Action,Choices,Modal} from '../ui/controls'
+import { usePreview } from '../ui/usePreview'
 import {Brand} from '../components/Brand'
 import {models,owner,shortName,hasMode,modelPath,compareLink,sample} from '../data/catalog'
 import {byUsage,frontier,visualModels} from '../data/examples'
@@ -40,7 +41,7 @@ function results(benchmark:TestCase){
 }
 export default function Benchmarks(){
  const [category,setCategory]=useState('All')
- const [selected,setSelected]=useState<TestCase|null>(null)
+ const {selection:selected,show,dialog}=usePreview<TestCase>()
  return <div className="wrap benchmark-page stack">
  <section className="spread">
  <div className="stack g12"><h1>Benchmarks</h1>
@@ -58,13 +59,13 @@ export default function Benchmarks(){
  const [label,description]=test
  const ranked=results(test)
  const best=[ranked[0],ranked.toSorted((a,b)=>a.cost.localeCompare(b.cost))[0],ranked.toSorted((a,b)=>parseFloat(a.speed)-parseFloat(b.speed))[0]]
- return <button key={label} className="benchmark-row" onClick={()=>setSelected(test)}>
+ return <button key={label} className="benchmark-row" onClick={()=>show(test)}>
  <span className="stack g4"><strong>{label}</strong><span className="muted">{description}</span><small>{ranked.length} models · Last run Dec 21, 2026</small></span>
  {best.map(({m,quality,cost,speed},i)=><span className="stack g4" key={i}><b>{[quality,cost,speed][i]}</b><span className="row muted"><Brand name={owner(m)} size={18}/><span className="truncate">{shortName(m)}</span></span></span>)}
  </button>
  })}
  </div></section>)}
- <Modal title={selected?.[0]??'Benchmark'} open={!!selected} onOpenChange={()=>setSelected(null)} className="benchmark-modal">
+ <Modal title={selected?.[0]??'Benchmark'} {...dialog} className="benchmark-modal">
  {selected&&<div className="pad stack g16"><p>{selected[1]}</p><div className="table-wrap">
  <table><thead><tr><th>Model</th><th>Quality</th><th>Value</th><th>Speed</th></tr></thead><tbody>
  {results(selected).map(({m,quality,cost,speed})=><tr key={m.id}><td><Link to={modelPath(m)}>{shortName(m)}</Link></td><td>{quality}</td><td>{cost}</td><td>{speed}</td></tr>)}</tbody></table>

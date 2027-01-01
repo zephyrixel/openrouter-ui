@@ -57,8 +57,9 @@ export default function Providers(){
  return !list.length||list.some(s=>accept(p,s))
  })).sort((a,b)=>direction*(sort==='Provider'?a.name.localeCompare(b.name):sort==='Models'?a.items.length-b.items.length:sort==='Monthly tokens'?a.monthly-b.monthly:a.daily-b.daily))
  const {current,pagination}=usePagination(filtered)
- return <div className="providers"><CatalogLayout filters={<Filters/>} header={<><h1>Providers</h1><Action to="/compare"><GitCompareArrows/>Compare</Action></>} tools={<>
+ return <div className="providers"><CatalogLayout filters={<Filters/>} header={<><h1>Providers</h1><Action to="/compare"><GitCompareArrows/>Compare</Action></>} search={
  <SearchField value={query} onChange={v=>set('q',v)} placeholder="Search providers..."/>
+ } tools={<>
  <span role="status" className="quiet">{filtered.length} of {directory.length} providers</span>
  <DisplayMode value={view} onChange={v=>set('view',v==='List'?v:'')}/>
  </>}>

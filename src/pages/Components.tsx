@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {Bell,Boxes,Check,CircleDollarSign,Command,ExternalLink,GitCompareArrows,Layers,Palette,PanelTop,Pin,Search,Table2,TextCursorInput} from 'lucide-react'
 import {toast} from 'sonner'
 import {Action,Button,CheckRow,Choices,CopyButton,Dropdown,Empty,Modal,SearchField,Sections,Tip} from '../ui/controls'
+import { usePreview } from '../ui/usePreview'
 import {PageHeading,ChapterLayout,ChapterTitle,anchor,type Chapter} from '../components/PageParts'
 import {ThemeButton} from '../components/Shell'
 import {usePreferences} from '../components/preferences'
@@ -9,7 +10,7 @@ import {Brand,Formats,ModelName} from '../components/Brand'
 import {ModelCard,ModelTable} from '../components/Models'
 import {SearchDialog} from '../components/Search'
 import {CostCalculator} from '../components/CostCalculator'
-import {byId,compareLink,flagship,match,owner,preset} from '../data/catalog'
+import {compareLink,flagship,match,owner,preset} from '../data/catalog'
 import './components.css'
 
 const chapters:Chapter[]=[
@@ -45,18 +46,18 @@ function Inputs(){
  </div>
 }
 function Overlays(){
- const [show,setShow]=useState<'modal'|'drawer'|null>(null)
+ const {selection,show,dialog}=usePreview<'modal' | 'drawer'>()
  const {search}=usePreferences()
- return <><div className="line"><Button onClick={()=>setShow('modal')}>Open dialog</Button><Button onClick={()=>setShow('drawer')}>Open drawer</Button><Button onClick={search}><Search/>Search <kbd><Command/> K</kbd></Button></div>
- <Modal title="Preview" open={!!show} onOpenChange={()=>setShow(null)} className={show==='drawer'?'drawer':''}>
- <div className="stack pad g16"><p>Press Escape or choose Close to return to the page.</p><Button variant="primary" onClick={()=>setShow(null)}><Check/>Close preview</Button></div></Modal>
+ return <><div className="line"><Button onClick={()=>show('modal')}>Open dialog</Button><Button onClick={()=>show('drawer')}>Open drawer</Button><Button onClick={search}><Search/>Search <kbd><Command/> K</kbd></Button></div>
+ <Modal title="Preview" {...dialog} className={selection==='drawer'?'drawer':''}>
+ <div className="stack pad g16"><p>Press Escape or choose Close to return to the page.</p><Button variant="primary" onClick={()=>dialog.onOpenChange(false)}><Check/>Close preview</Button></div></Modal>
  <Sections groups={[{label:'Keyboard shortcuts',content:<p>Use Ctrl / ⌘ K to search. Use the arrow keys to move and Enter to select. Escape returns to the previous control.</p>},{label:'Data sources',content:<p>Prices and model capabilities are from a local catalog snapshot. Usage charts and provider metrics are examples.</p>}]}/></>
 }
 
 function Pinned(){
  const {pins,togglePin}=usePreferences()
  const [choose,setChoose]=useState(false)
- const items=pins.flatMap(id=>byId.get(id)??[])
+ const items=pins.map(preset)
  return <>
  <div className="line">
  <Button onClick={()=>setChoose(true)}><Pin/>Pin a model</Button>

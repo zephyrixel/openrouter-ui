@@ -36,3 +36,20 @@
 @media(max-width:1000px){.starters{gap:6px}.starters button{font-size:12px;overflow-wrap:anywhere}}
 @media(max-width:767px){.chat-tools{padding-inline:8px}.composer,.transcript>div{width:calc(100% - 24px)}.composer{padding-bottom:10px}.selected-models .btn.md{max-width:176px}.starters{display:flex;overflow:auto;scrollbar-width:none}.starters button{flex:0 0 154px}.chat-welcome{gap:8px}.chat-welcome p{font-size:13px}.composer .demo{font-size:11px}}
 @media(max-height:600px){.chat-welcome{display:none}.composer{margin-top:auto}.starters{display:none}}
+.chat-tools .chat-history-trigger, .drawer .chat-history .desktop { display: none }
+@media (max-width: 1023px) {
+  .chat-page > aside, .chat-tools .expand-history { display: none }
+  .chat-tools .chat-history-trigger { display: inline-flex }
+  .chat-tools .btn.icon, .chat-input .btn.icon { width: 44px; height: 44px }
+  .chat-tools .selected-models .btn.md { height: 44px }
+  .composer { padding-bottom: max(10px, env(safe-area-inset-bottom)) }
+  .chat-entry { min-height: 44px }
+}
+@media (max-width: 599px) {
+  .chat-tools { gap: 4px; padding-block: 6px }
+  .chat-tools > .row { gap: 2px }
+  .selected-models .btn.md { max-width: min(176px, calc(100vw - 210px)) }
+  .chat-tools:has(.selected-models > div + div) { flex-wrap: wrap }
+  .chat-tools:has(.selected-models > div + div) > .grow { flex-basis: 100% }
+  .chat-tools:has(.selected-models > div + div) > :last-child { margin-left: auto }
+}

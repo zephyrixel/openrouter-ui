@@ -116,7 +116,7 @@ export default function Chat(){
  <div className="rule"/>
  <small className="quiet">This session</small>
  <div className="grow stack g4">{filtered.length?filtered.map(t=>
- <button className="row chat-entry" aria-current={t===chat?'true':undefined} key={t.id} onClick={()=>select(t.id)}><MessageCircle/><span className="truncate">{title(t)}</span></button>):<Empty title="No chats found"/>}</div>
+ <button className="row chat-entry" aria-label={'Open conversation '+title(t)} aria-current={t===chat?'true':undefined} key={t.id} onClick={()=>select(t.id)}><MessageCircle/><span className="truncate">{title(t)}</span></button>):<Empty title="No chats found"/>}</div>
  <Button variant="ghost" onClick={()=>setPanel('about')}><Info/>About the playground</Button>
  </div>
  return <div className="chat-page">
@@ -124,8 +124,8 @@ export default function Chat(){
  <div className="chat-main">
  <div className="spread chat-tools">
  <div className="row grow">
- <Button size="icon" variant="ghost" className="mobile" aria-label="Chat history" onClick={()=>setPanel('history')}><PanelLeft/></Button>
- {!sidebar&&<Button size="icon" variant="ghost" className="desktop" aria-label="Expand sidebar" onClick={()=>setSidebar(true)}><PanelLeft/></Button>}
+ <Button size="icon" variant="ghost" className="chat-history-trigger" aria-label="Chat history" aria-haspopup="dialog" onClick={()=>setPanel('history')}><PanelLeft/></Button>
+ {!sidebar&&<Button size="icon" variant="ghost" className="expand-history" aria-label="Expand sidebar" onClick={()=>setSidebar(true)}><PanelLeft/></Button>}
  <div className="row selected-models">{chat.models.map((m,i)=><div key={m.id} className="row g4">
  <Button variant="ghost" onClick={()=>setSlot(i)} aria-label={'Replace '+m.name}><Brand name={owner(m)} size={20}/><span className="truncate">{shortName(m)}</span><ChevronDown/></Button>
  {chat.models.length>1&&<Button size="icon" variant="ghost" onClick={()=>update({models:chat.models.filter(other=>other!==m)})} aria-label={'Remove '+m.name}><X/></Button>}</div>)}</div>
@@ -147,7 +147,7 @@ export default function Chat(){
  </div>
  <p className="demo">Simulated replies · Messages stay in this tab until you leave this page.</p></div>
  </div>
- <Modal open={panel==='history'} onOpenChange={()=>setPanel(null)} title="Chat history" className="drawer">{historyPane}</Modal>
+ <Modal open={panel==='history'} onOpenChange={()=>setPanel(null)} title="Chat history" closeAt={1024} className="drawer">{historyPane}</Modal>
  <Modal open={panel==='delete'} onOpenChange={()=>setPanel(null)} title="Delete chat?"><div className="pad stack g16"><p>Remove this conversation from the current session?</p><div className="line"><Button onClick={()=>setPanel(null)}>Cancel</Button><Button variant="primary" onClick={remove}>Delete</Button></div></div></Modal>
  <Modal open={panel==='settings'} onOpenChange={()=>setPanel(null)} title="Chat settings"><div className="pad stack">
  <CheckRow label="Send with Enter" checked={enter} onChange={setEnter}/><p className="muted">Use Shift + Enter for a new line, or Ctrl / ⌘ + Enter to send.</p>

@@ -6,6 +6,7 @@ import {CatalogLayout,DisplayMode,ModalityTabs} from '../components/CatalogLayou
 import {ModelCard,ModelTable,PageControls} from '../components/Models'
 import {usePreferences} from '../components/preferences'
 import {models,match,hasMode,tagsFor,owner,sample,categories,modalities,type Model} from '../data/catalog'
+import {sorters} from '../data/modelOrder'
 import {Brand} from '../components/Brand'
 import type {LucideIcon} from 'lucide-react'
 
@@ -42,21 +43,6 @@ const rules:Rule[]=[
  {label:'Reasoning',key:'reason',icon:MessageSquare,options:['Reasoning models'],test:m=>m.parameters.includes('reasoning')},
  {label:'Multimodal',key:'multi',icon:ArrowRightLeft,options:['Multiple inputs'],test:m=>m.input.length>1},
 ]
-const sorters:Record<string,(a:Model,b:Model)=>number>={
- 'Most Popular':(a,b)=>sample(b.id,3)-sample(a.id,3),
- Newest:(a,b)=>b.created.localeCompare(a.created),
- Oldest:(a,b)=>a.created.localeCompare(b.created),
- 'Context: High to Low':(a,b)=>b.context-a.context,
- 'Lowest input price':(a,b)=>cost(a.prompt)-cost(b.prompt),
- 'Lowest output price':(a,b)=>cost(a.completion)-cost(b.completion),
- 'Context: Low to High':(a,b)=>a.context-b.context,
- 'Pricing: Low to High':(a,b)=>cost(a.prompt+a.completion)-cost(b.prompt+b.completion),
- 'Pricing: High to Low':(a,b)=>b.prompt+b.completion-a.prompt-a.completion,
- 'Throughput: High to Low':(a,b)=>sample(b.id)-sample(a.id),
- 'Throughput: Low to High':(a,b)=>sample(a.id)-sample(b.id),
- 'Name: A to Z':(a,b)=>a.name.localeCompare(b.name),
-}
-function cost(value:number){return value<0?Infinity:value}
 function Filters(){
  const {params,toggle,reset}=useParamsState()
  const [query,setQuery]=useState('')
@@ -91,11 +77,12 @@ export default function Catalog(){
  const sort=(v:string)=>set('sort',v==='Newest'?'':v)
  return <CatalogLayout filters={<Filters/>} header={<>
  <h1>Models</h1>
- <div className="row"><Action to="/compare"><GitCompareArrows/>Compare</Action><Action to="/discover">Discover Models<Brand name="anthropic" size={20}/></Action></div>
- </>} tools={<>
+ <div className="row"><Action to="/compare"><GitCompareArrows/>Compare</Action><Action to="/discover" aria-label="Discover Models"><span>Discover<span className="discover-suffix"> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
+ </>} search={
  <SearchField value={query} onChange={v=>set('q',v)}/>
- <Dropdown value={order} label="Sort models" items={Object.keys(sorters)} onChange={sort} icon={ArrowDownWideNarrow} className="order-select"/>
- <Dropdown value={variant} label="Model variants" items={variants} onChange={v=>set('variant',v==='All variants'?'':v)} icon={Layers} className="variant-select"/>
+ } tools={<>
+ <Dropdown value={order} label="Sort models" items={Object.keys(sorters)} onChange={sort} icon={ArrowDownWideNarrow} className={order==='Newest'?'order-select':'order-select active'}/>
+ <Dropdown value={variant} label="Model variants" items={variants} onChange={v=>set('variant',v==='All variants'?'':v)} icon={Layers} className={variant===variants[0]?'variant-select':'variant-select active'}/>
  <Button className="pin-filter" aria-pressed={pinned} aria-label="Pinned" onClick={()=>set('pinned',pinned?'':'1')}><Pin/><span>Pinned</span></Button>
  <DisplayMode value={view} onChange={v=>set('view',v==='List'?'':v)}/>
  </>}>

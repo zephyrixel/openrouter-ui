@@ -1,0 +1,83 @@
+/* Keep the settled layout in the component styles, including when motion is off. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --quick: 140ms;
+    --reveal: 220ms;
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  /* Only the pathname remounts the route. Leave sticky tools and anchors in place. */
+  #main > :first-child:not([role=status]) {
+    animation: page-in var(--reveal) var(--ease-out);
+  }
+  @keyframes page-in { from { opacity: .35 } }
+
+  :where(.btn, .select-trigger, .field, .input, .chips button, .pill, .checkbox, .check-row,
+         .section-trigger, .tabs button, .segmented button, .menu-link, .select-item,
+         .nav-group, .nav-link, .nav-toggle, .chapters nav a, .footer-content a,
+         .suggestions [role=option], .app-item, .leaderboard a, .metric-row, .chat-entry,
+         .starters button, .benchmark-row, .collections .panel strong, .legend button,
+         .frontier li button, .compare-slot, .compare-intro a, .app-models a, .metadata a,
+         .price-table tbody th a, .chat-input, tbody tr) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, translate;
+    transition-duration: var(--quick);
+  }
+  .hero-copy .btn { transition: filter var(--quick), translate var(--quick) }
+  .btn:active:not(:disabled), .chips button:active { translate: 0 1px }
+  .panel-link, .model-card, .app-trends > a {
+    transition-property: border-color, box-shadow, background-color, translate;
+    transition-duration: var(--reveal);
+    transition-timing-function: var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .panel-link:hover, .app-trends > a:hover { translate: 0 -2px }
+    .notice a svg, .btn .lucide-arrow-right { transition: translate var(--quick) }
+    .notice a:hover svg, .btn:hover .lucide-arrow-right { translate: 2px }
+  }
+
+  .tabs button[aria-pressed=true]::after, .checkbox[data-checked] svg,
+  .btn[aria-pressed=true] > svg {
+    animation: select-in var(--quick) var(--ease-out);
+  }
+  @keyframes select-in { from { scale: .8; opacity: .35 } }
+  @starting-style {
+    .category-tags:has([aria-expanded=true]) a { opacity: 0; translate: 0 2px }
+  }
+
+  .section-trigger .chev, .nav-toggle svg, .detail-description > button svg {
+    transition: transform var(--reveal) var(--ease-out);
+  }
+  .nav-toggle[data-popup-open] svg { transform: rotate(180deg) }
+  .section-panel { transition: height var(--reveal) var(--ease-out) }
+  @supports (interpolate-size: allow-keywords) {
+    #model-summary {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      transition: height var(--reveal) var(--ease-out);
+    }
+    #model-summary.description { height: 2lh }
+  }
+
+  .tip, .menu-popup, .select-menu {
+    transform-origin: var(--transform-origin);
+    transition: opacity var(--quick), scale var(--quick) var(--ease-out);
+  }
+  :is(.tip, .menu-popup, .select-menu):is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: .97;
+  }
+  .backdrop { transition: opacity var(--quick) }
+  .modal { transition: opacity var(--quick), scale var(--reveal) var(--ease-out) }
+  .modal:not(.drawer):is([data-starting-style], [data-ending-style]) { scale: .98 }
+  .modal.drawer { transition: translate var(--reveal) var(--ease-out), opacity var(--quick) }
+  .drawer:is([data-starting-style], [data-ending-style]) { translate: var(--drawer-exit, -100%) 0 }
+  .modal[data-ending-style] { transition-duration: var(--quick) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

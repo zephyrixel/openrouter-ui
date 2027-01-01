@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
     <meta name="description" content="Explore a React UI study of the OpenRouter model directory, comparisons and charts, with local demo data." />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" />
     <title>OpenRouter UI · Local preview</title>
-    <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'</script>
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {
+        // Storage can be blocked before React starts. Keep the default theme.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

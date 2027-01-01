@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {Link,useParams} from 'react-router'
 import {Activity,AppWindow,ChartColumn,ChevronDown,CircleHelp,CodeXml,Coins,Compass,GitCompareArrows,Layers,MessageSquare,Timer,Trophy} from 'lucide-react'
 import {Action,Button,Choices,CopyButton,Modal,Sections} from '../ui/controls'
-import {byId,compareLink,flagship,lengthLabel,models,owner,price,pricePair,released,shortName,type Model} from '../data/catalog'
+import {byId,compareLink,flagship,lengthLabel,models,owner,ownerPath,price,pricePair,released,shortName,type Model} from '../data/catalog'
 import {hosts,performanceFor,scoreFor} from '../data/examples'
 import dates from '../data/cutoffs.json'
 import {Brand,Formats,PinButton} from '../components/Brand'
@@ -28,7 +28,7 @@ function Intro({model:m}:{model:Model}){
  <div className="spread detail-bar">
  <div className="stack">
  <h1 className="row"><Brand name={owner(m)} size={28}/>{m.name}</h1>
- <div className="row model-id"><span className="muted"><Link to={'/models?series='+owner(m)}>{owner(m)}</Link>/{m.id.split('/')[1]}</span><CopyButton value={m.id}/><PinButton model={m}/></div>
+ <div className="row model-id"><span className="muted"><Link to={ownerPath(m)}>{owner(m)}</Link>/{m.id.split('/')[1]}</span><CopyButton value={m.id}/><PinButton model={m}/></div>
  </div>
  <div className="line"><Action to={compareLink([m])}><GitCompareArrows/>Compare</Action>
  <Button onClick={()=>setOpen(true)}><CodeXml/>API</Button>

@@ -6,22 +6,10 @@ export type Provider = (typeof providers)[number]
 export { records as models, providers }
 export const byId = new Map(records.map(m => [m.id,m]))
 export const owner = (m: Model) => m.id.split('/')[0].replace(/^~/, '')
+export const ownerPath = (m: Model) => '/' + owner(m)
 export const shortName = (m: Model) => m.name.replace(/^[^:]+: /,'')
 export const modelPath = (m: Model) => '/' + m.id
 export const match = (text: string, query: string) => query.toLowerCase().trim().split(/\s+/).every(term=> text.toLowerCase().includes(term))
-export function findModels(query: string) {
-  const term = query.trim().toLowerCase()
-  if (!term) return records
-  const exact: Model[] = []
-  const partial: Model[] = []
-  for (const model of records) {
-    if (!match(model.name + ' ' + model.id, term)) continue
-    const names = [model.id, model.id.split('/')[1], model.name, shortName(model)]
-    if (names.some((name) => name.toLowerCase() === term)) exact.push(model)
-    else partial.push(model)
-  }
-  return [...exact, ...partial]
-}
 const compact = new Intl.NumberFormat('en-US',{notation:'compact',maximumSignificantDigits:3})
 const date = new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})
 export const lengthLabel = (value: number) => value ? compact.format(value) : '—'

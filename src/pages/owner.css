@@ -1,0 +1,10 @@
+.owner-page { max-width: 768px; padding-block: 80px; overflow-wrap: anywhere }
+.owner-page h2 { font-size: 16px; line-height: 1.35; font-weight: 500 }
+.inventory-links { line-height: 1.35 }
+.owner-models { list-style: none }
+.owner-models li { padding: 33px 0; border-bottom: 1px solid var(--line) }
+.inventory-toggle { width: 100%; margin-top: 16px }
+@media (max-width: 767px) {
+  .owner-page { padding-block: 32px }
+  .owner-models li { padding: 20px 0 }
+}

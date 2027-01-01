@@ -1,15 +1,15 @@
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowUpRight,Info,ArrowDownUp} from 'lucide-react'
-import {modelPath,owner,price,pricePair,released,lengthLabel,tagsFor,sample,type Model} from '../data/catalog'
+import {modelPath,owner,ownerPath,price,pricePair,released,lengthLabel,tagsFor,sample,type Model} from '../data/catalog'
 import {Brand,Formats,PinButton,ModelName} from './Brand'
 import {Button,CopyButton,Tip} from '../ui/controls'
 const colors=['#ff6347','#0088fe','#00a884','#0088fe','#ff8042','#6852c0','#2c91ab','#c25678']
-export function ModelCard({model:m}:{model:Model}){
+export function ModelCard({model:m,summary=false}:{model:Model;summary?:boolean}){
  const [expanded,setExpanded]=useState(false)
- const tags=tagsFor(m)
+ const tags=summary?[]:tagsFor(m)
  const usage=m.name.includes('Kimi K3.2 Flash')?'3.3T':(sample(m.id)*1.4).toFixed(1)+'B'
- return <article className="panel model-card">
+ return <article className={summary?"model-card model-summary":"panel model-card"}>
  <div className="spread">
  <div className="row title-line">
  <Link to={modelPath(m)} className="model-name"><ModelName model={m}/></Link>
@@ -19,10 +19,10 @@ export function ModelCard({model:m}:{model:Model}){
  </div>
  {tags.length>0&&<div className="category-tags line">
  {tags.slice(0,expanded?tags.length:5).map(({label,rank},i)=><Link key={label} className="pill" to={'/models?category='+label}><i className="dot" style={{background:colors[i%colors.length]}}/>{label} (#{rank})</Link>)}
- {tags.length>5&&<button className="pill" onClick={()=>setExpanded(!expanded)}><span className="dots"><i/><i/><i/></span>{expanded?'Show less':'+'+(tags.length-5)+' categories'}</button>}</div>}
+ {tags.length>5&&<button className="pill" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}><span className="dots"><i/><i/><i/></span>{expanded?'Show less':'+'+(tags.length-5)+' categories'}</button>}</div>}
  <p className="description muted">{m.description||m.name}</p>
  <div className="metadata">
- <span>by <Link to={'/models?series='+owner(m)}>{owner(m)}</Link></span>
+ <span>by <Link to={ownerPath(m)}>{owner(m)}</Link></span>
  <span>{released(m)}</span>
  {!!m.context&&<span>{lengthLabel(m.context)} context</span>}
  {m.prompt>0||m.completion>0?<><span>{price(m.prompt)}/M input tokens</span><span>{price(m.completion)}/M output tokens</span></>:<span>{pricePair(m)}</span>}

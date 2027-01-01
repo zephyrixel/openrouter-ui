@@ -11,6 +11,7 @@ import './styles/controls.css'
 import './styles/shell.css'
 import './styles/catalog.css'
 import './styles/pages.css'
+import './styles/motion.css'
 
 const Benchmarks=lazy(()=>import('./pages/Benchmarks'))
 const Collections=lazy(()=>import('./pages/Collections'))
@@ -20,6 +21,8 @@ const Blog=lazy(()=>import('./pages/Content').then(m=>({default:m.Blog})))
 const About=lazy(()=>import('./pages/Content').then(m=>({default:m.About})))
 const Docs=lazy(()=>import('./pages/Content').then(m=>({default:m.Docs})))
 const Components=lazy(()=>import('./pages/Components'))
+const AppDetails=lazy(()=>import('./pages/apps/AppDetails'))
+const AppCategory=lazy(()=>import('./pages/apps/AppDetails').then(m=>({default:m.AppCategory})))
 const Apps=lazy(()=>import('./pages/Apps'))
 const Rankings=lazy(()=>import('./pages/Rankings'))
 const Home=lazy(()=>import('./pages/Home'))
@@ -28,6 +31,7 @@ const Providers=lazy(()=>import('./pages/Providers'))
 const ProviderDetail=lazy(()=>import('./pages/Providers').then(m=>({default:m.ProviderDetail})))
 const Compare=lazy(()=>import('./pages/Compare'))
 const Discover=lazy(()=>import('./pages/Discover'))
+const ModelOwner=lazy(()=>import('./pages/ModelOwner'))
 const ModelDetail=lazy(()=>import('./pages/ModelDetail'))
 
 // Mount inside Suspense so the destination exists before following a fragment.
@@ -43,12 +47,13 @@ function RouteScroll() {
 }
 
 function App(){
+ const {pathname}=useLocation()
  const [search,setSearch]=useState(false)
  return <PreferencesProvider search={()=>setSearch(true)}>
  <Tooltip.Provider delay={350}>
  <Shell>
  <Suspense fallback={<p className="wrap page muted" role="status">Loading…</p>}>
- <Routes>
+ <Routes key={pathname}>
  <Route path="/components" element={<Components/>}/>
  <Route path="/pricing" element={<Pricing/>}/>
  <Route path="/blog" element={<Blog/>}/>
@@ -59,12 +64,15 @@ function App(){
  <Route path="/collections/:slug?" element={<Collections/>}/>
  <Route path="/rankings" element={<Rankings/>}/>
  <Route path="/apps" element={<Apps/>}/>
+ <Route path="/apps/category/:category" element={<AppCategory/>}/>
+ <Route path="/apps/:slug" element={<AppDetails/>}/>
  <Route path="/" element={<Home/>}/>
  <Route path="/models" element={<Catalog/>}/>
  <Route path="/providers" element={<Providers/>}/>
  <Route path="/providers/:slug" element={<ProviderDetail/>}/>
  <Route path="/compare" element={<Compare/>}/>
  <Route path="/discover" element={<Discover/>}/>
+ <Route path="/:owner" element={<ModelOwner/>}/>
  <Route path="/:owner/:slug" element={<ModelDetail/>}/>
  <Route path="*" element={<NotFound/>}/>
  </Routes>

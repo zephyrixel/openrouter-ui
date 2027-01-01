@@ -1,10 +1,10 @@
 import {useState,useEffect,type ReactNode} from 'react'
-import {Link,useLocation} from 'react-router'
+import {Link,NavLink,useLocation} from 'react-router'
 import {Menu} from '@base-ui/react/menu'
 import {ChevronDown,Search,ArrowRight,Menu as MenuIcon,X,ExternalLink,Sun,Moon,PanelTop,Layers,ChartColumn,BookOpen,Globe,Coins,MessageSquare,Palette,Users,Boxes,Compass,GitCompareArrows,Trophy,AppWindow, type LucideIcon} from 'lucide-react'
 import {Toaster} from 'sonner'
 import {Button,Modal} from '../ui/controls'
-import {usePreferences} from './preferences'
+import {useAnnouncement,usePreferences} from './preferences'
 
 type NavItem = [string,string,LucideIcon]
 const modelPages:NavItem[]=[['Models','/models',Boxes],['Discover','/discover',Compass],['Compare','/compare',GitCompareArrows],['Providers','/providers',Layers],['Collections','/collections',BookOpen]]
@@ -12,6 +12,12 @@ const rankingPages:NavItem[]=[['Rankings','/rankings',ChartColumn],['Apps & agen
 const extra:NavItem[]=[['Docs','/docs',BookOpen],['Chat','/chat',MessageSquare],['Pricing','/pricing',Coins],['About','/about',Globe],['Blog','/blog',BookOpen],['Components','/components',Palette]]
 const official='https://openrouter.ai'
 const ori:NavItem[]=[['Ori on OpenRouter',official+'/ori',ExternalLink],['Components','/components',PanelTop],['About','/about',Users]]
+const menuGroups: [string, NavItem[]][] = [
+  ['Models', modelPages],
+  ['Rankings', rankingPages],
+  ['Explore', extra],
+  ['OpenRouter', [ori[0], ['Universe 2026', official+'/universe', ExternalLink]]],
+]
 function NavGroup({label,items}:{label:string;items:NavItem[]}){
  return <Menu.Root><div className="nav-group"><Link className="nav-link" to={items[0][1]}>{label}</Link>
  <Menu.Trigger openOnHover delay={95} className="nav-toggle" aria-label={label+' menu'}><ChevronDown/></Menu.Trigger></div>
@@ -37,11 +43,22 @@ function Navigation(){
  <a className="btn outline md sales" href={official+'/enterprise'}>Talk to sales</a>
  <a className="btn ghost md signin" href={official+'/sign-in'}>Sign in</a>
  <a className="btn primary md signup" href={official+'/sign-up'}>Sign up</a>
- <Button size="icon" variant="ghost" className="compact-menu" aria-label="Menu" onClick={()=>setMenu(true)}><MenuIcon/></Button>
+ <Button size="icon" variant="ghost" className="compact-menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded={menu} onClick={()=>setMenu(true)}><MenuIcon/></Button>
  </div>
- <Modal title="Menu" open={menu} onOpenChange={setMenu} className="drawer"><div className="stack pad">
- {[...modelPages,...rankingPages,...extra].map(([name,path,Icon])=><Link key={path} className="menu-link" to={path} onClick={()=>setMenu(false)}><Icon/>{name}</Link>)}
- <ThemeButton/></div></Modal>
+ <Modal title="Menu" closeAt={1221} open={menu} onOpenChange={setMenu} className="drawer nav-drawer">
+   <nav className="stack" aria-label="Site navigation">
+     {menuGroups.map(([label, items]) => (
+       <div key={label} role="group" aria-label={label}>
+         {items.map(([name, path, Icon]) => (
+           <NavLink key={path} className="menu-link" to={path} onClick={()=>setMenu(false)}>
+             <Icon/>{name}
+           </NavLink>
+         ))}
+       </div>
+     ))}
+     <ThemeButton/>
+   </nav>
+ </Modal>
  </nav>
 }
 export function ThemeButton(){
@@ -54,7 +71,7 @@ function Footer(){
  {links.map(([name,...items])=><div className="stack g12" key={name}><strong>{name}</strong>{items.map(([text,href])=><Link key={href} to={href}>{text}</Link>)}</div>)}</div></footer>
 }
 export function Shell({children}:{children:ReactNode}){
- const [notice,setNotice]=useState(()=>sessionStorage.getItem('dismissed')!=='yes')
+ const {visible:notice,dismiss}=useAnnouncement()
  const {pathname}=useLocation()
  const {search,dark}=usePreferences()
  useEffect(()=>{
@@ -71,7 +88,7 @@ export function Shell({children}:{children:ReactNode}){
  <a className="skip" href="#main">Skip to content</a>
  <header className="site-header"><Navigation/>
  {notice&&<div className="notice"><span>OpenRouter Universe 2026<span className="desktop">: your year in tokens</span></span>
- <a href={official+'/universe'}>Enter <ArrowRight/></a><Button size="icon" variant="ghost" aria-label="Dismiss" onClick={()=>{setNotice(false);sessionStorage.setItem('dismissed','yes')}}><X/></Button></div>}</header>
+ <a href={official+'/universe'}>Enter <ArrowRight/></a><Button size="icon" variant="ghost" aria-label="Dismiss" onClick={dismiss}><X/></Button></div>}</header>
  <main id="main">{children}</main>
  {pathname!=='/chat'&&<Footer/>}
  <Toaster position="bottom-center" theme={dark?'dark':'light'}/>

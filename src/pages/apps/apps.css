@@ -1,0 +1,98 @@
+.apps-page { padding-block: 24px 72px }
+.apps-page > section { margin-top: 56px }
+.apps-page > .app-popular { margin-top: 24px }
+.app-popular > p { margin: 4px 0 24px }
+.app-icon { flex: none; border-radius: 6px; object-fit: contain }
+.app-card {
+  --color: #00c49f;
+  position: relative;
+  text-align: left;
+  min-height: 160px;
+  justify-content: flex-end;
+  border-radius: 12px;
+  border-color: var(--color);
+}
+.app-card:nth-child(2) { --color: #0088fe }
+.app-card:nth-child(3) { --color: #ffbb28 }
+.app-card:nth-child(4) { --color: #ff8042 }
+.app-badge {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.app-card .app-badge {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 48px;
+  height: 48px;
+  background: color-mix(in srgb, var(--color) 19%, var(--surface));
+}
+.app-card strong { padding-right: 52px }
+.app-card p { min-height: 45.5px }
+.app-card > span:last-child { margin-top: 4px; color: var(--muted) }
+.app-trends {
+  overflow-x: auto;
+  padding: 4px 4px 0;
+  margin: -4px -4px 0;
+  scroll-padding-inline: 4px;
+  scroll-snap-type: x proximity;
+}
+.app-trends::-webkit-scrollbar { height: 8px }
+.app-trends::-webkit-scrollbar-thumb { background: var(--strong-line); border-radius: 4px }
+.app-trends > a {
+  flex: 0 0 192px;
+  padding: 16px;
+  border-radius: 12px;
+  scroll-snap-align: start;
+}
+.app-trends > a:hover { border-color: var(--strong-line); background: var(--hover) }
+.app-categories { gap: 24px }
+.app-categories .spread { line-height: 1.35 }
+.app-categories ol { padding-block: 1px }
+.app-categories h2, .app-section-heading h2 { font-size: 16px; line-height: 1.35 }
+.app-categories ol, .app-ranking ol, .app-models { list-style: none }
+.app-categories li + li, .app-ranking li + li { border-top: 1px solid var(--line) }
+.app-item { border-radius: 6px; padding: 10px 4px; min-height: 70px; gap: 12px }
+.app-item strong { display: block }
+.app-item:hover { background: var(--hover) }
+.app-ranking .app-item { min-height: 49px; padding-block: 10px }
+.app-ranking .app-item > .grow { display: flex; gap: 12px }
+.app-ranking strong { flex: none }
+.app-volume, .rank-number { font-variant-numeric: tabular-nums; text-align: right }
+.rank-number { width: 2em; color: var(--muted) }
+.app-ranking ol { scroll-margin-top: calc(var(--top) + 16px) }
+.app-ranking .pagination { padding-block: 16px 0 }
+.app-detail { max-width: 896px; padding-block: 24px 40px }
+.app-summary { gap: 20px }
+.app-summary .row { gap: 10px }
+.app-summary dl { margin-top: 8px; gap: 8px }
+.app-summary dl > div { padding: 10px 14px; background: var(--soft); border-radius: 8px }
+.app-summary dd { font-size: 18px; font-weight: 600; line-height: 24px }
+.app-detail .pill { height: 31px; font-size: 14px }
+.app-section-heading { padding: 16px 20px; border-bottom: 1px solid var(--line) }
+.app-section-heading h2 { font-weight: 500 }
+.app-section-heading .segmented { height: 30px }
+.app-models li { border-bottom: 1px solid var(--line); padding: 16px 20px; min-height: 66px }
+.app-models a:hover { color: var(--accent) }
+.app-models .app-volume { width: 4em }
+.app-models meter { width: 24%; height: 12px; border: none }
+.app-models meter::-webkit-meter-bar { background: var(--soft); border: none }
+.app-models meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: var(--radius) }
+@media (max-width: 900px) {
+  .apps-page #apps > .spread { flex-wrap: wrap }
+  .app-ranking .app-item > .grow { display: block }
+}
+@media (max-width: 767px) {
+  .apps-page > section { margin-top: 34px }
+  .app-card { min-height: 144px }
+  .app-detail .spread, .apps-page #apps > .spread { flex-wrap: wrap; gap: 12px }
+  .app-models li, .app-ranking .app-item { gap: 8px; padding: 10px 8px }
+  .app-ranking { padding: 8px }
+  .app-models meter { display: none }
+  .app-detail .panel .pad { padding: 12px }
+  .app-summary .grid.four { --cols: 2 }
+}

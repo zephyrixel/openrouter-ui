@@ -1,0 +1,26 @@
+.collections, .collection-detail { padding-block: 48px 72px; line-height: 1.35 }
+.collections { max-width: 1140px }
+.collections h1, .collection-detail h1 { font-size: 36px; font-weight: 700 }
+.collections h1 { margin-bottom: 4px }
+.collections > div > p:last-child { font-size: 16px }
+.collections .grid { gap: 24px }
+.collections .panel { padding: 24px; min-height: 228px }
+.collections .panel p + p { margin-top: auto; padding-block: 8px }
+.collections .panel:hover strong { color: var(--accent) }
+.collection-detail { max-width: 912px; gap: 24px }
+.collection-detail .btn.md { height: 40px }
+.collection-detail > section { margin-top: 8px }
+.collection-detail > section > .spread { flex-wrap: wrap }
+.collection-detail .line .select-trigger { max-width: 100% }
+.collection-guide { font-size: 16px; line-height: 1.625; gap: 0 }
+.collection-models { line-height: 1.625 }
+.collection-models .model-table :is(th, td) { padding-inline: 8px }
+.collection-models .model-table td:first-child { max-width: 238px }
+.collection-list .model-summary { padding-block: 20px; border-bottom: 1px solid var(--line) }
+.related-collections { padding-top: 32px; border-top: 1px solid var(--line) }
+@media (max-width: 767px) {
+  .collections, .collection-detail { padding-block: 24px 48px }
+  .collections h1, .collection-detail h1 { font-size: 30px }
+  .collections .panel { padding: 18px }
+  .collections .grid { gap: 16px }
+}

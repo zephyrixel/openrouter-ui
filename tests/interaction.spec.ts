@@ -118,7 +118,7 @@ test('mobile menu, filter drawer, search and pricing tabs',{tag:'@mobile'},async
  await page.getByText('Show results').click()
  await expect(page).toHaveURL(/input=Video/)
  await page.locator('.nav-search').click()
- await page.getByPlaceholder('Search models, providers, pages, docs...').fill('pricing')
+ await page.getByRole('combobox',{name:'Global search'}).fill('pricing')
  await page.keyboard.press('Enter')
  await page.getByRole('button',{name:'Business',exact:true}).click()
  await expect(page.locator('.price-table tbody td:visible').first()).toHaveText('8%')
