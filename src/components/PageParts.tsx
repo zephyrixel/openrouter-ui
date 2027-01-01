@@ -2,9 +2,9 @@ import clsx from 'clsx'
 import layout from '../styles/layout.module.css'
 import pages from '../styles/pages.module.css'
 import {useEffect,useState,type ReactNode} from 'react'
-import {Link,useLocation} from 'react-router'
+import {Link,useLocation,useNavigate} from 'react-router'
 import {ChevronRight,ArrowRight,type LucideIcon} from 'lucide-react'
-import {Action,Empty} from '../ui'
+import {Action,Dropdown,Empty} from '../ui'
 import {revealSelection} from '../ui/revealSelection'
 
 export function NotFound({item='Page'}:{item?:string}){
@@ -21,16 +21,19 @@ export type Chapter=[string,LucideIcon]
 export const anchor=(title:string)=>title.toLowerCase().replace(/[^a-z0-9]+/g,'-')
 export function ChapterLayout({chapters,children}:{chapters:Chapter[];children:ReactNode}){
  const {search,hash}=useLocation()
- const [active,setActive]=useState('')
+ const navigate=useNavigate()
+ const items=chapters.map(([label,icon])=>({label,icon,value:anchor(label)}))
+ const [active,setActive]=useState(items[0].value)
  useEffect(()=>{
  const sections=chapters.map(([label])=>document.getElementById(anchor(label))).filter(s=>s!==null)
  const target=sections.find(s=>s.id===hash.slice(1))
  function update(){
+ const offset=sections.length ? parseFloat(getComputedStyle(sections[0]).scrollMarginTop) : 0
  const end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-1
  // Short final sections can reach the end of the page before reaching the sticky header.
  const current=end
    ? target && target.getBoundingClientRect().top>=0 ? target : sections.at(-1)
-   : sections.findLast(s=>s.getBoundingClientRect().top<225)
+   : sections.findLast(s=>s.getBoundingClientRect().top<=offset+1)
  setActive(current?.id??sections[0]?.id??'')
  }
  update()
@@ -42,8 +45,18 @@ export function ChapterLayout({chapters,children}:{chapters:Chapter[];children:R
  }
  },[chapters,hash])
  return <div data-slot="chapters" className={pages.chapters}>
- <aside><nav aria-label="On this page">{chapters.map(([title,Icon])=>
- <Link key={title} className={layout.row} ref={active===anchor(title)?revealSelection:undefined} aria-current={active===anchor(title)?'location':undefined} to={search+'#'+anchor(title)}><Icon/>{title}</Link>)}</nav></aside>
+ <aside>
+   <Dropdown className={clsx(layout.mobile,pages.chapterPicker)} label="On this page"
+     items={items} value={active} icon={items.find(item=>item.value===active)?.icon}
+     onChange={id=>navigate(search+'#'+id)}/>
+   <nav className={layout.desktop} aria-label="On this page">
+     {items.map(({label,icon:Icon,value})=>
+       <Link key={value} className={layout.row} to={search+'#'+value}
+         ref={active===value?revealSelection:undefined} aria-current={active===value?'location':undefined}>
+         <Icon/>{label}
+       </Link>)}
+   </nav>
+ </aside>
  <div data-slot="chapter-content" className={pages.chapterContent}>{children}</div>
  </div>
 }

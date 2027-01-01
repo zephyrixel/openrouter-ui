@@ -6,7 +6,8 @@ import {useState} from 'react'
 import {Link} from 'react-router'
 import {AppWindow,ChartArea,ChartPie,Coins,Globe,Image,Languages,Layers,Medal,ScrollText,SquareCode,Tags,Timer,ToolCase,Trophy} from 'lucide-react'
 import {Action,Choices,Dropdown,Empty} from '../ui'
-import {ModalityTabs} from '../components/CatalogLayout'
+import {FilterToolbar} from '../components/FilterToolbar'
+import {ModalityTabs} from '../components/ModalityTabs'
 import {option,useParamsState} from '../components/catalogState'
 import {anchor,ChapterLayout,ChapterTitle,type Chapter} from '../components/PageParts'
 import {TrendChart} from '../components/TrendChart'
@@ -30,8 +31,8 @@ function Leaderboard({items}:{items:Model[]}){
  }).sort((a,b)=>b.usage-a.usage).slice(0,10)
  return <>
  <ChapterTitle chapter={chapters[1]} description="Compare the most popular models on OpenRouter">
- <div className={layout.line}><Dropdown value={kind} label="Model type" onChange={setKind} items={['All models','Open weights','Closed weights']}/>
- <Dropdown value={period} label="Ranking period" onChange={setPeriod} items={['This Week','Last Week']}/></div>
+ <FilterToolbar><Dropdown value={kind} label="Model type" onChange={setKind} items={['All models','Open weights','Closed weights']}/>
+ <Dropdown value={period} label="Ranking period" onChange={setPeriod} items={['This Week','Last Week']}/></FilterToolbar>
  </ChapterTitle>
  {ranked.length?<ol className={styles.leaderboard}>{ranked.map(({m,usage,change},i)=>
  <li key={m.id}><Link to={modelPath(m)} className={clsx(layout.row, layout.g12)}><span>{i+1}.</span><Brand name={owner(m)} size={30}/>

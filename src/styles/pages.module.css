@@ -22,17 +22,18 @@
   max-width: 720px;
 }
 .chapters {
+  --oru-chapter-top: calc(var(--oru-top) + var(--oru-before-chapters, 0px));
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: var(--oru-space-6);
 }
 .chapters nav {
   position: sticky;
-  top: calc(var(--oru-top) + 24px);
+  top: calc(var(--oru-chapter-top) + 24px);
   display: flex;
   flex-direction: column;
   gap: 1px;
-  max-height: calc(100dvh - var(--oru-top) - 40px);
+  max-height: calc(100dvh - var(--oru-chapter-top) - 40px);
   overflow: auto;
   scrollbar-width: thin;
 }
@@ -54,11 +55,14 @@
 }
 .chapter-content {
   min-width: 0;
+  --oru-sticky-tools: calc(var(--oru-before-chapters, 0px) + var(--oru-chapter-height, 0px));
 }
-@media (max-width: 900px) {
-  .chapter-content {
-    --oru-sticky-tools: 56px;
-  }
+.chapter-content > section[id] {
+  scroll-margin-top: calc(var(--oru-top) + max(68px, var(--oru-sticky-tools) + 8px));
+}
+.chapter-picker {
+  width: 100%;
+  height: var(--oru-touch-target);
 }
 .chapter-title h2 {
   font-size: var(--oru-font-lg);
@@ -94,17 +98,20 @@
 }
 @media (max-width: 900px) {
   .chapters {
+    --oru-chapter-height: calc(var(--oru-touch-target) + var(--oru-space-4));
     display: block;
   }
   .chapters aside {
     position: sticky;
-    top: var(--oru-top);
+    top: var(--oru-chapter-top);
     background: var(--oru-bg);
     z-index: 12;
     padding: var(--oru-space-2) 0;
     margin-bottom: var(--oru-space-4-5);
   }
   .chapters nav {
+    position: static;
+    max-height: none;
     flex-direction: row;
     scrollbar-width: none;
   }
@@ -531,7 +538,7 @@ button.compare-slot:hover > span {
 .router-grid > a {
   padding: var(--oru-space-3-5);
 }
-.router-grid p {
+.router-grid [data-slot='card-description'] {
   -webkit-line-clamp: 3;
 }
 @media (max-width: 1050px) {

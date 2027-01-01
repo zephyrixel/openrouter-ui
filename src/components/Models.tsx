@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import catalogStyles from '../styles/catalog.module.css'
 import layout from '../styles/layout.module.css'
+import {SummaryCard} from './SummaryCard'
 import { CopyButton } from './CopyButton'
 import {useState} from 'react'
 import {Link} from 'react-router'
@@ -24,7 +25,7 @@ export function ModelCard({model:m,summary=false}:{model:Model;summary?:boolean}
  {tags.length>0&&<div className={clsx(catalogStyles.categoryTags, layout.line)}>
  {tags.slice(0,expanded?tags.length:5).map(({label,rank},i)=><Link key={label} className={layout.pill} to={'/models?category='+label}><i className={layout.dot} style={{background:colors[i%colors.length]}}/>{label} (#{rank})</Link>)}
  {tags.length>5&&<button className={layout.pill} aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}><span className={catalogStyles.dots}><i/><i/><i/></span>{expanded?'Show less':'+'+(tags.length-5)+' categories'}</button>}</div>}
- <p className={clsx(catalogStyles.description, layout.muted)}>{m.description||m.name}</p>
+ <p className={clsx(layout.description, layout.muted)}>{m.description||m.name}</p>
  <div className={catalogStyles.metadata}>
  <span>by <Link to={ownerPath(m)}>{owner(m)}</Link></span>
  <span className={catalogStyles.released}>{released(m)}</span>
@@ -34,11 +35,12 @@ export function ModelCard({model:m,summary=false}:{model:Model;summary?:boolean}
  </article>
 }
 export function MiniModel({model:m}:{model:Model}){
- return <Link to={modelPath(m)} className={clsx(layout.panel, layout.panelLink, layout.pad, layout.stack, layout.g12)}>
- <div className={layout.row}><Brand name={owner(m)} size={28}/><strong className={clsx(layout.truncate, layout.grow)}>{m.name}</strong><ArrowUpRight className={layout.muted}/></div>
- <p className={clsx(catalogStyles.description, layout.muted)}>{m.description}</p>
+ return <SummaryCard to={modelPath(m)} className={layout.g12}
+ leading={<Brand name={owner(m)} size={28}/>}
+ title={<strong className={layout.truncate}>{m.name}</strong>}
+ trailing={<ArrowUpRight className={layout.muted}/>} description={m.description}>
  <div className={clsx(layout.spread, layout.muted)}><small>{lengthLabel(m.context)} context</small><small>{pricePair(m)}</small></div>
- </Link>
+ </SummaryCard>
 }
 export function ModelTable({items,onSort}:{items:Model[];onSort?:(name:string)=>void}){
  function head(title:string,sort:string){

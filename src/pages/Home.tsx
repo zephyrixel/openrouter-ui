@@ -5,11 +5,13 @@ import pages from '../styles/pages.module.css'
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowRight,ArrowUpRight,Boxes,ChevronDown,Globe,Layers,ShieldCheck} from 'lucide-react'
-import {Action,Button,Modal,Choices} from '../ui'
-import {models,hasMode,modeCounts,modalities,owner,shortName,modelPath,flagship} from '../data/catalog'
+import {Action,Button,Modal} from '../ui'
+import {ModalityTabs} from '../components/ModalityTabs'
+import {models,hasMode,owner,shortName,modelPath,flagship} from '../data/catalog'
 import {byUsage,traffic} from '../data/examples'
 import {HeroCanvas} from '../components/HeroCanvas'
 import {Brand} from '../components/Brand'
+import {SummaryCard} from '../components/SummaryCard'
 import {RequestExample} from '../components/RequestExample'
 
 const customers=[['loveable',109],['replit',109],['amplitude',123],['nvidia',120],['zoom',83],['wtw',73],['nist',80],['amd',87]] as const
@@ -38,11 +40,13 @@ export default function Home(){
  <section aria-label="Teams that build on OpenRouter" className={styles.customers}>{customers.map(([name,width])=><img key={name} src={'/brand/'+name+'.svg'} alt={name==='loveable'?'Lovable':name} width={width}/>)}</section>
  <section className={clsx(styles.homeSection, layout.stack, layout.g24)}>
  <div className={layout.spread}><div className={clsx(layout.stack, layout.g4)}><h2>One API for every model</h2><p className={layout.muted}>800+ models for text, images, video, audio, and more from 100+ providers.</p></div><Action as={Link} to="/discover">Discover models <ArrowUpRight/></Action></div>
- <Choices kind="tabs" items={modalities.map(label=>({label,value:label,count:modeCounts[label]}))} label="Featured modality" value={mode} onChange={setMode}/>
+ <ModalityTabs display="counts" label="Featured modality" value={mode} onChange={setMode}/>
  <div className={layout.grid}>{featured.map(m=>{
  const {change,usage}=traffic(m)
- return <Link key={m.id} to={modelPath(m)} className={clsx(layout.panel, layout.panelLink, layout.pad, layout.stack, layout.g16)}><div className={clsx(layout.row, layout.g12)}><Brand name={owner(m)} size={38}/><span className={clsx(layout.stack, layout.g4)}><strong className={layout.truncate}>{shortName(m)}</strong><small className={clsx(layout.truncate, layout.muted)}>{m.id}</small></span></div>
- <div className={layout.spread}><div className={clsx(layout.stack, layout.g4)}><small>Tokens this week</small><strong>{Number(usage.toFixed(2))}T</strong></div><span className={change>0?pages.positive:pages.negative}>{change>0?'+':''}{change}%</span></div></Link>
+ return <SummaryCard key={m.id} to={modelPath(m)} className={layout.g16}
+ leading={<Brand name={owner(m)} size={38}/>}
+ title={<span className={clsx(layout.stack, layout.g4)}><strong className={layout.truncate}>{shortName(m)}</strong><small className={clsx(layout.truncate, layout.muted)}>{m.id}</small></span>}>
+ <div className={layout.spread}><div className={clsx(layout.stack, layout.g4)}><small>Tokens this week</small><strong>{Number(usage.toFixed(2))}T</strong></div><span className={change>0?pages.positive:pages.negative}>{change>0?'+':''}{change}%</span></div></SummaryCard>
  })}</div><p className={layout.demo}>Local snapshot · Weekly traffic is illustrative.</p>
  </section>
  <section className={clsx(styles.homeSection, styles.split, layout.grid, layout.two, layout.g32)}><div className={clsx(layout.stack, layout.g16)}>

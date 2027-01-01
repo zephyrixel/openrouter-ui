@@ -5,7 +5,7 @@ import pages from '../styles/pages.module.css'
 import {Link,useParams} from 'react-router'
 import {ArrowDownUp,ArrowUpRight,Building2,Database,FileCheck2,GitCompareArrows,Globe,GraduationCap,ShieldCheck} from 'lucide-react'
 import {Action,Button,CheckRow,Empty,SearchField,Sections} from '../ui'
-import {CatalogLayout,DisplayMode} from '../components/CatalogLayout'
+import {CatalogLayout} from '../components/CatalogLayout'
 import {selected,option,usePagination,useParamsState} from '../components/catalogState'
 import {Brand} from '../components/Brand'
 import {ModelTable,PageControls} from '../components/Models'
@@ -63,9 +63,8 @@ export default function Providers(){
  const {current,pagination}=usePagination(filtered)
  return <div className={catalogStyles.providers}><CatalogLayout filters={<Filters/>} header={<><h1>Providers</h1><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action></>} search={
  <SearchField value={query} onChange={v=>set('q',v)} placeholder="Search providers..."/>
- } tools={<>
+ } display={{value:view,onChange:v=>set('view',v==='List'?v:'')}} tools={<>
  <span role="status" className={layout.quiet}>{filtered.length} of {directory.length} providers</span>
- <DisplayMode value={view} onChange={v=>set('view',v==='List'?v:'')}/>
  </>}>
  {!current.length?<Empty title="No providers found"><Button onClick={reset}>Clear filters</Button></Empty>:view==='Table'?<ProviderTable items={current}/>:<div className={layout.stack}>{current.map(p=>
  <div key={p.slug} className={clsx(layout.panel, layout.pad, layout.spread)}><strong><ProviderName entry={p}/></strong><div className={clsx(layout.line, layout.g16, layout.muted)}><span>{p.country}</span><span>{p.retention}</span><span>{p.items.length} models</span><Action as={Link} size="sm" to={'/providers/'+p.slug}>View provider <ArrowUpRight/></Action></div></div>)}</div>}

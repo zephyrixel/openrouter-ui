@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import styles from './apps/apps.module.css'
-import catalogStyles from '../styles/catalog.module.css'
+import { FilterToolbar } from '../components/FilterToolbar'
+import { SummaryCard } from '../components/SummaryCard'
 import layout from '../styles/layout.module.css'
 import pages from '../styles/pages.module.css'
 import { useState } from 'react'
@@ -59,11 +60,10 @@ function Directory() {
     <section id="apps" className={clsx(layout.stack, layout.g16)}>
       <div className={clsx(layout.spread,styles.heading)}>
         <h2>Global Ranking</h2>
-        <div className={layout.line}>
-          <SearchField value={query} onChange={setQuery} placeholder="Search apps..." />
+        <FilterToolbar search={<SearchField value={query} onChange={setQuery} placeholder="Search apps..." />}>
           <Dropdown label="App category" items={categoryNames} value={category} onChange={setCategory} />
           <Dropdown label="Ranking period" items={periods} value={period} onChange={setPeriod} />
-        </div>
+        </FilterToolbar>
       </div>
       {hits.length ? (
         <AppRanking key={[category, period, query].join('/')} items={hits} period={period} />
@@ -127,21 +127,18 @@ export default function Apps() {
             View more →
           </Link>
         </p>
-        <div className={clsx(layout.grid, layout.four)}>
+        <div className={clsx(layout.grid, layout.four, layout.paired)}>
           {popular.map(({ app }) => (
-            <button
+            <SummaryCard
               key={app.slug}
-              className={clsx(styles.appCard, layout.panel, layout.panelLink, layout.pad, layout.stack, layout.g4)}
-              onClick={() => preview.show(app)}
-              aria-haspopup="dialog"
+              className={styles.appCard}
+              onPreview={() => preview.show(app)}
+              title={<strong>{app.name}</strong>}
+              trailing={<span className={styles.appBadge}><AppIcon app={app} size={24} /></span>}
+              description={app.description}
             >
-              <span className={styles.appBadge}>
-                <AppIcon app={app} size={24} />
-              </span>
-              <strong>{app.name}</strong>
-              <p className={clsx(catalogStyles.description, layout.muted)}>{app.description}</p>
-              <span>{formatUsage(app.weekly)} tokens</span>
-            </button>
+              <span className={layout.muted}>{formatUsage(app.weekly)} tokens</span>
+            </SummaryCard>
           ))}
         </div>
       </section>

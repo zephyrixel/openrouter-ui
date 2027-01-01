@@ -4,7 +4,7 @@ import layout from '../styles/layout.module.css'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowRight, GitCompareArrows } from 'lucide-react'
 import { Action, Dropdown } from '../ui'
-import { DisplayMode } from '../components/CatalogLayout'
+import { FilterToolbar } from '../components/FilterToolbar'
 import { option } from '../components/catalogState'
 import { NotFound } from '../components/PageParts'
 import { ModelCard, ModelTable } from '../components/Models'
@@ -30,15 +30,14 @@ function CollectionModels({ group }: { group: Collection }) {
     <section className={clsx(layout.stack, styles.collectionModels)} aria-label="Collection models">
       <div className={clsx(layout.spread,styles.collectionHeader)}>
         <h2>{group.name} on OpenRouter</h2>
-        <div className={layout.line}>
+        <FilterToolbar display={{ value: view, onChange: value => update('view', value) }}>
           <Dropdown
             label="Sort models"
             value={order}
             items={Object.keys(sorters)}
             onChange={(value) => update('sort', value)}
           />
-          <DisplayMode value={view} onChange={(value) => update('view', value)} />
-        </div>
+        </FilterToolbar>
       </div>
       {view === 'Table' ? (
         <ModelTable items={items} onSort={(value) => update('sort', value)} />

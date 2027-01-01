@@ -1,5 +1,4 @@
 import clsx from 'clsx'
-import catalogStyles from '../styles/catalog.module.css'
 import layout from '../styles/layout.module.css'
 import pages from '../styles/pages.module.css'
 import { CopyButton } from '../components/CopyButton'
@@ -41,7 +40,7 @@ function Intro({model:m}:{model:Model}){
  </div>
  </div>
  <div className={pages.detailDescription}>
- <div data-expanded={expanded} id="model-summary" className={expanded?layout.stack:catalogStyles.description}><p>{m.description||m.name}</p>
+ <div data-expanded={expanded} id="model-summary" className={expanded?layout.stack:layout.description}><p>{m.description||m.name}</p>
  <p>Accepts {m.input.join(', ')} and returns {m.output.join(', ')}. {m.context>0&&'The context window is '+m.context.toLocaleString('en-US')+' tokens.'}</p>
  {m.parameters.length>0&&<div className={layout.line}>{m.parameters.map(name=><code className={layout.pill} key={name}>{name}</code>)}</div>}</div>
  <button className={clsx(layout.row, layout.muted)} aria-controls="model-summary" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>Show {expanded?'less':'more'}<ChevronDown/></button>

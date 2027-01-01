@@ -1,4 +1,5 @@
 .ranking-page {
+  --oru-before-chapters: calc(var(--oru-tab-h) + 2px);
   padding: var(--oru-space-6) var(--oru-gutter) var(--oru-space-20);
 }
 .rank-tabs {
@@ -8,18 +9,6 @@
   background: var(--oru-bg);
   padding-bottom: 1px;
   margin-bottom: var(--oru-space-8);
-}
-.ranking-page [data-slot='chapter-content'] {
-  --oru-sticky-tools: 44px;
-}
-@media (max-width: 900px) {
-  .ranking-page [data-slot='chapter-content'] {
-    --oru-sticky-tools: 100px;
-  }
-}
-.ranking-page [data-slot='chapters'] nav {
-  top: calc(var(--oru-top) + 64px);
-  max-height: calc(100dvh - var(--oru-top) - 80px);
 }
 .ranking-page header {
   margin-bottom: 47px;
@@ -98,14 +87,8 @@
   }
 }
 @media (max-width: 900px) {
-  .ranking-page [data-slot='chapters'] aside {
-    top: calc(var(--oru-top) + 44px);
-  }
-  .ranking-page .rank-tabs {
+  .rank-tabs {
     margin-bottom: 0;
-  }
-  .ranking-page [data-slot='chapter-content'] > section[id] {
-    scroll-margin-top: calc(var(--oru-top) + 108px);
   }
 }
 @media (max-width: 767px) {

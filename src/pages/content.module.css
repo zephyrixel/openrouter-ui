@@ -135,7 +135,7 @@
   font-size: var(--oru-font-6xl);
   font-weight: var(--oru-weight-bold);
 }
-.blog-page > [data-slot='tabs'] {
+.blog-page > [data-slot='chips'] {
   margin-block: var(--oru-space-7) var(--oru-space-10);
 }
 .blog-feed {
@@ -254,7 +254,7 @@
     flex-direction: column;
     margin-bottom: var(--oru-space-7);
   }
-  .blog-page > [data-slot='tabs'] {
+  .blog-page > [data-slot='chips'] {
     margin: var(--oru-space-4) 0 22px;
   }
 }

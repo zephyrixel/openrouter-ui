@@ -6,7 +6,8 @@ import {useState} from 'react'
 import {useParamsState,usePagination,selected,option} from '../components/catalogState'
 import {ArrowDownWideNarrow,Layers,Pin,GitCompareArrows,Box,Clock,Files,GitBranch,Shapes,SlidersHorizontal,Tags,ScrollText,Coins,MessageSquare,Globe,Database,ShieldCheck,ChartNoAxesCombined,PlugZap,ArrowRightLeft} from 'lucide-react'
 import {CheckRow,Empty,Dropdown,Button,Action,SearchField,Sections} from '../ui'
-import {CatalogLayout,DisplayMode,ModalityTabs} from '../components/CatalogLayout'
+import {CatalogLayout} from '../components/CatalogLayout'
+import {ModalityTabs} from '../components/ModalityTabs'
 import {ModelCard,ModelTable,PageControls} from '../components/Models'
 import {usePreferences} from '../components/preferences'
 import {models,match,hasMode,tagsFor,owner,sample,categories,modalities,type Model} from '../data/catalog'
@@ -84,13 +85,12 @@ export default function Catalog(){
  <div className={layout.row}><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action><Action as={Link} to="/discover" aria-label="Discover Models"><span>Discover<span className={catalogStyles.discoverSuffix}> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
  </>} search={
  <SearchField value={query} onChange={v=>set('q',v)}/>
- } tools={<>
+ } display={{value:view,onChange:v=>set('view',v==='List'?'':v)}} tools={<>
  <Dropdown value={order} label="Sort models" items={Object.keys(sorters)} onChange={sort} icon={ArrowDownWideNarrow} className={clsx(catalogStyles.orderSelect,order!=='Newest'&&catalogStyles.active)}/>
  <Dropdown value={variant} label="Model variants" items={variants} onChange={v=>set('variant',v==='All variants'?'':v)} icon={Layers} className={clsx(catalogStyles.variantSelect,variant!==variants[0]&&catalogStyles.active)}/>
  <Button className={catalogStyles.pinFilter} aria-pressed={pinned} aria-label="Pinned" onClick={()=>set('pinned',pinned?'':'1')}><Pin/><span>Pinned</span></Button>
- <DisplayMode value={view} onChange={v=>set('view',v==='List'?'':v)}/>
  </>}>
- <div className={catalogStyles.catalogTabs}><ModalityTabs withCounts value={mode} onChange={v=>set('mode',v==='All'?'':v)}/></div>
+ <div className={catalogStyles.catalogTabs}><ModalityTabs display="both" includeAll value={mode} onChange={v=>set('mode',v==='All'?'':v)}/></div>
  <div className={catalogStyles.catalogResults}>
  {params.size>0&&<div className={clsx(layout.spread, layout.muted, catalogStyles.resultCount)}><span role="status">{hits.length} of {models.length} models</span><Button variant="text" onClick={reset}>Reset</Button></div>}
  {!current.length?<Empty title={pinned?'No pinned models found':'No models found'}><Button onClick={reset}>Clear filters</Button></Empty>:

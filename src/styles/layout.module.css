@@ -6,6 +6,7 @@
   .app {
     --oru-mark-bg: var(--oru-surface);
     --oru-nav-h: 56px;
+    --oru-tab-h: 42px;
     --oru-notice-h: 45px;
     --oru-gutter: var(--oru-space-6);
     color-scheme: light;
@@ -242,6 +243,39 @@
     background: var(--oru-surface);
     min-width: 0;
   }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    min-width: 0;
+  }
+  .filters {
+    display: contents;
+  }
+  .toolbar [data-slot='search-field'] {
+    flex: 1;
+    min-width: 90px;
+  }
+  .summary-card {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .summary-card > .row > .grow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    line-height: var(--oru-leading-heading);
+  }
+  .summary-card > .description {
+    flex-grow: 1;
+  }
+  .description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: var(--oru-leading-body);
+    overflow-wrap: anywhere;
+  }
   .pad {
     padding: var(--oru-space-5);
   }
@@ -361,7 +395,46 @@
       --oru-cols: 2;
     }
   }
+  @media (max-width: 1220px) {
+    .toolbar [data-slot='segmented'] button > span {
+      display: none;
+    }
+    .toolbar [data-slot='segmented'] button {
+      padding-inline: var(--oru-space-2);
+    }
+  }
+  @media (max-width: 1023px), (pointer: coarse) {
+    .toolbar :is([data-slot='search-field'], [data-slot='button'], [data-slot='select'], [data-slot='segmented']) {
+      height: var(--oru-touch-target);
+    }
+    .toolbar [data-slot='segmented'] button {
+      min-width: var(--oru-touch-target);
+      height: 42px;
+    }
+  }
   @media (max-width: 767px) {
+    .toolbar {
+      width: 100%;
+      gap: var(--oru-space-1-5);
+    }
+    /* Keep search and the view switch together, then give filters their own row. */
+    .searchable {
+      flex-wrap: wrap;
+    }
+    .searchable .filters {
+      order: 1;
+      display: flex;
+      align-items: center;
+      flex: 1 0 100%;
+      gap: inherit;
+      min-width: 0;
+    }
+    .toolbar [data-slot='select'] {
+      flex: 1;
+      padding: 0 var(--oru-space-2);
+      justify-content: center;
+      min-width: var(--oru-touch-target);
+    }
     .app {
       --oru-gutter: var(--oru-space-4);
       --oru-nav-h: 48px;
@@ -381,6 +454,9 @@
     .grid.two {
       --oru-cols: 1;
     }
+    .grid.paired {
+      --oru-cols: 2;
+    }
     .g32 {
       gap: var(--oru-space-6);
     }
@@ -398,6 +474,9 @@
     }
   }
   @media (max-width: 767px), (pointer: coarse) {
+    .app {
+      --oru-tab-h: var(--oru-touch-target);
+    }
     :where(.app) input:not([type='checkbox']),
     :where(.app) textarea,
     :where(.app) select {

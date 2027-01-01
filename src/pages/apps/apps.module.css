@@ -17,10 +17,9 @@
 }
 .app-card {
   --oru-color: #00c49f;
-  position: relative;
-  text-align: left;
   min-height: 160px;
-  justify-content: flex-end;
+  padding-block: var(--oru-space-4);
+  gap: var(--oru-space-1);
   border-radius: var(--oru-radius-2xl);
   border-color: var(--oru-color);
 }
@@ -42,22 +41,10 @@
   background: var(--oru-soft);
 }
 .app-card .app-badge {
-  position: absolute;
-  right: 16px;
-  top: 16px;
+  flex: none;
   width: 48px;
   height: 48px;
   background: color-mix(in srgb, var(--oru-color) 19%, var(--oru-surface));
-}
-.app-card strong {
-  padding-right: 52px;
-}
-.app-card p {
-  min-height: 45.5px;
-}
-.app-card > span:last-child {
-  margin-top: var(--oru-space-1);
-  color: var(--oru-muted);
 }
 .app-trends {
   overflow-x: auto;
@@ -220,6 +207,11 @@
   }
   .app-card {
     min-height: 144px;
+    padding: var(--oru-space-3);
+  }
+  .app-card .app-badge {
+    width: 40px;
+    height: 40px;
   }
   .app-detail .heading,
   .apps-page :global(#apps) > .heading {

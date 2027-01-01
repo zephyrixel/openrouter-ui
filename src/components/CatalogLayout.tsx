@@ -2,11 +2,12 @@ import clsx from 'clsx'
 import catalogStyles from '../styles/catalog.module.css'
 import layout from '../styles/layout.module.css'
 import {useState,type ReactNode} from 'react'
-import {List,Table2,SlidersHorizontal} from 'lucide-react'
-import {Button,Choices,Modal} from '../ui'
-import {modeCounts,modalities} from '../data/catalog'
-import {modeIcons} from './Brand'
+import {SlidersHorizontal} from 'lucide-react'
+import {Button,Modal} from '../ui'
+import {FilterToolbar,type DisplayMode} from './FilterToolbar'
+
 type CatalogProps = {
+  display: DisplayMode
   filters: ReactNode
   header: ReactNode
   search: ReactNode
@@ -14,7 +15,7 @@ type CatalogProps = {
   children: ReactNode
 }
 
-export function CatalogLayout({filters, header, search, tools, children}: CatalogProps) {
+export function CatalogLayout({filters, header, search, tools, display, children}: CatalogProps) {
   const [drawer, setDrawer] = useState(false)
   return (
     <div className={catalogStyles.catalog}>
@@ -22,15 +23,12 @@ export function CatalogLayout({filters, header, search, tools, children}: Catalo
       <section className={catalogStyles.catalogMain}>
         <div className={catalogStyles.catalogHeader}>
           <div className={clsx(layout.spread, catalogStyles.catalogTitle)}>{header}</div>
-          <div className={catalogStyles.tools}>
-            <div className={catalogStyles.catalogSearch}>
-              {search}
-              <Button className={catalogStyles.filterButton} aria-haspopup="dialog" aria-expanded={drawer} onClick={()=>setDrawer(true)}>
-                <SlidersHorizontal/>Filters
-              </Button>
-            </div>
+          <FilterToolbar className={catalogStyles.tools} search={search} display={display}>
+            <Button className={catalogStyles.filterButton} aria-label="Filters" aria-haspopup="dialog" aria-expanded={drawer} onClick={()=>setDrawer(true)}>
+              <SlidersHorizontal/><span>Filters</span>
+            </Button>
             {tools}
-          </div>
+          </FilterToolbar>
         </div>
         {children}
       </section>
@@ -48,11 +46,4 @@ export function CatalogLayout({filters, header, search, tools, children}: Catalo
       </Modal>
     </div>
   )
-}
-
-export function DisplayMode({value,onChange}:{value:string;onChange:(v:string)=>void}){
- return <Choices label="Display format" value={value} onChange={onChange} items={[{label:'List',icon:List},{label:'Table',icon:Table2}]}/>
-}
-export function ModalityTabs({value,onChange,withCounts=false}:{value:string;onChange:(v:string)=>void;withCounts?:boolean}){
- return <Choices label="Output modality" kind="tabs" value={value} onChange={onChange} items={[...(withCounts?['All']:[]),...modalities.map(label=>({label,icon:modeIcons[label.toLowerCase()],count:withCounts?modeCounts[label]:undefined}))]}/>
 }

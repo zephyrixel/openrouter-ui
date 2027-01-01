@@ -45,7 +45,7 @@ export function Blog(){
  }
  return <div className={clsx(layout.wrap, styles.blogPage)}>
  <div className={layout.spread}><h1>OpenRouter Blog</h1><a href="https://openrouter.ai/blog/feed.xml" className={clsx(layout.row, layout.muted)}><Rss/>RSS</a></div>
- <Choices items={blogTopics} value={topic} label="Article type" kind="tabs" onChange={v=>{set('topic',v==='All'?'':v);setMore(false)}}/>
+ <Choices items={blogTopics} value={topic} label="Article type" kind="chips" onChange={v=>{set('topic',v==='All'?'':v);setMore(false)}}/>
  <section className={styles.blogFeed}>{post(articles[0],true)}
  <div className={clsx(layout.stack, layout.g24)}>{articles.slice(1,3).map(item=>post(item))}</div></section>
  {articles.length>3&&<><h2>Recent {topic==='All'?'posts':topic}</h2>

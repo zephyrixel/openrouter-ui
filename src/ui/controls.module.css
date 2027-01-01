@@ -519,12 +519,15 @@
     background: var(--oru-accent);
   }
   .tabs {
+    max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
     border-bottom: 1px solid var(--oru-line);
   }
   .tabs button {
-    height: 42px;
+    /* Touch targets set an explicit minimum. Keep the whole label in the scroll strip. */
+    flex: none;
+    height: var(--oru-tab-h, 42px);
     border-radius: 0;
     padding: var(--oru-space-2) var(--oru-space-4) 11px;
   }
@@ -679,7 +682,7 @@
     .tabs button {
       min-width: var(--oru-touch-target);
       min-height: var(--oru-touch-target);
-      padding: var(--oru-space-2) var(--oru-space-2-5);
+      padding-block: var(--oru-space-2);
     }
   }
   :where(.modal, .menu-popup, .select-menu) {

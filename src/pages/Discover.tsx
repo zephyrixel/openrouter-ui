@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import catalogStyles from '../styles/catalog.module.css'
+import {SummaryCard} from '../components/SummaryCard'
 import layout from '../styles/layout.module.css'
 import pages from '../styles/pages.module.css'
 import {Link} from 'react-router'
@@ -46,7 +46,8 @@ export default function Discover(){
  <span className={layout.row}><b>{value}</b><small>{unit}</small></span></button>)}
  </div></section>
  <section className={clsx(layout.stack, layout.g12)}><div className={layout.spread}><h3>Routers</h3><Link className={layout.row} to="/models?mode=Routers">View all routers <ArrowRight/></Link></div>
- <div className={pages.routerGrid}>{routers.map(m=><Link className={clsx(layout.panel, layout.panelLink, layout.stack)} key={m.id} to={modelPath(m)}><strong className={layout.row}><Brand name="openrouter" size={20}/>{shortName(m)}</strong><p className={clsx(catalogStyles.description, layout.muted)}>{m.description}</p></Link>)}</div>
+ <div className={pages.routerGrid}>{routers.map(m=><SummaryCard key={m.id} to={modelPath(m)}
+ leading={<Brand name="openrouter" size={20}/>} title={<strong>{shortName(m)}</strong>} description={m.description}/>)}</div>
  </section>
  {comparisons.map(group=><section key={group.name} className={clsx(layout.stack, layout.g16)}>
  <div className={layout.spread}><h2>{group.name}</h2><Action as={Link} to={compareLink(group.models)}><GitCompareArrows/>Compare</Action></div>
