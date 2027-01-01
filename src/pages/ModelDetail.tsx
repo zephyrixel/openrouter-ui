@@ -70,7 +70,7 @@ function ProviderMetrics({model:m}:{model:Model}){
  <div className={layout.spread}><strong>Standard</strong>
  <div className={clsx(layout.line, layout.muted)}><small>Latency / throughput</small>
  <Choices label="Percentile" items={['P50','P75','P90','P95','P99']} value={level} onChange={setLevel}/></div></div>
- <div className={layout.tableWrap}><table><thead><tr>{['Provider','Input /M','Output /M','Cache read /M','Latency','Throughput','Uptime'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>
+ <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table><thead><tr>{['Provider','Input /M','Output /M','Cache read /M','Latency','Throughput','Uptime'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>
  {entries.map(p=>{
  const perf=performanceFor(m,Number(level.slice(1)),p.slug)
  return <tr key={p.slug}><td><Link className={layout.row} to={'/providers/'+p.slug}><Brand name={p.slug} size={20}/>{p.name}</Link></td>

@@ -19,8 +19,26 @@ export type ModalProps = Pick<
   hideHeader?: boolean
   closeLabel?: string
   variant?: 'dialog' | 'drawer'
-  drawerSide?: 'left' | 'right'
+  drawerSide?: 'left' | 'right' | 'bottom'
   closeAt?: number
+}
+
+// Mobile keyboards can cover part of 100dvh without resizing the layout viewport.
+function trackViewport(portal: HTMLElement | null) {
+  const viewport = window.visualViewport
+  if (!portal || !viewport) return
+  const update = () => {
+    portal.style.setProperty('--oru-visible-height', viewport.height + 'px')
+    portal.style.setProperty('--oru-visible-top', viewport.offsetTop + 'px')
+    portal.toggleAttribute('data-viewport-compact', viewport.height < 280)
+  }
+  update()
+  viewport.addEventListener('resize', update)
+  viewport.addEventListener('scroll', update)
+  return () => {
+    viewport.removeEventListener('resize', update)
+    viewport.removeEventListener('scroll', update)
+  }
 }
 
 export function Modal({
@@ -50,6 +68,7 @@ export function Modal({
   }, [open, closeAt, onOpenChange])
 
   const drawer = variant === 'drawer'
+  const direction = drawerSide === 'bottom' ? 'down' : drawerSide
   const { Root, Portal, Backdrop, Popup, Title, Close } = drawer ? Drawer : Dialog
   const popup = (
     <Popup
@@ -69,8 +88,8 @@ export function Modal({
     </Popup>
   )
   return (
-    <Root open={open} onOpenChange={onOpenChange} {...(drawer && { swipeDirection: drawerSide })}>
-      <Portal>
+    <Root open={open} onOpenChange={onOpenChange} {...(drawer && { swipeDirection: direction })}>
+      <Portal ref={trackViewport}>
         <Backdrop className={clsx(styles.backdrop, drawer && styles.drawerBackdrop, backdropClassName)} />
         {drawer ? <Drawer.Viewport className={styles.drawerViewport}>{popup}</Drawer.Viewport> : popup}
       </Portal>

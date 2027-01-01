@@ -30,7 +30,10 @@ export function ModelCard({model:m,summary=false}:{model:Model;summary?:boolean}
  <span>by <Link to={ownerPath(m)}>{owner(m)}</Link></span>
  <span className={catalogStyles.released}>{released(m)}</span>
  {!!m.context&&<span>{lengthLabel(m.context)} context</span>}
- {m.prompt>0||m.completion>0?<><span>{price(m.prompt)}/M input tokens</span><span>{price(m.completion)}/M output tokens</span></>:<span>{pricePair(m)}</span>}
+ {m.prompt>0||m.completion>0?<span className={catalogStyles.prices}>
+ <span>{price(m.prompt)}/M input<span className={layout.desktop}> tokens</span></span>
+ <span>{price(m.completion)}/M output<span className={layout.desktop}> tokens</span></span>
+ </span>:<span>{pricePair(m)}</span>}
  </div>
  </article>
 }
@@ -46,7 +49,7 @@ export function ModelTable({items,onSort}:{items:Model[];onSort?:(name:string)=>
  function head(title:string,sort:string){
  return onSort?<button className={layout.row} onClick={()=>onSort(sort)}>{title}<ArrowDownUp/></button>:title
  }
- return <div className={layout.tableWrap}><table data-slot="model-table" className={catalogStyles.modelTable}>
+ return <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table data-slot="model-table" className={catalogStyles.modelTable}>
  <thead><tr><th>Model</th><th>Modalities</th><th>{head('Input / 1M','Lowest input price')}</th><th>{head('Output / 1M','Lowest output price')}</th><th>{head('Context','Context: High to Low')}</th><th>{head('Released','Newest')}</th><th>Pin</th></tr></thead>
  <tbody>{items.map(m=><tr key={m.id}><td><Link to={modelPath(m)}><ModelName model={m}/></Link></td><td><Formats model={m}/></td>
  <td>{price(m.prompt)}</td><td>{price(m.completion)}</td><td>{lengthLabel(m.context)}</td><td>{released(m)}</td><td><PinButton model={m}/></td></tr>)}</tbody>

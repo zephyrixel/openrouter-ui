@@ -205,30 +205,41 @@
     color: var(--oru-accent);
     border-color: transparent;
   }
-  .btn:is(.outline, .ghost):hover,
-  .chips button:hover {
-    background: var(--oru-soft);
-    color: var(--oru-accent);
+  @media (hover: hover) {
+    .btn:is(.outline, .ghost):hover,
+    .chips button:hover {
+      background: var(--oru-soft);
+      color: var(--oru-accent);
+    }
+    .btn.primary:hover {
+      background: var(--oru-accent-hover);
+    }
+    .btn.soft:hover {
+      border-color: var(--oru-accent);
+    }
+    .btn.text:hover {
+      text-decoration: underline;
+    }
   }
   .btn:is(.outline, .ghost):active,
-  .chips button:active {
-    background: var(--oru-hover);
-  }
-  .btn.primary:hover {
-    background: var(--oru-accent-hover);
+  .chips button:active,
+  .section-trigger:active,
+  .check-row:not([data-disabled]):active,
+  .select-item:not([data-disabled]):active {
+    background: var(--oru-selected);
   }
   .btn.primary:active {
     background: var(--oru-accent-active);
   }
-  .btn.soft:hover {
-    border-color: var(--oru-accent);
-  }
-  .btn.text:hover {
-    text-decoration: underline;
-  }
   .btn:is([aria-pressed='true'], [data-popup-open]) {
     color: var(--oru-accent);
     background: var(--oru-selected);
+  }
+  .btn.icon[data-copy-state='copied'] {
+    color: var(--oru-green);
+  }
+  .btn.icon[data-copy-state='error'] {
+    color: var(--oru-red);
   }
   :is(.btn, .chips button, .tabs button, .segmented button, .section-trigger):disabled {
     pointer-events: none;
@@ -261,13 +272,19 @@
   }
   .field {
     gap: var(--oru-space-2);
+    cursor: text;
   }
   .field > svg {
     stroke-width: 1.5;
   }
-  .field:hover,
-  .input:hover,
-  .select-trigger:is(:hover, [data-popup-open]) {
+  @media (hover: hover) {
+    .field:not([data-disabled]):hover,
+    .input:hover,
+    .select-trigger:enabled:hover {
+      border-color: var(--oru-strong-line);
+    }
+  }
+  .select-trigger[data-popup-open] {
     border-color: var(--oru-strong-line);
   }
   .field input {
@@ -341,7 +358,8 @@
     max-height: min(320px, var(--available-height));
     overflow: auto;
     padding: var(--oru-space-1);
-    min-width: max(150px, var(--anchor-width));
+    min-width: min(max(150px, var(--anchor-width)), var(--available-width));
+    max-width: var(--available-width);
     outline: none;
     color: var(--oru-text);
   }
@@ -361,6 +379,10 @@
   }
   .select-item > span + span {
     margin-left: auto;
+  }
+  .select-item > span:first-of-type {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .select-item svg {
     color: var(--oru-accent);
@@ -389,8 +411,13 @@
     color: var(--oru-muted);
     border-radius: var(--oru-radius-md);
   }
-  .check-row:hover {
-    background: var(--oru-hover);
+  @media (hover: hover) {
+    .check-row:not([data-disabled]):hover {
+      background: var(--oru-hover);
+    }
+  }
+  .check-row:has([data-checked]) {
+    color: var(--oru-text);
   }
   .check-row > span:nth-child(2) {
     flex: 1;
@@ -442,6 +469,16 @@
   .section-trigger.active {
     color: var(--oru-accent);
   }
+  .section-count {
+    min-width: var(--oru-space-5);
+    padding-inline: var(--oru-space-1);
+    border-radius: var(--oru-radius-pill);
+    background: var(--oru-selected);
+    font-size: var(--oru-font-xs);
+    line-height: var(--oru-space-5);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
   .section-trigger .chev {
     margin-left: auto;
     color: var(--oru-muted);
@@ -491,6 +528,26 @@
   .tabs {
     position: relative;
     isolation: isolate;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: var(--oru-space-5);
+  }
+  :is(.tabs, .segmented)[data-overflow-left] {
+    --oru-fade-left: var(--oru-space-5);
+  }
+  :is(.tabs, .segmented)[data-overflow-right] {
+    --oru-fade-right: var(--oru-space-5);
+  }
+  :is(.tabs, .segmented):is([data-overflow-left], [data-overflow-right]) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--oru-fade-left, 0px),
+      black calc(100% - var(--oru-fade-right, 0px)),
+      transparent
+    );
   }
   .segmented::before,
   .tabs::before {
@@ -519,9 +576,6 @@
     background: var(--oru-accent);
   }
   .tabs {
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
     border-bottom: 1px solid var(--oru-line);
   }
   .tabs button {
@@ -534,8 +588,10 @@
   .tabs button:focus-visible {
     outline-offset: -2px;
   }
-  :is(.tabs, .segmented) button:hover {
-    color: var(--oru-text);
+  @media (hover: hover) {
+    :is(.tabs, .segmented) button:hover {
+      color: var(--oru-text);
+    }
   }
   :is(.tabs, .segmented) button[aria-pressed='true'] {
     color: var(--oru-accent);
@@ -566,10 +622,10 @@
     position: fixed;
     z-index: var(--oru-z-dialog);
     left: 50%;
-    top: 50%;
+    top: calc(var(--oru-visible-top, 0px) + var(--oru-visible-height, 100dvh) / 2);
     transform: translate(-50%, -50%);
     width: min(480px, calc(100% - 28px));
-    max-height: calc(100dvh - 38px);
+    max-height: calc(var(--oru-visible-height, 100dvh) - 38px);
     overflow: auto;
     outline: none;
     border-radius: var(--oru-radius-lg);
@@ -605,15 +661,15 @@
     /* Base UI writes an inline transform while dragging. A separate translate would double the movement. */
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
     left: 0;
-    top: 0;
+    top: var(--oru-visible-top, 0px);
     width: min(320px, 93vw);
-    height: 100dvh;
+    height: var(--oru-visible-height, 100dvh);
     max-height: none;
     border-radius: 0;
     background: var(--oru-surface);
   }
   .modal.drawer[data-swipe-direction='right'] {
-    --oru-drawer-exit: 100%;
+    --oru-drawer-exit: translateX(100%);
     left: auto;
     right: 0;
   }
@@ -638,6 +694,40 @@
   .drawer .modal-header {
     padding-top: max(var(--oru-space-3), env(safe-area-inset-top));
   }
+  .modal.drawer[data-swipe-direction='down'] {
+    --oru-sheet-gap: max(var(--oru-space-2), env(safe-area-inset-bottom));
+    --oru-drawer-exit: translateY(calc(100% + var(--oru-sheet-gap)));
+    top: auto;
+    bottom: calc(100% - var(--oru-visible-top, 0px) - var(--oru-visible-height, 100dvh) + var(--oru-sheet-gap));
+    right: 0;
+    margin-inline: auto;
+    width: min(672px, calc(100% - var(--oru-space-4)));
+    height: auto;
+    max-height: calc(var(--oru-visible-height, 100dvh) - var(--oru-sheet-gap) - max(var(--oru-space-2), env(safe-area-inset-top)));
+    border-radius: var(--oru-space-6);
+    transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  }
+  .drawer[data-swipe-direction='down'] .modal-header {
+    padding: var(--oru-space-5) var(--oru-space-2) var(--oru-space-3) var(--oru-space-4);
+    border-bottom: none;
+    touch-action: none;
+  }
+  .drawer[data-swipe-direction='down'] .modal-header::before {
+    content: '';
+    position: absolute;
+    top: var(--oru-space-3);
+    left: 50%;
+    translate: -50%;
+    width: var(--oru-space-10);
+    height: var(--oru-space-1);
+    border-radius: var(--oru-radius-pill);
+    background: rgb(var(--oru-ink) / 0.2);
+  }
+  .drawer[data-swipe-direction='down'] .modal-header .btn {
+    border-radius: var(--oru-radius-circle);
+    width: var(--oru-touch-target);
+    height: var(--oru-touch-target);
+  }
   .drawer .section-trigger {
     white-space: normal;
   }
@@ -657,6 +747,7 @@
       .select-item
     ) {
       touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
     .btn.md,
     .chips button,
@@ -689,7 +780,6 @@
     }
     .segmented {
       min-height: 40px;
-      max-width: 100%;
     }
     .segmented button {
       min-height: 38px;
@@ -729,6 +819,16 @@
     .segmented button {
       transition-timing-function: var(--oru-ease-out);
     }
+    :where(.btn, .chips button, .segmented button, .tabs button, .select-trigger) {
+      transition-property: var(--oru-transition-properties), scale;
+    }
+    :is(.btn, .chips button, .segmented button, .tabs button, .select-trigger):active:not(:disabled) {
+      scale: 0.97;
+      transition-duration: 75ms;
+    }
+    .btn.icon:active:not(:disabled) {
+      scale: 0.92;
+    }
     .tabs::before,
     .segmented::before {
       transition:
@@ -743,7 +843,9 @@
         translate: 2px;
       }
     }
+    .btn[data-copy-state] svg,
     .checkbox[data-checked] svg,
+    .section-count,
     .btn[aria-pressed='true'] > svg {
       animation: select-in var(--oru-duration-quick) var(--oru-ease-out);
     }
@@ -795,7 +897,7 @@
     }
     .modal.drawer:is([data-starting-style], [data-ending-style]) {
       opacity: 1;
-      transform: translateX(var(--oru-drawer-exit, -100%));
+      transform: var(--oru-drawer-exit, translateX(-100%));
     }
     .modal.drawer[data-swipe-dismiss] {
       transition-duration: calc(var(--oru-duration-drawer) * var(--drawer-swipe-strength, 1));

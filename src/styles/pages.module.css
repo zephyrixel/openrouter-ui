@@ -63,6 +63,52 @@
 .chapter-picker {
   width: 100%;
   height: var(--oru-touch-target);
+  gap: var(--oru-space-2);
+  font-weight: var(--oru-weight-body);
+  background: var(--oru-field);
+}
+.chapter-picker > svg:last-child {
+  margin-left: auto;
+  color: var(--oru-muted);
+}
+.chapter-sheet {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--oru-space-4);
+}
+.chapter-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--oru-scrollbar) transparent;
+  padding-inline: var(--oru-space-2);
+}
+.chapter-list [role='option'] {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--oru-space-2);
+  gap: var(--oru-space-2);
+  min-height: var(--oru-touch-target);
+  border-radius: var(--oru-radius-2xl);
+  cursor: pointer;
+}
+.chapter-list [role='option']:focus-visible {
+  outline-offset: -2px;
+}
+.chapter-list [aria-selected='true'] {
+  background: var(--oru-soft);
+  font-weight: var(--oru-weight-medium);
+}
+.chapter-list [role='option'] > span {
+  margin-left: auto;
+  color: var(--oru-accent);
+}
+.chapter-list [role='option'] > span svg {
+  width: 20px;
+  height: 20px;
+}
+.chapter-list [role='option']:active {
+  background: var(--oru-selected);
 }
 .chapter-title h2 {
   font-size: var(--oru-font-lg);
@@ -75,9 +121,8 @@
 .providers-table {
   min-width: 1317px;
 }
-.providers-table td,
-.providers-table th {
-  padding: var(--oru-space-2-5) var(--oru-space-4);
+.providers-table td {
+  padding-block: var(--oru-space-2-5);
 }
 .providers-table td:first-child,
 .providers-table th:first-child {
@@ -117,9 +162,23 @@
   }
 }
 @media (max-width: 767px) {
-  .providers-table td:first-child,
-  .providers-table th:first-child {
-    position: static;
+  .comparison tr > :first-child {
+    font-size: var(--oru-font-sm);
+    line-height: var(--oru-leading-heading);
+  }
+  /* Fit one whole model next to the sticky labels, including its pin control. */
+  .comparison tr > :not(:first-child) {
+    min-width: min(200px, 100cqw - var(--oru-row-label));
+    padding-inline: var(--oru-space-2);
+  }
+  .comparison [data-slot='formats'] {
+    flex-wrap: wrap;
+  }
+  .comparison th:not(:first-child) a {
+    white-space: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--oru-leading-heading);
   }
   .page-heading,
   .chapter-title {
@@ -645,7 +704,7 @@ button.compare-slot:hover > span {
   .model-return {
     transition: opacity var(--oru-duration-quick), translate var(--oru-duration-normal) var(--oru-ease-out);
   }
-  :where(.chapters nav a, .legend button, .frontier li button, .compare-slot, .compare-intro a) {
+  :where(.chapters nav a, .chapter-list [role='option'], .legend button, .frontier li button, .compare-slot, .compare-intro a) {
     transition-property: var(--oru-transition-properties);
     transition-duration: var(--oru-duration-quick);
     transition-timing-function: var(--oru-ease);

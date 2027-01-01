@@ -124,11 +124,12 @@ test('mobile customer logos pause for reduced motion and remain horizontally scr
 test.describe('touch drawers', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
 
-  test('each drawer follows a swipe towards its own edge and allows vertical scrolling', async ({ page, browserName }) => {
+  test.beforeEach(({ browserName }) => {
     test.skip(browserName !== 'chromium', 'Continuous touch input uses the Chromium DevTools Protocol')
-    await page.goto('/models')
+  })
+
+  async function touchInput(page: Page) {
     const touch = await page.context().newCDPSession(page)
-    const panel = page.getByRole('dialog')
     async function drag(x: number, y: number, dx: number, dy: number) {
       // Space the samples over 300 ms so a short drag is not mistaken for a fast flick.
       const startTime = Date.now() / 1000 - 0.3
@@ -142,7 +143,13 @@ test.describe('touch drawers', () => {
       }
     }
     const release = () => touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    return { drag, release, touch }
+  }
 
+  test('each side drawer follows a swipe towards its own edge and allows vertical scrolling', async ({ page }) => {
+    await page.goto('/models')
+    const { drag, release, touch } = await touchInput(page)
+    const panel = page.getByRole('dialog')
     for (const [name, direction] of [['Menu', 1], ['Filters', -1]] as const) {
       await page.getByRole('button', { name, exact: true }).tap()
       await expect(panel).toBeVisible()
@@ -173,6 +180,30 @@ test.describe('touch drawers', () => {
       await release()
       await expect(panel).toBeHidden()
     }
+    await touch.detach()
+  })
+
+  test('chapter list scrolls separately from short and long pulls on the handle', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 })
+    await page.goto('/rankings')
+    const { drag, release, touch } = await touchInput(page)
+    await page.getByRole('combobox', { name: 'On this page' }).tap()
+    const panel = page.getByRole('dialog')
+    const list = panel.getByRole('listbox')
+    await expect(list).toBeVisible()
+    const { y, height } = (await panel.boundingBox())!
+    const offset = async () => (await panel.boundingBox())!.y - y
+    await drag(195, y + height - 65, 0, -140)
+    await release()
+    await expect.poll(() => list.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+    await expect.poll(offset).toBeCloseTo(0, 0)
+    await drag(195, y + 12, 0, 55)
+    await expect.poll(offset).toBeGreaterThan(10)
+    await release()
+    await expect.poll(offset).toBeCloseTo(0, 0)
+    await drag(195, y + 12, 0, height * 0.78)
+    await release()
+    await expect(panel).toBeHidden()
     await touch.detach()
   })
 })

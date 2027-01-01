@@ -5,10 +5,11 @@ import {useState,type ReactNode} from 'react'
 import {ListFilter} from 'lucide-react'
 import {Button,Modal} from '../ui'
 import {FilterToolbar,type DisplayMode} from './FilterToolbar'
+import {selected, useParamsState} from './catalogState'
 
 type CatalogProps = {
   display: DisplayMode
-  activeFilters: number
+  filterGroups: readonly { key: string }[]
   resultCount: number
   filters: ReactNode
   header: ReactNode
@@ -17,11 +18,17 @@ type CatalogProps = {
   children: ReactNode
 }
 
-export function CatalogLayout({filters, header, search, tools, display, children, activeFilters, resultCount}: CatalogProps) {
+export function CatalogLayout({filters, header, search, tools, display, children, filterGroups, resultCount}: CatalogProps) {
   const [drawer, setDrawer] = useState(false)
+  const { params, clearFilters } = useParamsState()
+  const activeFilters = filterGroups.reduce((sum, {key}) => sum + selected(params,key).length, 0)
+  const clear = () => clearFilters(filterGroups)
   return (
     <div className={catalogStyles.catalog}>
-      <aside className={catalogStyles.filterSidebar} aria-label="Filters">{filters}</aside>
+      <aside className={catalogStyles.filterSidebar} aria-label="Filters">
+        {activeFilters > 0 && <Button variant="text" onClick={clear}>Clear all filters</Button>}
+        {filters}
+      </aside>
       <section className={catalogStyles.catalogMain}>
         <div className={catalogStyles.catalogHeader}>
           <div className={clsx(layout.spread, catalogStyles.catalogTitle)}>{header}</div>
@@ -44,8 +51,9 @@ export function CatalogLayout({filters, header, search, tools, display, children
       >
         <div className={catalogStyles.drawerFilters}>{filters}</div>
         <div className={catalogStyles.drawerBottom}>
+          <Button disabled={!activeFilters} onClick={clear}>Clear all</Button>
           <Button variant="primary" aria-label="Show results" onClick={()=>setDrawer(false)}>
-            Show results <span aria-live="polite">({resultCount})</span>
+            Show results <span aria-live="polite" aria-atomic="true">({resultCount})</span>
           </Button>
         </div>
       </Modal>

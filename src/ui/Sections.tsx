@@ -11,6 +11,7 @@ export interface Group {
   icon?: OptionIcon
   content: ReactNode
   active?: boolean
+  count?: number
   disabled?: boolean
 }
 
@@ -34,15 +35,17 @@ export function Sections({ groups, initial, value, onChange, className, disabled
       onValueChange={onChange}
       className={clsx(styles.sections, className)}
     >
-      {groups.map(({ label, value = label, content, icon: Icon, active, disabled }) => (
+      {groups.map(({ label, value = label, content, icon: Icon, count = 0, active, disabled }) => (
         <Accordion.Item key={value} value={value} disabled={disabled}>
           <Accordion.Header>
             <Accordion.Trigger
               data-slot="section-trigger"
-              className={clsx(styles.sectionTrigger, active && styles.active)}
+              className={clsx(styles.sectionTrigger, (active || count > 0) && styles.active)}
+              aria-description={count > 0 ? String(count) : undefined}
             >
               {Icon && <Icon />}
               {label}
+              {count > 0 && <span className={styles.sectionCount} aria-hidden="true">{count}</span>}
               <ChevronDown className={styles.chev} />
             </Accordion.Trigger>
           </Accordion.Header>

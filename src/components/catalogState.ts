@@ -24,8 +24,15 @@ export function useParamsState(){
  const list=selected(params,key)
  set(key,(list.includes(value)?list.filter(item=>item!==value):[...list,value]).join(','))
  }
+ function clearFilters(groups: readonly { key: string }[]) {
+   const next = new URLSearchParams(params)
+   for (const {key} of groups) next.delete(key)
+   next.delete('page')
+   setParams(next, {replace: true})
+   window.scrollTo(0, 0)
+ }
  function reset(){setParams({},{replace:true});window.scrollTo(0,0)}
- return {params,set,toggle,reset}
+ return {params,set,toggle,reset,clearFilters}
 }
 
 export function usePagination<T>(items:T[],size=20) {

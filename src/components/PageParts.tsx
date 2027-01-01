@@ -4,7 +4,8 @@ import pages from '../styles/pages.module.css'
 import {useEffect,useState,type ReactNode} from 'react'
 import {Link,useLocation,useNavigate} from 'react-router'
 import {ChevronRight,ArrowRight,type LucideIcon} from 'lucide-react'
-import {Action,Dropdown,Empty} from '../ui'
+import {Action,Empty} from '../ui'
+import {ChapterPicker} from './ChapterPicker'
 import {revealSelection} from '../ui/revealSelection'
 
 export function NotFound({item='Page'}:{item?:string}){
@@ -46,9 +47,7 @@ export function ChapterLayout({chapters,children}:{chapters:Chapter[];children:R
  },[chapters,hash])
  return <div data-slot="chapters" className={pages.chapters}>
  <aside>
-   <Dropdown className={clsx(layout.mobile,pages.chapterPicker)} label="On this page"
-     items={items} value={active} icon={items.find(item=>item.value===active)?.icon}
-     onChange={id=>navigate(search+'#'+id)}/>
+   <ChapterPicker items={items} value={active} onChange={id=>navigate(search+'#'+id)}/>
    <nav className={layout.desktop} aria-label="On this page">
      {items.map(({label,icon:Icon,value})=>
        <Link key={value} className={layout.row} to={search+'#'+value}

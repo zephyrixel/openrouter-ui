@@ -49,18 +49,17 @@ const rules:Rule[]=[
  {label:'Multimodal',key:'multi',icon:ArrowRightLeft,options:['Multiple inputs'],test:m=>m.input.length>1},
 ]
 function Filters(){
- const {params,toggle,reset}=useParamsState()
+ const {params,toggle}=useParamsState()
  const [query,setQuery]=useState('')
  const activeKeys=rules.filter(rule=>params.has(rule.key)).map(rule=>rule.label)
- return <>
- {activeKeys.length>0&&<Button variant="text" onClick={reset}>Clear all filters</Button>}
- <Sections initial={['Input modalities',...activeKeys]} groups={rules.map(({label,key,icon,options})=>{
+ return <Sections initial={['Input modalities',...activeKeys]} groups={rules.map(({label,key,icon,options})=>{
  const values=selected(params,key)
- return {label,icon,active:!!values.length,content:<>
+ const visible=key==='series'?options.filter(s=>match(s,query)):options
+ return {label,icon,count:values.length,content:<>
  {key==='series'&&<SearchField value={query} onChange={setQuery} placeholder="Search series..."/>}
- <div className={catalogStyles.choicesScroll}>{options.filter(s=>key!=='series'||match(s,query)).map(s=><CheckRow label={s} key={s} checked={values.includes(s)} onChange={()=>toggle(key,s)}/>)}</div></>}
+ <div className={catalogStyles.choicesScroll}>{visible.map(s=><CheckRow label={s} key={s} checked={values.includes(s)} onChange={()=>toggle(key,s)}/>)}
+ {!visible.length&&<p role="status" className={catalogStyles.noSeries}>No matching series</p>}</div></>}
  })}/>
- </>
 }
 export default function Catalog(){
  const {params,set,reset}=useParamsState()
@@ -80,7 +79,7 @@ export default function Catalog(){
  )).sort(sorters[order]??sorters.Newest)
  const {current,pagination}=usePagination(hits)
  const sort=(v:string)=>set('sort',v==='Newest'?'':v)
- return <CatalogLayout filters={<Filters/>} activeFilters={active.reduce((sum, {values})=>sum+values.length,0)} resultCount={hits.length} header={<>
+ return <CatalogLayout filters={<Filters/>} filterGroups={rules} resultCount={hits.length} header={<>
  <h1>Models</h1>
  <div className={clsx(layout.row, layout.mobileActions)}><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action><Action as={Link} to="/discover" aria-label="Discover Models"><span>Discover<span className={catalogStyles.discoverSuffix}> Models</span></span><Brand name="anthropic" size={20}/></Action></div>
  </>} search={

@@ -206,12 +206,10 @@
   width: 22px;
   height: 22px;
 }
-.palette[data-slot='dialog'] {
+.palette[data-slot] {
   --oru-search-height: var(--oru-visible-height, 100dvh);
   width: min(672px, calc(100% - 24px));
   height: calc(min(480px, 56dvh) + 115px);
-  top: calc(var(--oru-visible-top, 0px) + var(--oru-search-height) / 2);
-  max-height: calc(var(--oru-search-height) - 38px);
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -504,7 +502,7 @@
   }
 }
 @media (max-width: 767px), (max-height: 540px) {
-  .palette[data-slot='dialog'] {
+  .global-search[data-slot] {
     --oru-search-top: max(10px, env(safe-area-inset-top));
     top: calc(var(--oru-visible-top, 0px) + var(--oru-search-top));
     transform: translateX(-50%);
@@ -516,20 +514,26 @@
   }
 }
 @media (max-width: 767px) {
-  .model-picker[data-slot='dialog'] {
-    --oru-picker-gap: max(var(--oru-space-2), env(safe-area-inset-bottom));
+  .model-picker[data-slot='drawer'] {
     width: min(672px, calc(100% - var(--oru-space-4)));
     height: 60dvh;
-    max-height: calc(var(--oru-search-height) - var(--oru-picker-gap) - max(var(--oru-space-2), env(safe-area-inset-top)));
-    top: auto;
-    bottom: calc(100% - var(--oru-visible-top, 0px) - var(--oru-search-height) + var(--oru-picker-gap));
-    border-radius: var(--oru-radius-2xl);
-    transform-origin: bottom;
+    border-radius: var(--oru-radius-2xl) var(--oru-radius-2xl) var(--oru-space-6) var(--oru-space-6);
   }
   .model-picker .palette-input {
-    padding-inline: var(--oru-space-3) var(--oru-space-1);
+    padding: var(--oru-space-3) var(--oru-space-1) 0 var(--oru-space-3);
     gap: var(--oru-space-2);
-    height: var(--oru-space-12);
+    height: 56px;
+  }
+  .model-picker .palette-input::before {
+    content: '';
+    position: absolute;
+    width: var(--oru-space-10);
+    height: var(--oru-space-1);
+    top: var(--oru-space-2);
+    left: 50%;
+    translate: -50%;
+    border-radius: var(--oru-radius-pill);
+    background: rgb(var(--oru-ink) / 0.2);
   }
   .model-picker .palette-input > svg {
     width: 16px;
@@ -584,23 +588,38 @@
   }
 }
 
-.search-backdrop:has(~ .global-search[data-compact]) {
+/* Keep the same drawer mounted during rotation so the query, filters and focus survive. */
+@media (min-width: 768px) {
+  .model-picker[data-slot='drawer'] {
+    top: calc(var(--oru-visible-top, 0px) + var(--oru-search-height) / 2);
+    bottom: auto;
+    max-height: calc(var(--oru-search-height) - 38px);
+    border-radius: var(--oru-radius-lg);
+    translate: 0 -50%;
+  }
+}
+[data-viewport-compact] .search-backdrop {
   top: 0;
 }
-.palette[data-slot='dialog'][data-compact] {
+[data-viewport-compact] .palette[data-slot] {
   top: calc(var(--oru-visible-top, 0px) + 4px);
   bottom: auto;
   max-height: calc(var(--oru-search-height) - 8px);
+  translate: none;
+}
+[data-viewport-compact] .global-search[data-slot] {
   transform: translateX(-50%);
 }
-.palette[data-compact] .palette-input {
+[data-viewport-compact] .palette .palette-input {
   height: var(--oru-touch-target);
+  padding-top: 0;
 }
-.palette[data-compact] .picker-filters,
-.palette[data-compact] .suggestions {
+[data-viewport-compact] .palette .picker-filters,
+[data-viewport-compact] .palette .suggestions {
   padding-block: 2px;
 }
-.palette[data-compact] .palette-footer {
+[data-viewport-compact] .palette-input::before,
+[data-viewport-compact] .palette .palette-footer {
   display: none;
 }
 :where(.suggestions) {
@@ -609,20 +628,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @media (max-width: 767px) {
-    .model-picker[data-slot='dialog'] {
-      transition:
-        translate var(--oru-duration-drawer) var(--oru-ease-drawer),
-        opacity var(--oru-duration-normal) var(--oru-ease-out);
-    }
-    .model-picker:is([data-starting-style], [data-ending-style]) {
-      translate: 0 var(--oru-space-8);
-      scale: 1;
-    }
-    .model-picker[data-ending-style] {
-      transition-duration: var(--oru-duration-quick);
-    }
-  }
   :where(.nav-group, .nav-link, .nav-toggle, .footer-content a, .suggestions [role='option']) {
     transition-property: var(--oru-transition-properties);
     transition-duration: var(--oru-duration-quick);

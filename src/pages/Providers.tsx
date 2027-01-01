@@ -22,11 +22,10 @@ const choices=[
  {key:'location',label:'Headquarters',icon:Globe,options:[...new Set(directory.map(p=>p.country))].sort(),accept:(p:Entry,s:string)=>p.country===s}
 ]
 function Filters(){
- const {params,toggle,reset}=useParamsState()
+ const {params,toggle}=useParamsState()
  return <>
- {params.size>0&&<Button variant="text" onClick={reset}>Reset</Button>}
  <Sections initial={choices.filter(c=>c.key!=='location'||params.has(c.key)).map(c=>c.label)} groups={choices.map(({key,icon,label,options,accept})=>({
- label,icon,active:params.has(key),content:<div className={catalogStyles.choicesScroll}>{options.map(s=><CheckRow key={s} checked={selected(params,key).includes(s)} label={s} count={directory.filter(p=>accept(p,s)).length} onChange={()=>toggle(key,s)}/>)}</div>
+ label,icon,count:selected(params,key).length,content:<div className={catalogStyles.choicesScroll}>{options.map(s=><CheckRow key={s} checked={selected(params,key).includes(s)} label={s} count={directory.filter(p=>accept(p,s)).length} onChange={()=>toggle(key,s)}/>)}</div>
  }))}/>
  <p className={clsx(layout.demo, pages.policyNote)}>Demo data for usage, access and retention. Check each provider’s current policies.</p>
  </>
@@ -43,7 +42,7 @@ function ProviderTable({items}:{items:Entry[]}){
  const descending=params.get('dir')!=='asc'
  return <th key={label} aria-sort={current===label?descending?'descending':'ascending':undefined}><button className={layout.row} onClick={()=>current===label?set('dir',descending?'asc':''):set('sort',label)}>{label}<ArrowDownUp/></button></th>
  }
- return <div className={layout.tableWrap}><table className={pages.providersTable}>
+ return <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table className={pages.providersTable}>
  <thead><tr>{sortable(columns[0])}<th>Trains</th><th>Retention</th><th>BYOK</th><th>Provisional</th><th>Headquarters</th><th>Policies</th>{columns.slice(1).map(sortable)}</tr></thead>
  <tbody>{items.map(p=><tr key={p.slug}><td><ProviderName entry={p}/></td><td>{yes(p.training==='Trains on prompts')}</td><td>{p.retention}</td><td>{yes(p.byok)}</td><td>{yes(p.provisional)}</td><td>{p.country}</td>
  <td><Link className={clsx(layout.row, layout.muted)} to={'/providers/'+p.slug}>{p.terms&&'Terms'} {p.privacy&&'Privacy'}{!p.terms&&!p.privacy?'—':<ArrowUpRight/>}</Link></td>
@@ -61,7 +60,7 @@ export default function Providers(){
  return !list.length||list.some(s=>accept(p,s))
  })).sort((a,b)=>direction*(sort==='Provider'?a.name.localeCompare(b.name):sort==='Models'?a.items.length-b.items.length:sort==='Monthly tokens'?a.monthly-b.monthly:a.daily-b.daily))
  const {current,pagination}=usePagination(filtered)
- return <div className={catalogStyles.providers}><CatalogLayout filters={<Filters/>} activeFilters={choices.reduce((sum,{key})=>sum+selected(params,key).length,0)} resultCount={filtered.length} header={<><h1>Providers</h1><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action></>} search={
+ return <div className={catalogStyles.providers}><CatalogLayout filters={<Filters/>} filterGroups={choices} resultCount={filtered.length} header={<><h1>Providers</h1><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action></>} search={
  <SearchField value={query} onChange={v=>set('q',v)} placeholder="Search providers..."/>
  } display={{value:view,onChange:v=>set('view',v==='List'?v:'')}} tools={<>
  <span role="status" className={layout.quiet}>{filtered.length} of {directory.length} providers</span>

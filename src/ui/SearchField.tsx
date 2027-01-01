@@ -28,10 +28,19 @@ export function SearchField({
       data-slot="search-field"
       className={clsx(styles.field, className)}
       data-disabled={disabled || undefined}
+      onPointerDown={(event) => {
+        if (event.button !== 0 || disabled || (event.target as Element).closest('input, button')) return
+        event.preventDefault()
+        event.currentTarget.querySelector('input')?.focus()
+      }}
     >
       <Search />
       <input
         aria-label={props['aria-labelledby'] ? undefined : placeholder.replace(/\.\.\.$/, '')}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="search"
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
@@ -44,6 +53,7 @@ export function SearchField({
           variant="ghost"
           size="icon"
           aria-label={clearLabel}
+          onMouseDown={(event) => event.preventDefault()}
           onClick={(event) => {
             event.currentTarget.parentElement?.querySelector('input')?.focus()
             onChange('')

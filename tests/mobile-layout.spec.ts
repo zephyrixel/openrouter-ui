@@ -45,6 +45,81 @@ for (const [path, name] of [
   })
 }
 
+test('keyboard selection reveals the chosen modality and updates the scroll hints', async ({ page }) => {
+  await page.goto('/models')
+  const strip = page.getByRole('group', { name: 'Output modality' })
+  const first = strip.getByRole('button').first()
+  const last = strip.getByRole('button').last()
+  await expect(strip).toHaveAttribute('data-overflow-right')
+  await first.press('End')
+  await expect(last).toBeFocused()
+  await expect(last).toHaveAttribute('aria-pressed', 'true')
+  await expect(last).toBeInViewport({ ratio: 0.99 })
+  await expect(strip).toHaveAttribute('data-overflow-left')
+  await expect(strip).not.toHaveAttribute('data-overflow-right')
+  await last.press('ArrowRight')
+  await expect(first).toBeFocused()
+  await expect(first).toHaveAttribute('aria-pressed', 'true')
+  await expect(strip).not.toHaveAttribute('data-overflow-left')
+})
+
+test('model cards keep input and output prices together on phones', async ({ page }) => {
+  await page.goto('/models')
+  const prices = page.locator('[data-slot="model-card"] .oru-catalog__prices')
+  await expect(prices.first()).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 700 })
+    expect(await prices.evaluateAll(rows => rows.every(row => {
+      const [input, output] = Array.from(row.children, item => item.getBoundingClientRect())
+      return input.top === output.top && input.right < output.left && row.scrollWidth <= row.clientWidth + 1
+    }))).toBe(true)
+  }
+})
+
+for (const path of ['/models?view=Table', '/providers']) {
+  test(`${path} keeps row names visible and sort buttons tappable while scrolling`, async ({ page }) => {
+    await page.goto(path)
+    const table = page.getByRole('table').first()
+    await expect(table).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 768]) {
+      await page.setViewportSize({ width, height: 720 })
+      const buttons = table.locator('th button')
+      await expect(buttons.first()).toBeVisible()
+      const result = await table.evaluate(table => {
+        const scroller = table.parentElement!
+        scroller.scrollLeft = scroller.scrollWidth
+        const left = scroller.getBoundingClientRect().left + scroller.clientLeft
+        return {
+          scrolled: scroller.scrollLeft > 0,
+          fixed: Array.from(table.querySelectorAll('tr > :first-child')).every(cell =>
+            Math.abs(cell.getBoundingClientRect().left - left) < 1 && cell.scrollWidth <= cell.clientWidth + 1
+          ),
+          height: Math.min(...Array.from(table.querySelectorAll('th button'), b => b.getBoundingClientRect().height)),
+        }
+      })
+      expect(result.scrolled).toBe(true)
+      expect(result.fixed).toBe(true)
+      expect(result.height).toBeGreaterThanOrEqual(44)
+    }
+  })
+}
+
+test('a narrow comparison has room for the last model and its pin beside the row labels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/compare?models=openai/gpt-4o,google/gemini-4-neon')
+  const table = page.getByRole('table').first()
+  const headers = table.getByRole('columnheader')
+  await expect(headers).toHaveCount(3)
+  await page.evaluate(() => document.fonts.ready)
+  await table.evaluate(el => { el.parentElement!.scrollLeft = el.scrollWidth })
+  const [label, , last] = await headers.evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect()))
+  expect(last.left).toBeGreaterThanOrEqual(label.right - 1)
+  await headers.last().getByRole('button', { name: 'Pin model' }).tap()
+  await expect(headers.last().getByRole('button', { name: 'Unpin model' })).toBeVisible()
+})
+
 test('popular app cards reserve space for badges above the description', async ({ page }) => {
   await page.goto('/apps')
   const cards = page.locator('.oru-apps__app-card')
@@ -66,6 +141,23 @@ test('popular app cards reserve space for badges above the description', async (
   }
   await cards.first().tap()
   await expect(page.getByRole('dialog')).toBeVisible()
+})
+
+test('chapter picker supports keyboard selection and releases the dialog on rotation', async ({ page }) => {
+  await page.goto('/rankings')
+  const picker = page.getByRole('combobox', { name: 'On this page' })
+  const panel = page.getByRole('dialog', { name: 'On this page' })
+  await picker.press('ArrowDown')
+  await expect(panel.getByRole('option', { selected: true })).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(picker).toHaveAccessibleDescription('Leaderboard')
+  await expect(picker).toBeFocused()
+  await picker.press('Enter')
+  await expect(panel.getByRole('option', { name: 'Leaderboard' })).toBeFocused()
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(panel).toBeHidden()
+  await expect(page.getByRole('navigation', { name: 'On this page' })).toBeVisible()
 })
 
 test('the phone chapter picker preserves the modality and clears both sticky rows', async ({ page }) => {
@@ -102,6 +194,35 @@ for (const path of ['/models', '/providers']) {
     expect(field.y).toBeGreaterThanOrEqual(views.y)
     expect(field.y + field.height).toBeLessThanOrEqual(views.y + views.height)
     expect(button.y).toBeGreaterThan(views.y + views.height)
+  })
+}
+
+for (const [path, section, option] of [
+  ['/models?q=gpt&view=Table&sort=Oldest', 'Input modalities', 'Video'],
+  ['/providers?q=ai&view=List&sort=Models', 'Training', 'Does not train'],
+]) {
+  test(`${section} selections stay put and clearing preserves search, sort and view`, async ({ page }) => {
+    await page.goto(path)
+    await page.getByRole('button', { name: 'Filters', exact: true }).tap()
+    const panel = page.getByRole('dialog', { name: 'Filters' })
+    const clear = panel.getByRole('button', { name: 'Clear all' })
+    const item = panel.getByRole('checkbox', { name: option })
+    const group = panel.getByRole('button', { name: section, exact: true })
+    await expect(clear).toBeDisabled()
+    await expect(item).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const before = await item.boundingBox()
+    await item.tap()
+    await expect(item).toBeChecked()
+    expect(await item.boundingBox()).toEqual(before)
+    await group.tap()
+    await expect(group).toHaveAttribute('aria-expanded', 'false')
+    await expect(group).toHaveAccessibleDescription('1')
+    await clear.tap()
+    await expect(clear).toBeDisabled()
+    await expect(group).not.toHaveAttribute('aria-description')
+    await panel.getByRole('button', { name: 'Show results' }).tap()
+    await expect(page).toHaveURL(path)
   })
 }
 

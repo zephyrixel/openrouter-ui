@@ -26,7 +26,9 @@ export function PageSize() {
 - `Choices` 和 `Dropdown` 支持字符串、数字和带 `value`、`label` 的对象。仅提供 `label` 时使用该字符串作值。需要数字回调时，请显式提供数字值。
 - 控件使用 CSS Modules。全局仅注册以 `--oru-` 开头的主题变量，默认使用浅色主题。设置 `<html data-theme="dark">` 切换深色，弹层也会继承主题。可在主题根节点覆盖 `--oru-accent`、`--oru-radius-md` 等变量。控件包不加载应用字体或页面重置样式。
 - `Action` 默认渲染链接，可通过 `as` 指定元素或路由组件。复制成功和失败分别通过 `CopyButton` 的 `onCopied` 和 `onCopyError` 处理。
-- `Modal` 设置 `variant="drawer"` 后可从边缘滑入。默认在左侧，设置 `drawerSide="right"` 可改到右侧。向对应边缘滑动即可关闭，`closeAt` 可指定切换到常驻导航时自动关闭的视口宽度。
+- `Modal` 设置 `variant="drawer"` 后默认从左侧滑入。`drawerSide="right"` 和 `drawerSide="bottom"` 分别从右侧和底部滑入。向对应边缘滑动即可关闭，`closeAt` 可指定切换到常驻导航时自动关闭的视口宽度。
+- `Choices` 的标签栏和分段按钮支持左右方向键切换，Home 和 End 可跳到首尾。横向溢出时，两侧的渐隐提示会随滚动位置变化。
+- 给 `Sections` 的分组传入 `count`，折叠时也能看到该组的已选数量。数量为零时隐藏计数。
 
 ## 本地开发与验证
 

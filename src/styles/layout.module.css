@@ -354,6 +354,7 @@
     max-width: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    isolation: isolate;
     border-radius: var(--oru-radius-lg);
     border: 1px solid var(--oru-line);
     background: var(--oru-surface);
@@ -413,6 +414,14 @@
     .toolbar [data-slot='segmented'] button {
       min-width: var(--oru-touch-target);
       height: 42px;
+    }
+    .sticky-column :is(th, td):has(button) {
+      padding-block: 0;
+    }
+    .sticky-column :is(th, td) button {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+      text-align: left;
     }
   }
   @media (max-width: 767px) {
@@ -499,6 +508,37 @@
     :where(.app) th,
     :where(.app) td {
       padding-inline: var(--oru-space-3);
+    }
+  }
+  @media (max-width: 1023px) {
+    /* The identity stays in view when comparing columns on a narrow screen. */
+    .sticky-column {
+      container-type: inline-size;
+      --oru-row-label: clamp(112px, 38vw, 200px);
+      scroll-padding-inline-start: var(--oru-row-label);
+    }
+    .sticky-column table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .sticky-column tr > :first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: var(--oru-row-label);
+      max-width: var(--oru-row-label);
+      width: var(--oru-row-label);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      background: var(--oru-surface);
+      box-shadow: var(--oru-shadow-divider);
+    }
+    .sticky-column tr > :first-child .row {
+      line-height: var(--oru-leading-heading);
+    }
+    .sticky-column tr > :first-child [data-slot='brand'] {
+      max-width: 18px;
+      max-height: 18px;
     }
   }
   @media (min-width: 768px) {

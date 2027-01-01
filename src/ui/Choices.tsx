@@ -20,6 +20,7 @@ export function Choices<T extends OptionValue>({
   kind = 'segmented',
   disabled,
   className,
+  onKeyDown,
   ...props
 }: ChoicesProps<T>) {
   return (
@@ -28,6 +29,24 @@ export function Choices<T extends OptionValue>({
       role="group"
       aria-label={label}
       className={clsx(styles[kind], className)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.defaultPrevented || kind === 'chips' || event.altKey || event.ctrlKey || event.metaKey) return
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+        const group = event.currentTarget
+        const buttons = group.querySelectorAll<HTMLButtonElement>('button:enabled')
+        const index = Array.from(buttons).findIndex(button => button === event.target)
+        if (index < 0) return
+        event.preventDefault()
+        const rtl = getComputedStyle(group).direction === 'rtl'
+        const delta = event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') ? 1 : -1
+        let next = (index + delta + buttons.length) % buttons.length
+        if (event.key === 'Home') next = 0
+        if (event.key === 'End') next = buttons.length - 1
+        if (next === index) return
+        buttons[next].focus({ preventScroll: true })
+        buttons[next].click()
+      }}
       {...props}
     >
       {items.map((item) => {

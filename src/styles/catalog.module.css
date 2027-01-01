@@ -229,7 +229,13 @@
 .metadata span {
   position: relative;
 }
-.metadata > span + span::before {
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+.metadata > span + span::before,
+.prices > span + span::before {
   content: '';
   position: absolute;
   left: -8px;
@@ -255,14 +261,33 @@
 }
 .drawer-filters {
   overflow: auto;
+  scroll-padding-block: var(--oru-space-3);
   overscroll-behavior: contain;
 }
 .drawer-bottom {
+  display: flex;
+  gap: var(--oru-space-2);
   border-top: 1px solid var(--oru-line);
   padding: var(--oru-space-3);
+  font-variant-numeric: tabular-nums;
 }
-.drawer-bottom [data-slot='button'] {
-  width: 100%;
+.drawer-bottom [data-slot='button']:last-child {
+  flex: 1;
+}
+.drawer-filters .choices-scroll {
+  /* Let a swipe continue through short groups and into the next section. */
+  gap: 0;
+  overscroll-behavior-y: auto;
+}
+.drawer-filters [data-slot='sections'] {
+  padding: var(--oru-space-1) var(--oru-space-4);
+}
+.filter-drawer [data-slot='section-panel'] > div {
+  padding-bottom: var(--oru-space-2);
+}
+.no-series {
+  color: var(--oru-muted);
+  padding: var(--oru-space-2);
 }
 .tools .filter-button {
   display: none;
@@ -308,6 +333,13 @@
   .model-card .formats,
   .model-card .usage {
     display: none;
+  }
+  .model-table td:first-child {
+    max-width: var(--oru-row-label);
+  }
+  .model-table .title-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -434,6 +466,12 @@
   .model-card .model-name .title-text {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+  .prices {
+    flex-basis: 100%;
+  }
+  .model-table .publisher {
+    display: none;
   }
   .category-tags {
     flex-wrap: nowrap;

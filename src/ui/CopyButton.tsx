@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { Check, CircleAlert, Copy } from 'lucide-react'
 import { Button, type ButtonProps } from './Button.js'
 import { Tip } from './Tip.js'
 
@@ -51,10 +51,12 @@ export function CopyButton({
         size="icon"
         variant="ghost"
         aria-label={label}
+        aria-description={feedback === 'copied' ? copiedLabel : feedback === 'error' ? errorLabel : undefined}
+        data-copy-state={feedback ?? undefined}
         onClick={copy}
         {...props}
       >
-        {feedback === 'copied' ? <Check /> : <Copy />}
+        {feedback === 'copied' ? <Check /> : feedback === 'error' ? <CircleAlert /> : <Copy />}
       </Button>
     </Tip>
   )
