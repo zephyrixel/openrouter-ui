@@ -3,12 +3,12 @@ import catalogStyles from '../styles/catalog.module.css'
 import layout from '../styles/layout.module.css'
 import pages from '../styles/pages.module.css'
 import {Link,useParams} from 'react-router'
-import {ArrowDownUp,ArrowUpRight,Building2,Database,FileCheck2,GitCompareArrows,Globe,GraduationCap,ShieldCheck} from 'lucide-react'
-import {Action,Button,CheckRow,Empty,SearchField,Sections} from '../ui'
+import {ArrowUpRight,Building2,Database,FileCheck2,GitCompareArrows,Globe,GraduationCap,ShieldCheck} from 'lucide-react'
+import {Action,Button,CheckRow,Empty,SearchField,Sections,DataTable,Pagination} from '../ui'
 import {CatalogLayout} from '../components/CatalogLayout'
 import {selected,option,usePagination,useParamsState} from '../components/catalogState'
 import {Brand} from '../components/Brand'
-import {ModelTable,PageControls} from '../components/Models'
+import {ModelTable} from '../components/Models'
 import {PageHeading,Breadcrumbs,NotFound} from '../components/PageParts'
 import {match} from '../data/catalog'
 import {directory} from '../data/examples'
@@ -37,17 +37,23 @@ const columns=['Provider','Daily tokens','Monthly tokens','Models']
 const yes=(value:boolean)=>value?'Yes':'No'
 function ProviderTable({items}:{items:Entry[]}){
  const {params,set}=useParamsState()
- function sortable(label:string){
- const current=params.get('sort')||columns[1]
- const descending=params.get('dir')!=='asc'
- return <th key={label} aria-sort={current===label?descending?'descending':'ascending':undefined}><button className={layout.row} onClick={()=>current===label?set('dir',descending?'asc':''):set('sort',label)}>{label}<ArrowDownUp/></button></th>
- }
- return <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table className={pages.providersTable}>
- <thead><tr>{sortable(columns[0])}<th>Trains</th><th>Retention</th><th>BYOK</th><th>Provisional</th><th>Headquarters</th><th>Policies</th>{columns.slice(1).map(sortable)}</tr></thead>
- <tbody>{items.map(p=><tr key={p.slug}><td><ProviderName entry={p}/></td><td>{yes(p.training==='Trains on prompts')}</td><td>{p.retention}</td><td>{yes(p.byok)}</td><td>{yes(p.provisional)}</td><td>{p.country}</td>
- <td><Link className={clsx(layout.row, layout.muted)} to={'/providers/'+p.slug}>{p.terms&&'Terms'} {p.privacy&&'Privacy'}{!p.terms&&!p.privacy?'—':<ArrowUpRight/>}</Link></td>
- <td>{p.daily.toFixed(2)}T</td><td>{p.monthly.toFixed(1)}T</td><td>{p.items.length}</td></tr>)}</tbody>
- </table></div>
+ const key=option(params,'sort',columns,columns[1])
+ const direction=params.get('dir')==='asc'?'asc':'desc'
+ return <DataTable label="Providers" className={pages.providersTable} stickyColumn="always"
+   rows={items} rowKey={p=>p.slug} sort={{key,direction}}
+   onSort={next=>next.key===key?set('dir',next.direction==='asc'?'asc':''):set('sort',next.key)}
+   columns={[
+     {key:columns[0],header:columns[0],sortable:true,cell:p=><ProviderName entry={p}/>},
+     {key:'training',header:'Trains',cell:p=>yes(p.training==='Trains on prompts')},
+     {key:'retention',header:'Retention',cell:p=>p.retention},
+     {key:'byok',header:'BYOK',cell:p=>yes(p.byok)},
+     {key:'provisional',header:'Provisional',cell:p=>yes(p.provisional)},
+     {key:'country',header:'Headquarters',cell:p=>p.country},
+     {key:'policies',header:'Policies',cell:p=><Link className={clsx(layout.row, layout.muted)} to={'/providers/'+p.slug}>{p.terms&&'Terms'} {p.privacy&&'Privacy'}{!p.terms&&!p.privacy?'—':<ArrowUpRight/>}</Link>},
+     {key:columns[1],header:columns[1],sortable:true,cell:p=>p.daily.toFixed(2)+'T'},
+     {key:columns[2],header:columns[2],sortable:true,cell:p=>p.monthly.toFixed(1)+'T'},
+     {key:columns[3],header:columns[3],sortable:true,cell:p=>p.items.length},
+   ]}/>
 }
 export default function Providers(){
  const {params,set,reset}=useParamsState()
@@ -60,14 +66,14 @@ export default function Providers(){
  return !list.length||list.some(s=>accept(p,s))
  })).sort((a,b)=>direction*(sort==='Provider'?a.name.localeCompare(b.name):sort==='Models'?a.items.length-b.items.length:sort==='Monthly tokens'?a.monthly-b.monthly:a.daily-b.daily))
  const {current,pagination}=usePagination(filtered)
- return <div className={catalogStyles.providers}><CatalogLayout filters={<Filters/>} filterGroups={choices} resultCount={filtered.length} header={<><h1>Providers</h1><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action></>} search={
+ return <div className={catalogStyles.providers}><CatalogLayout mobileLayout="stacked" filters={<Filters/>} filterGroups={choices} resultCount={filtered.length} header={<><h1>Providers</h1><Action as={Link} to="/compare"><GitCompareArrows/>Compare</Action></>} search={
  <SearchField value={query} onChange={v=>set('q',v)} placeholder="Search providers..."/>
  } display={{value:view,onChange:v=>set('view',v==='List'?v:'')}} tools={<>
  <span role="status" className={layout.quiet}>{filtered.length} of {directory.length} providers</span>
  </>}>
  {!current.length?<Empty title="No providers found"><Button onClick={reset}>Clear filters</Button></Empty>:view==='Table'?<ProviderTable items={current}/>:<div className={layout.stack}>{current.map(p=>
  <div key={p.slug} className={clsx(layout.panel, layout.pad, layout.spread)}><strong><ProviderName entry={p}/></strong><div className={clsx(layout.line, layout.g16, layout.muted)}><span>{p.country}</span><span>{p.retention}</span><span>{p.items.length} models</span><Action as={Link} size="sm" to={'/providers/'+p.slug}>View provider <ArrowUpRight/></Action></div></div>)}</div>}
- <PageControls {...pagination}/></CatalogLayout></div>
+ <Pagination {...pagination}/></CatalogLayout></div>
 }
 
 export function ProviderDetail(){
@@ -84,6 +90,6 @@ export function ProviderDetail(){
  <div className={clsx(layout.grid, layout.four)}>{[['Training',entry.training],['Retention',entry.retention],['Access',entry.byok?'BYOK supported':'Standard'],['Policies',[entry.terms&&'Terms',entry.privacy&&'Privacy'].filter(Boolean).join(' · ')||'Unknown']].map(([k,v])=><div className={layout.stack} key={k}><small className={layout.muted}>{k}</small><strong>{v}</strong></div>)}</div>
  <p className={layout.demo}>Training, retention, access and model availability are illustrative. See the official profile for current information.</p></div>
  <h2>Models ({entry.items.length})</h2>
- {current.length?<ModelTable items={current}/>:<Empty title="No models in this sample"><Action as={Link} to="/models">Browse all models</Action></Empty>}<PageControls {...pagination}/>
+ {current.length?<ModelTable items={current}/>:<Empty title="No models in this sample"><Action as={Link} to="/models">Browse all models</Action></Empty>}<Pagination {...pagination}/>
  </div>
 }

@@ -1,0 +1,91 @@
+@layer oru-controls {
+  .pagination,
+  .controls,
+  .size,
+  .jump {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--oru-space-2);
+  }
+  .pagination {
+    container-type: inline-size;
+    flex-wrap: wrap;
+    padding-block: var(--oru-space-6);
+    gap: var(--oru-space-3);
+    min-width: 0;
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+    color: var(--oru-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .controls {
+    gap: var(--oru-space-1);
+  }
+  .controls button svg,
+  .total {
+    display: none;
+  }
+  button.number {
+    min-width: var(--oru-control-md);
+    padding: 0 var(--oru-space-1);
+  }
+  .jump input {
+    box-sizing: border-box;
+    width: 5em;
+    height: var(--oru-control-md);
+    padding: 0 var(--oru-space-1);
+    font: inherit;
+    text-align: center;
+    color: var(--oru-text);
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-md);
+    background: var(--oru-field);
+  }
+  .jump input:focus {
+    outline: none;
+    border-color: var(--oru-strong-line);
+    box-shadow: var(--oru-focus-ring);
+  }
+  @container (max-width: 560px) {
+    .controls .number:not([aria-current]),
+    .controls span[aria-hidden] {
+      display: none;
+    }
+    .controls .number[aria-current] {
+      background: none;
+      color: var(--oru-text);
+    }
+    .controls .total {
+      display: block;
+      margin-inline-end: var(--oru-space-3);
+    }
+    .controls {
+      width: 100%;
+      order: -1;
+    }
+    .controls button:not(.number) {
+      width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+      font-size: 0;
+      gap: 0;
+      padding: 0;
+    }
+    .controls button svg {
+      display: block;
+    }
+    .controls button:first-child {
+      margin-inline-end: var(--oru-space-2);
+    }
+  }
+  @media (pointer: coarse), (max-width: 767px) {
+    .controls button,
+    .jump input,
+    .size button {
+      min-height: var(--oru-touch-target);
+      min-width: var(--oru-touch-target);
+    }
+    .jump input {
+      font-size: var(--oru-font-lg);
+    }
+  }
+}

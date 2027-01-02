@@ -1,11 +1,10 @@
-import { toast } from 'sonner'
-import { CopyButton as CopyControl, type CopyButtonProps } from '../ui'
+import { CopyButton as CopyControl, type CopyButtonProps, toast } from '../ui'
 
 export function CopyButton(props: CopyButtonProps) {
   return (
     <CopyControl
-      onCopied={() => toast.success('Copied to clipboard')}
-      onCopyError={() => toast.error('Clipboard unavailable. Select the text to copy it.')}
+      onCopied={() => toast.add({type:'success',title:'Copied to clipboard'})}
+      onCopyError={() => toast.add({type:'error',title:'Clipboard unavailable. Select the text to copy it.'})}
       {...props}
     />
   )

@@ -60,11 +60,12 @@ export function Dropdown<T extends OptionValue>({
         <Select.Positioner
           alignItemWithTrigger={false}
           align="start"
-          sideOffset={8}
+          sideOffset={6}
+          collisionPadding={8}
           className={styles.float}
         >
           <Select.Popup className={styles.selectMenu}>
-            {options.map(({ value: id, label: name, disabled, icon: OptionIcon }) => (
+            {options.map(({ value: id, label: name, disabled, icon: OptionIcon, count }) => (
               <Select.Item
                 key={`${typeof id}:${id}`}
                 value={id}
@@ -74,7 +75,8 @@ export function Dropdown<T extends OptionValue>({
               >
                 {OptionIcon && <OptionIcon />}
                 <Select.ItemText>{name}</Select.ItemText>
-                <Select.ItemIndicator>
+                {count != null && <small>{count}</small>}
+                <Select.ItemIndicator keepMounted className={styles.indicator}>
                   <Check />
                 </Select.ItemIndicator>
               </Select.Item>

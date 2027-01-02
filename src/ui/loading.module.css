@@ -1,0 +1,47 @@
+@layer oru-controls {
+  .spinner {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--oru-icon-size);
+    aspect-ratio: 1;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--oru-radius-circle);
+    vertical-align: -0.15em;
+  }
+  .skeleton {
+    display: grid;
+    gap: var(--oru-space-4);
+  }
+  .skeleton > span {
+    height: 1em;
+    background: var(--oru-line);
+    border-radius: var(--oru-radius-sm);
+  }
+  .skeleton > span:nth-child(2) {
+    width: 85%;
+  }
+  .skeleton > span:last-child:not(:only-child) {
+    width: 60%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton {
+      animation: pulse var(--oru-duration-pulse) var(--oru-ease) var(--oru-duration-reveal) infinite
+        alternate;
+    }
+    .spinner {
+      animation: spin 760ms linear infinite;
+    }
+    @keyframes pulse {
+      to {
+        opacity: 0.45;
+      }
+    }
+    @keyframes spin {
+      to {
+        rotate: 1turn;
+      }
+    }
+  }
+}

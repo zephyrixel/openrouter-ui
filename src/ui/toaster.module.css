@@ -1,0 +1,104 @@
+@layer oru-controls {
+  .viewport {
+    position: fixed;
+    z-index: var(--oru-z-toast);
+    inset-inline: 0;
+    bottom: calc(var(--oru-space-5) + env(safe-area-inset-bottom));
+    width: min(380px, calc(100% - var(--oru-space-6)));
+    margin-inline: auto;
+    outline: 0;
+  }
+  .toast {
+    --y: calc(-1 * (var(--toast-offset-y) + var(--toast-index) * var(--oru-space-2)));
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/1.5 var(--oru-sans);
+    background: var(--oru-surface);
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-xl);
+    box-shadow: var(--oru-shadow-dialog);
+    transform: translate(
+      var(--toast-swipe-movement-x, 0px),
+      calc(var(--y) + var(--toast-swipe-movement-y, 0px))
+    );
+  }
+  .toast:focus-visible {
+    outline: 2px solid var(--oru-accent);
+  }
+  .content {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2-5);
+    padding: var(--oru-space-2) var(--oru-space-2) var(--oru-space-2) var(--oru-space-4);
+  }
+  .content > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  .content > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--oru-muted);
+  }
+  .toast[data-type='success'] .content > svg {
+    color: var(--oru-green);
+  }
+  .toast[data-type='error'] .content > svg {
+    color: var(--oru-red);
+  }
+  .toast[data-type='warning'] .content > svg {
+    color: var(--oru-warning);
+  }
+  .title,
+  .description {
+    margin: 0;
+    font: inherit;
+  }
+  .title {
+    font-weight: var(--oru-weight-medium);
+  }
+  .description {
+    font-size: var(--oru-font-sm);
+    color: var(--oru-muted);
+  }
+  .toast:is([data-starting-style], [data-ending-style], [data-limited]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (max-width: 767px) {
+    .viewport {
+      bottom: calc(var(--oru-space-3) + env(safe-area-inset-bottom));
+    }
+    .content button {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .toast:not([data-swiping]) {
+      transition:
+        transform var(--oru-duration-reveal) var(--oru-ease-out),
+        opacity var(--oru-duration-normal),
+        translate var(--oru-duration-normal) var(--oru-ease-out);
+    }
+    .toast[data-starting-style] {
+      translate: 0 12px;
+    }
+    .toast[data-ending-style] {
+      translate: 0 6px;
+    }
+    .toast[data-ending-style][data-swipe-direction='left'] {
+      translate: -100% 0;
+    }
+    .toast[data-ending-style][data-swipe-direction='right'] {
+      translate: 100% 0;
+    }
+    .toast[data-ending-style][data-swipe-direction='down'] {
+      translate: 0 100%;
+    }
+  }
+}

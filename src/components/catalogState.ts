@@ -50,5 +50,5 @@ export function usePagination<T>(items:T[],size=20) {
    setParams(next,{replace:true})
   }
  },[canonical,params,setParams])
- return {current:items.slice((page-1)*size,page*size),pagination:{page,count,change:(n:number)=>set('page',n===1?'':String(n))}}
+ return {current:items.slice((page-1)*size,page*size),pagination:{page,count,onChange:(n:number)=>set('page',n===1?'':String(n))}}
 }

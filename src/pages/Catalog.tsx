@@ -5,10 +5,10 @@ import { Link } from 'react-router'
 import {useState} from 'react'
 import {useParamsState,usePagination,selected,option} from '../components/catalogState'
 import {ArrowDownWideNarrow,Layers,Pin,GitCompareArrows,Box,Clock,Files,GitBranch,Shapes,SlidersHorizontal,Tags,ScrollText,Coins,MessageSquare,Globe,Database,ShieldCheck,ChartNoAxesCombined,PlugZap,ArrowRightLeft} from 'lucide-react'
-import {CheckRow,Empty,Dropdown,Button,Action,SearchField,Sections} from '../ui'
+import {CheckRow,Empty,Dropdown,Button,Action,SearchField,Sections,Pagination} from '../ui'
 import {CatalogLayout} from '../components/CatalogLayout'
 import {ModalityTabs} from '../components/ModalityTabs'
-import {ModelCard,ModelTable,PageControls} from '../components/Models'
+import {ModelCard,ModelTable} from '../components/Models'
 import {usePreferences} from '../components/preferences'
 import {models,match,hasMode,tagsFor,owner,sample,categories,modalities,type Model} from '../data/catalog'
 import {sorters} from '../data/modelOrder'
@@ -93,8 +93,8 @@ export default function Catalog(){
  <div className={catalogStyles.catalogResults}>
  {params.size>0&&<div className={clsx(layout.spread, layout.muted, catalogStyles.resultCount)}><span role="status">{hits.length} of {models.length} models</span><Button variant="text" onClick={reset}>Reset</Button></div>}
  {!current.length?<Empty title={pinned?'No pinned models found':'No models found'}><Button onClick={reset}>Clear filters</Button></Empty>:
- view==='List'?<div className={layout.stack}>{current.map(m=><ModelCard model={m} key={m.id}/>)}</div>:<ModelTable items={current} onSort={sort}/>}
- <PageControls {...pagination}/>
+ view==='List'?<div className={layout.stack}>{current.map(m=><ModelCard model={m} key={m.id}/>)}</div>:<ModelTable items={current} order={order} onSort={sort}/>}
+ <Pagination {...pagination}/>
  <p className={clsx(layout.demo, catalogStyles.catalogNote)}>Local catalog snapshot · Usage, rankings and routing flags are illustrative.</p>
  </div>
  </CatalogLayout>

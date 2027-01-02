@@ -124,16 +124,6 @@
 .providers-table td {
   padding-block: var(--oru-space-2-5);
 }
-.providers-table td:first-child,
-.providers-table th:first-child {
-  position: sticky;
-  left: 0;
-  background: var(--oru-surface);
-  box-shadow: var(--oru-shadow-divider);
-}
-.providers-table tbody tr:hover td:first-child {
-  background: color-mix(in srgb, var(--oru-text) 2%, var(--oru-surface));
-}
 .providers-table td a svg {
   width: 14px;
   height: 14px;

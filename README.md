@@ -1,6 +1,6 @@
 # OpenRouter UI
 
-本项目包含 React 演示应用和一个可单独安装的 ESM 控件库。应用的 `/components` 页面提供控件预览。
+React 19 的 ESM 组件库，提供 TypeScript 声明和独立样式。运行演示应用后可在 `/components` 预览控件，`/components#forms` 和 `/components#usage-limits` 分别演示设置表单和用量管理。
 
 ## 在其他项目使用
 
@@ -22,7 +22,96 @@ export function PageSize() {
 }
 ```
 
-- 根入口导出 `Action`、`Button`、`CheckRow`、`Choices`、`CopyButton`、`Dropdown`、`Empty`、`Modal`、`SearchField`、`Sections` 和 `Tip`，也导出对应的 Props 类型。
+## 组件索引
+
+从 `openrouter-ui` 导入组件和对应的 Props 类型。库不依赖演示应用、路由、目录数据或服务端接口。
+
+| 用途 | 根入口 |
+| --- | --- |
+| 操作 | `Action`、`Button`、`ActionMenu`、`CopyButton` |
+| 表单 | `Field`、`Input`、`NumberInput`、`TagInput`、`TextArea`、`ImageUpload`、`CheckRow`、`RadioGroup`、`Toggle` |
+| 筛选 | `SearchField`、`Choices`、`Dropdown`、`SearchSelect`、`DateRangePicker`、`FilterToolbar` |
+| 数据 | `Table`、`DataTable`、`Pagination`、`StatCard`、`Badge`、`Progress`、`Sections` |
+| 反馈和弹层 | `Empty`、`Alert`、`Skeleton`、`Spinner`、`Tip`、`HelpTip`、`Modal`、`ConfirmDialog`、`Toaster`、`toast` |
+
+### 表单与筛选
+
+```tsx
+import { useState } from 'react'
+import { DateRangePicker, Field, Input, NumberInput, SearchSelect, TagInput, Toggle, type DateRange } from 'openrouter-ui'
+
+export function KeySettings() {
+  const [tags, setTags] = useState<string[]>([])
+  const [groups, setGroups] = useState<number[]>([])
+  const [dates, setDates] = useState<DateRange | null>(null)
+  const [enabled, setEnabled] = useState(true)
+  return (
+    <>
+      <Input label="名称" name="name" required hint="用于区分不同项目" />
+      <NumberInput label="并发数" name="limit" defaultValue={5} min={1} max={100}
+        decrementLabel="降低并发数" incrementLabel="提高并发数" />
+      <TagInput label="标签" name="tags" value={tags} onChange={setTags}
+        removeLabel={tag => '移除' + tag} hint="回车添加，也可粘贴多行" />
+      <Field label="分组" hint="可多选">
+        {control => (
+          <SearchSelect {...control} multiple name="groups" label="分组" placeholder="选择分组"
+            items={[{ value: 0, label: '默认' }, { value: 1, label: '研发', description: '内部测试', keywords: ['dev'] }]}
+            value={groups} onChange={setGroups} />
+        )}
+      </Field>
+      <DateRangePicker label="使用日期" value={dates} onChange={setDates}
+        presets={[{ label: '近七天', days: 7 }]} applyLabel="应用" clearLabel="清除" />
+      <Toggle name="enabled" label="启用" checked={enabled} onChange={setEnabled} />
+    </>
+  )
+}
+```
+
+- `Input`、`TextArea` 保留原生的 `onChange(event)`、`name` 和 `ref`。`error` 会替代 `hint`，并关联到控件。密码框默认带显隐按钮，可设 `revealPassword={false}`。`Field` 的渲染函数提供标签和说明所需的属性，传给自定义控件即可。
+- `NumberInput` 的 `onChange` 和 `onCommit` 接收数值，清空时为 `null`。可用 `step` 设置小数步长，`locale` 与 `format` 采用 `Intl.NumberFormat` 选项。方向键和两侧按钮都能步进。
+- `TagInput` 通过回车、分隔符或失焦添加，支持粘贴含逗号、分号、换行或制表符的列表。自动去除两端空白并按原顺序去重。输入为空时按退格删除末项。传入 `name` 后每个标签提交一个同名值。
+- `SearchField` 回传查询字符串。`SearchSelect` 的单选值可以从 `null` 开始，多选用数组。设置 `name` 后，每个选中项提交一个同名值。单选后关闭，多选即时更新，完成按钮关闭面板。选项可用 `description` 增加一行可搜索的说明，`keywords` 补充隐藏别名，`detail` 放置费率或徽标等非交互内容。
+- 单选 `SearchSelect` 传入 `clearable` 后可清空为 `null`。传入 `onSearch` 后，打开面板会回传空字符串，随后回传新查询词，选项按传入顺序直接展示。消费方负责防抖、请求和丢弃过期响应。传入 `loading` 时隐藏旧选项，`loadingText` 设置加载文案，`getLabel(value)` 可补足不在本页的已选项名称。
+- `DateRangePicker` 使用本地日历日期，`from` 和 `to` 均包含在内。`min`、`max` 限制可选日期，快捷范围含今天。选择后按应用才回传范围，直接关闭会丢弃草稿，清除立即回传 `null`。可传入 React DayPicker 的 `locale`、`weekStartsOn` 和自定义 `formatRange`。日期与搜索选择器在 768px 以下改为底部抽屉。
+- `ImageUpload` 受控值为 `File | null`，默认允许不超过 5 MiB 的 PNG、JPEG、WebP。可用 `accept` 配置 MIME 类型数组，`maxBytes` 配置大小，`typeError` 和 `sizeError` 自定义错误文案。预览仅使用本地对象 URL，上传和服务端校验由消费项目处理。
+
+### 数据表与分页
+
+```tsx
+import { useState } from 'react'
+import { DataTable, Pagination, type TableSort } from 'openrouter-ui'
+
+export function Accounts({ names }: { names: string[] }) {
+  const [sort, setSort] = useState<TableSort>({ key: 'name', direction: 'asc' })
+  const [keys, setKeys] = useState<string[]>([])
+  const [page, setPage] = useState(1)
+  const count = Math.ceil(names.length / 10)
+  const current = Math.min(page, count || 1)
+  const ordered = names.toSorted((a, b) =>
+    sort.direction === 'asc' ? a.localeCompare(b) : b.localeCompare(a)
+  )
+  return (
+    <>
+      <DataTable label="账号" mobile="cards" rows={ordered.slice((current - 1) * 10, current * 10)}
+        rowKey={name => name} columns={[{ key: 'name', header: '名称', sortable: true, cell: name => name }]}
+        selection={{ keys, onChange: setKeys, rowLabel: name => '选择' + name, selectAllLabel: '选择本页' }}
+        sort={sort} onSort={next => { setSort(next); setPage(1) }} />
+      <Pagination count={count} page={current} onChange={setPage} showJump />
+    </>
+  )
+}
+```
+
+- `DataTable` 的 `rowKey` 要唯一。由消费方处理排序、筛选和切页，因此可以接服务端分页。`loading` 用骨架占位，`empty` 可替换空状态。复杂表头可直接用 `Table` 包裹原生 `thead` 和 `tbody`。
+- 可选的 `selection` 由使用方管理行键数组，适合跨页批量操作。全选只增删当前 `rows` 中可选的键，跳过 `isDisabled(row)` 返回真的行。筛选条件改变后是否清空选择由使用方决定。
+- 默认在窄容器内横滚并固定首列。`mobile="cards"` 在容器宽度不超过 600px 时改为逐条卡片，首列作标题，其余字段沿用列名，排序和全选入口移到列表上方。可给操作列设置 `cardAction: true`，将菜单放到卡片标题旁。`FilterToolbar` 的 `mobileLayout="stacked"` 让手机搜索独占首行。
+- `Pagination` 的 `count` 是总页数，`page` 从 1 开始。可组合 `pageSize`、`pageSizes` 与 `onPageSizeChange`，设置 `showJump` 后可输入页码按回车跳转。
+
+### 弹层、反馈和主题
+
+- `Tip` 给现有控件补充悬停和聚焦说明。`HelpTip` 自带信息按钮，也可在触屏上点按展开，按 Escape 或点按外部关闭。
+- `ConfirmDialog` 由 `open` 控制，默认聚焦取消。`onConfirm` 由消费方在操作完成后关闭弹窗。异步期间传入 `loading` 可阻止重复提交和意外关闭。`Button` 也支持 `loading` 与 `variant="danger"`。
+- 在应用根部挂载一次 `<Toaster />`，调用 `toast.add({ type: 'success', title: '已保存' })`。返回的 ID 可用于 `toast.update` 和 `toast.close`。
 - `Choices` 和 `Dropdown` 支持字符串、数字和带 `value`、`label` 的对象。仅提供 `label` 时使用该字符串作值。需要数字回调时，请显式提供数字值。
 - 控件使用 CSS Modules。全局仅注册以 `--oru-` 开头的主题变量，默认使用浅色主题。设置 `<html data-theme="dark">` 切换深色，弹层也会继承主题。可在主题根节点覆盖 `--oru-accent`、`--oru-radius-md` 等变量。控件包不加载应用字体或页面重置样式。
 - `Action` 默认渲染链接，可通过 `as` 指定元素或路由组件。复制成功和失败分别通过 `CopyButton` 的 `onCopied` 和 `onCopyError` 处理。

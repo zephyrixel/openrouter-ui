@@ -246,19 +246,6 @@
     background: var(--oru-surface);
     min-width: 0;
   }
-  .toolbar {
-    display: flex;
-    align-items: center;
-    gap: var(--oru-space-2);
-    min-width: 0;
-  }
-  .filters {
-    display: contents;
-  }
-  .toolbar [data-slot='search-field'] {
-    flex: 1;
-    min-width: 90px;
-  }
   .summary-card {
     text-align: left;
     overflow-wrap: anywhere;
@@ -350,78 +337,13 @@
     background: var(--oru-mark-bg);
     color: var(--oru-mark-ink);
   }
-  .table-wrap {
-    max-width: 100%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    isolation: isolate;
-    border-radius: var(--oru-radius-lg);
-    border: 1px solid var(--oru-line);
-    background: var(--oru-surface);
-  }
-  :where(.app) table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: var(--oru-font-md);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  :where(.app) th,
-  :where(.app) td {
-    height: 44px;
-    border-bottom: 1px solid var(--oru-line);
-    padding: 9px var(--oru-space-4);
-  }
-  :where(.app) th {
-    font-weight: var(--oru-weight-medium);
-    background: var(--oru-surface);
-    color: var(--oru-muted);
-  }
-  :where(.app) tr:last-child td {
-    border-bottom: none;
-  }
-  :where(.app) tbody tr:hover {
-    background: var(--oru-hover);
-  }
-  :where(.app) td a:hover {
-    text-decoration: underline;
-  }
-  :where(.app) td:first-child {
-    font-weight: var(--oru-weight-medium);
-  }
-  .table-wrap .row {
+  :global([data-slot='table-scroll']) .row {
     gap: var(--oru-space-1-5);
   }
   @media (max-width: 1000px) {
     .grid,
     .grid.four {
       --oru-cols: 2;
-    }
-  }
-  @media (max-width: 1220px) {
-    .toolbar [data-slot='segmented'] button > span {
-      display: none;
-    }
-    .toolbar [data-slot='segmented'] button {
-      padding-inline: var(--oru-space-2);
-    }
-  }
-  @media (max-width: 1023px), (pointer: coarse) {
-    .toolbar :is([data-slot='search-field'], [data-slot='button'], [data-slot='select'], [data-slot='segmented']) {
-      height: var(--oru-touch-target);
-    }
-    .toolbar [data-slot='segmented'] button {
-      min-width: var(--oru-touch-target);
-      height: 42px;
-    }
-    .sticky-column :is(th, td):has(button) {
-      padding-block: 0;
-    }
-    .sticky-column :is(th, td) button {
-      min-width: var(--oru-touch-target);
-      min-height: var(--oru-touch-target);
-      text-align: left;
     }
   }
   @media (max-width: 767px) {
@@ -455,28 +377,6 @@
       position: absolute;
       inset: -3px 0;
     }
-    .toolbar {
-      width: 100%;
-      gap: var(--oru-space-1-5);
-    }
-    /* Keep search and the view switch together, then give filters their own row. */
-    .searchable {
-      flex-wrap: wrap;
-    }
-    .searchable .filters {
-      order: 1;
-      display: flex;
-      align-items: center;
-      flex: 1 0 100%;
-      gap: inherit;
-      min-width: 0;
-    }
-    .toolbar [data-slot='select'] {
-      flex: 1;
-      padding: 0 var(--oru-space-2);
-      justify-content: center;
-      min-width: var(--oru-touch-target);
-    }
     .app {
       --oru-gutter: var(--oru-space-4);
       --oru-nav-h: 48px;
@@ -505,40 +405,10 @@
     .spread {
       flex-wrap: wrap;
     }
-    :where(.app) th,
-    :where(.app) td {
-      padding-inline: var(--oru-space-3);
-    }
   }
   @media (max-width: 1023px) {
-    /* The identity stays in view when comparing columns on a narrow screen. */
-    .sticky-column {
-      container-type: inline-size;
-      --oru-row-label: clamp(112px, 38vw, 200px);
-      scroll-padding-inline-start: var(--oru-row-label);
-    }
-    .sticky-column table {
-      border-collapse: separate;
-      border-spacing: 0;
-    }
-    .sticky-column tr > :first-child {
-      position: sticky;
-      left: 0;
-      z-index: 1;
-      min-width: var(--oru-row-label);
-      max-width: var(--oru-row-label);
-      width: var(--oru-row-label);
-      white-space: normal;
-      overflow-wrap: anywhere;
-      background: var(--oru-surface);
-      box-shadow: var(--oru-shadow-divider);
-    }
-    .sticky-column tr > :first-child .row {
+    :global([data-slot='table-scroll']) tr > :first-child .row {
       line-height: var(--oru-leading-heading);
-    }
-    .sticky-column tr > :first-child [data-slot='brand'] {
-      max-width: 18px;
-      max-height: 18px;
     }
   }
   @media (min-width: 768px) {
@@ -569,13 +439,9 @@
       transition: none !important;
     }
   }
-  :where(.table-wrap) {
-    scrollbar-width: thin;
-    scrollbar-color: var(--oru-scrollbar) transparent;
-  }
 
   @media (prefers-reduced-motion: no-preference) {
-    :where(.pill, .app tbody tr) {
+    .pill {
       transition-property: var(--oru-transition-properties);
       transition-duration: var(--oru-duration-quick);
       transition-timing-function: var(--oru-ease);

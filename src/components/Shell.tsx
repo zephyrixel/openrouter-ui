@@ -6,8 +6,7 @@ import {useState,useEffect,type ReactNode} from 'react'
 import {Link,NavLink,useLocation} from 'react-router'
 import {Menu} from '@base-ui/react/menu'
 import {ChevronDown,Search,ArrowRight,Menu as MenuIcon,X,ExternalLink,Sun,Moon,PanelTop,Layers,ChartColumn,BookOpen,Globe,Coins,MessageSquare,Palette,Users,Boxes,Compass,GitCompareArrows,Trophy,AppWindow, type LucideIcon} from 'lucide-react'
-import {Toaster} from 'sonner'
-import {Action,Button,Modal} from '../ui'
+import {Action,Button,Modal,Toaster} from '../ui'
 import {useAnnouncement,usePreferences} from './preferences'
 
 type NavItem = [string,string,LucideIcon]
@@ -79,7 +78,7 @@ function Footer(){
 export function Shell({children}:{children:ReactNode}){
  const {visible:notice,dismiss}=useAnnouncement()
  const {pathname}=useLocation()
- const {search,dark}=usePreferences()
+ const {search}=usePreferences()
  useEffect(()=>{
  function hotkey(e:KeyboardEvent){
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
@@ -97,6 +96,6 @@ export function Shell({children}:{children:ReactNode}){
  <a href={official+'/universe'}>Enter <ArrowRight/></a><Button size="icon" variant="ghost" aria-label="Dismiss" onClick={dismiss}><X/></Button></div>}</header>
  <main id="main">{children}</main>
  {pathname!=='/chat'&&<Footer/>}
- <Toaster position="bottom-center" theme={dark?'dark':'light'}/>
+ <Toaster/>
  </div>
 }

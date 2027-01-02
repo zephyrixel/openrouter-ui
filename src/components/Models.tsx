@@ -5,10 +5,10 @@ import {SummaryCard} from './SummaryCard'
 import { CopyButton } from './CopyButton'
 import {useState} from 'react'
 import {Link} from 'react-router'
-import {ArrowUpRight,Info,ArrowDownUp} from 'lucide-react'
+import {ArrowUpRight} from 'lucide-react'
 import {modelPath,owner,ownerPath,price,pricePair,released,lengthLabel,tagsFor,sample,type Model} from '../data/catalog'
 import {Brand,Formats,PinButton,ModelName} from './Brand'
-import {Button,Tip} from '../ui'
+import {DataTable,HelpTip} from '../ui'
 const colors=['#ff6347','#0088fe','#00a884','#0088fe','#ff8042','#6852c0','#2c91ab','#c25678']
 export function ModelCard({model:m,summary=false}:{model:Model;summary?:boolean}){
  const [expanded,setExpanded]=useState(false)
@@ -20,7 +20,7 @@ export function ModelCard({model:m,summary=false}:{model:Model;summary?:boolean}
  <Link to={modelPath(m)} className={catalogStyles.modelName} aria-label={m.name}><ModelName model={m}/></Link>
  <Formats model={m}/><CopyButton className={catalogStyles.copyButton} value={m.id}/><PinButton model={m}/>
  </div>
- {!!tags.length&&<span className={clsx(layout.row, catalogStyles.usage, layout.muted)}>{usage} tokens<Tip label="Illustrative weekly usage"><button aria-label="About usage"><Info/></button></Tip></span>}
+ {!!tags.length&&<span className={clsx(layout.row, catalogStyles.usage, layout.muted)}>{usage} tokens<HelpTip label="About usage">Illustrative weekly usage</HelpTip></span>}
  </div>
  {tags.length>0&&<div className={clsx(catalogStyles.categoryTags, layout.line)}>
  {tags.slice(0,expanded?tags.length:5).map(({label,rank},i)=><Link key={label} className={layout.pill} to={'/models?category='+label}><i className={layout.dot} style={{background:colors[i%colors.length]}}/>{label} (#{rank})</Link>)}
@@ -45,21 +45,26 @@ export function MiniModel({model:m}:{model:Model}){
  <div className={clsx(layout.spread, layout.muted)}><small>{lengthLabel(m.context)} context</small><small>{pricePair(m)}</small></div>
  </SummaryCard>
 }
-export function ModelTable({items,onSort}:{items:Model[];onSort?:(name:string)=>void}){
- function head(title:string,sort:string){
- return onSort?<button className={layout.row} onClick={()=>onSort(sort)}>{title}<ArrowDownUp/></button>:title
- }
- return <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table data-slot="model-table" className={catalogStyles.modelTable}>
- <thead><tr><th>Model</th><th>Modalities</th><th>{head('Input / 1M','Lowest input price')}</th><th>{head('Output / 1M','Lowest output price')}</th><th>{head('Context','Context: High to Low')}</th><th>{head('Released','Newest')}</th><th>Pin</th></tr></thead>
- <tbody>{items.map(m=><tr key={m.id}><td><Link to={modelPath(m)}><ModelName model={m}/></Link></td><td><Formats model={m}/></td>
- <td>{price(m.prompt)}</td><td>{price(m.completion)}</td><td>{lengthLabel(m.context)}</td><td>{released(m)}</td><td><PinButton model={m}/></td></tr>)}</tbody>
- </table></div>
+const modelOrders: Record<string,Record<'asc'|'desc',string>> = {
+  input: {asc:'Lowest input price', desc:'Highest input price'},
+  output: {asc:'Lowest output price', desc:'Highest output price'},
+  context: {asc:'Context: Low to High', desc:'Context: High to Low'},
+  release: {asc:'Oldest', desc:'Newest'},
 }
-export function PageControls({page,count,change}:{page:number;count:number;change:(n:number)=>void}){
- if(count<=1)return null
- return <nav aria-label="Pagination" className={clsx(layout.line, catalogStyles.pagination)}>
- <Button disabled={page===1} onClick={()=>change(page-1)}>Previous</Button>
- {Array.from({length:count},(_,i)=>i+1).map(n=>(n===1||n===count||Math.abs(n-page)<=1)?<Button key={n} aria-current={n===page?'page':undefined} variant={n===page?'primary':'ghost'} size="icon" onClick={()=>change(n)}>{n}</Button>:Math.abs(n-page)===2?<span key={n}>…</span>:null)}
- <Button disabled={page===count} onClick={()=>change(page+1)}>Next</Button>
- </nav>
+
+export function ModelTable({items,order,onSort}:{items:Model[];order?:string;onSort?:(name:string)=>void}){
+  const key=Object.keys(modelOrders).find(key=>Object.values(modelOrders[key]).includes(order??''))
+  return <DataTable data-slot="model-table" label="Models" className={catalogStyles.modelTable}
+    rows={items} rowKey={m=>m.id}
+    sort={key?{key,direction:modelOrders[key].asc===order?'asc':'desc'}:undefined}
+    onSort={onSort&&(({key,direction})=>onSort(modelOrders[key][direction]))}
+    columns={[
+      {key:'model',header:'Model',cell:m=><Link to={modelPath(m)}><ModelName model={m}/></Link>},
+      {key:'modalities',header:'Modalities',cell:m=><Formats model={m}/>},
+      {key:'input',header:'Input / 1M',sortable:true,cell:m=>price(m.prompt)},
+      {key:'output',header:'Output / 1M',sortable:true,cell:m=>price(m.completion)},
+      {key:'context',header:'Context',sortable:true,defaultDirection:'desc',cell:m=>lengthLabel(m.context)},
+      {key:'release',header:'Released',sortable:true,defaultDirection:'desc',cell:m=>released(m)},
+      {key:'pin',header:'Pin',cell:m=><PinButton model={m}/>},
+    ]}/>
 }

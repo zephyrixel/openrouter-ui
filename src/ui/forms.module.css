@@ -1,0 +1,375 @@
+@layer oru-controls {
+  :where(.field, .toggle) {
+    min-width: 0;
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+    overflow-wrap: anywhere;
+  }
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--oru-space-1-5);
+  }
+  .field label,
+  .toggle > span:first-child {
+    font-weight: var(--oru-weight-medium);
+  }
+  .field label > span[aria-hidden],
+  .message[role='alert'] {
+    color: var(--oru-destructive);
+  }
+  .message {
+    display: block;
+    color: var(--oru-muted);
+    font-size: var(--oru-font-sm);
+    line-height: 1.5;
+    font-weight: var(--oru-weight-body);
+  }
+  .input,
+  .textarea {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-md);
+    padding: 0 var(--oru-space-3);
+    background: var(--oru-field);
+    color: var(--oru-muted);
+    min-height: 40px;
+    font: inherit;
+  }
+  .input {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+  }
+  .input > svg {
+    flex: none;
+    width: var(--oru-icon-size);
+    height: var(--oru-icon-size);
+    stroke-width: 1.65;
+  }
+  .input:not(.stepper) > [data-slot='button']:last-child {
+    margin-inline-end: calc(var(--oru-space-1) - var(--oru-space-3));
+  }
+  .input input {
+    box-sizing: border-box;
+    color: var(--oru-text);
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    background: none;
+    border: 0;
+    align-self: stretch;
+    padding: 0;
+    outline: 0;
+  }
+  .tags {
+    flex-wrap: wrap;
+    padding: var(--oru-space-1);
+    gap: var(--oru-space-1);
+    cursor: text;
+  }
+  .tags > input {
+    flex: 1 1 8em;
+    padding-inline: var(--oru-space-2);
+    min-height: 30px;
+  }
+  .tag {
+    display: inline-flex;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    padding-inline: var(--oru-space-2);
+    gap: var(--oru-space-1);
+    min-height: 28px;
+    color: var(--oru-text);
+    background: var(--oru-soft);
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-sm);
+    font-size: var(--oru-font-sm);
+    line-height: var(--oru-leading-heading);
+  }
+  .tag > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tag button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: inherit;
+    background: none;
+    color: var(--oru-muted);
+    cursor: pointer;
+    margin-inline-end: calc(1px - var(--oru-space-2));
+    width: 26px;
+    height: 26px;
+    touch-action: manipulation;
+  }
+  .tag button svg {
+    width: 14px;
+    height: 14px;
+  }
+  .tag button:focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .tag button:hover {
+      background: var(--oru-line);
+      color: var(--oru-text);
+    }
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .tag button {
+      width: 36px;
+      height: 34px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tag {
+      animation: tag-in var(--oru-duration-quick) var(--oru-ease-out);
+    }
+    .tag button {
+      transition: background-color var(--oru-duration-quick);
+    }
+    @keyframes tag-in {
+      from {
+        opacity: 0;
+        translate: 0 2px;
+      }
+    }
+  }
+  .stepper {
+    padding: 0 3px;
+    gap: var(--oru-space-1);
+  }
+  .stepper input {
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .stepper button[data-slot] {
+    flex: none;
+    color: var(--oru-muted);
+    touch-action: manipulation;
+  }
+  .stepper button[data-slot]:active:not(:disabled) {
+    background: var(--oru-selected);
+    color: var(--oru-accent);
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .stepper button[data-slot] {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+    }
+  }
+  .textarea {
+    color: var(--oru-text);
+    padding-block: var(--oru-space-2);
+    resize: vertical;
+    min-height: 4em;
+    outline: 0;
+  }
+  .input input::placeholder,
+  .textarea::placeholder {
+    color: var(--oru-placeholder);
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    :is(.input:not(:has(input:disabled)), .textarea:enabled):hover {
+      border-color: var(--oru-strong-line);
+    }
+  }
+  .input:focus-within,
+  .textarea:focus {
+    border-color: var(--oru-strong-line);
+    box-shadow: var(--oru-focus-ring);
+  }
+  .field
+    :is(
+      .input:has([aria-invalid='true']),
+      .textarea[aria-invalid='true'],
+      [data-slot='select'][aria-invalid='true'],
+      [data-slot='picker'][aria-invalid='true']
+    ) {
+    border-color: var(--oru-destructive);
+    --oru-focus-ring: 0 0 0 3px color-mix(in srgb, var(--oru-destructive) 10%, transparent);
+  }
+  .input:has(input:disabled),
+  .textarea:disabled,
+  .toggle[data-disabled] {
+    opacity: var(--oru-disabled-opacity);
+    cursor: default;
+  }
+  .toggle {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oru-space-4);
+    min-height: var(--oru-control-md);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toggle:has([data-readonly]) {
+    cursor: default;
+  }
+  .track {
+    box-sizing: border-box;
+    flex: none;
+    display: flex;
+    padding: 3px;
+    width: 36px;
+    height: 21px;
+    border-radius: var(--oru-radius-pill);
+    background: var(--oru-strong-line);
+  }
+  .track[data-checked] {
+    background: var(--oru-accent);
+  }
+  .thumb {
+    background: var(--oru-surface);
+    width: 15px;
+    border-radius: inherit;
+    box-shadow: var(--oru-shadow-sm);
+  }
+  .track[data-checked] .thumb {
+    translate: 15px;
+  }
+  .track[data-checked]:dir(rtl) .thumb {
+    translate: -15px;
+  }
+  .track:focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: 3px;
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .toggle,
+    .input {
+      min-height: var(--oru-touch-target);
+    }
+    .input input,
+    .textarea {
+      font-size: var(--oru-font-lg);
+    }
+    .input > [data-slot='button'] {
+      min-width: 42px;
+      min-height: 42px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .input,
+    .textarea,
+    .track {
+      transition: var(--oru-duration-quick) var(--oru-ease);
+      transition-property: var(--oru-transition-properties);
+    }
+    .thumb {
+      transition:
+        translate var(--oru-duration-reveal) var(--oru-ease-drawer),
+        scale var(--oru-duration-quick);
+    }
+    .toggle:not([data-disabled]):active .thumb {
+      scale: 1.12 0.95;
+    }
+  }
+  @media (forced-colors: active) {
+    .track {
+      outline: 1px solid ButtonText;
+    }
+    .thumb {
+      background: ButtonText;
+    }
+    .track[data-checked] .thumb {
+      background: Highlight;
+    }
+    .input:focus-within,
+    .textarea:focus {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+@layer oru-controls {
+  .radios {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+    color: var(--oru-text);
+  }
+  .radios legend {
+    padding: 0 0 var(--oru-space-1);
+    font-weight: var(--oru-weight-medium);
+  }
+  .radios > div {
+    display: grid;
+  }
+  .radios [data-inline] {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--oru-space-5);
+  }
+  .radios label {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    min-height: var(--oru-control-md);
+    cursor: pointer;
+    color: var(--oru-muted);
+    overflow-wrap: anywhere;
+  }
+  .radios label:has(:checked) {
+    color: var(--oru-text);
+  }
+  .radios label:has(:disabled) {
+    opacity: var(--oru-disabled-opacity);
+    cursor: default;
+  }
+  .radios input,
+  .radios svg {
+    width: var(--oru-icon-size);
+    height: var(--oru-icon-size);
+    flex: none;
+    margin: 0;
+    cursor: inherit;
+  }
+  .radios input {
+    appearance: none;
+    box-sizing: border-box;
+    border: 1px solid var(--oru-strong-line);
+    border-radius: var(--oru-radius-circle);
+    background: var(--oru-field);
+  }
+  .radios input:checked {
+    border: 5px solid var(--oru-accent);
+    background: var(--oru-bg);
+  }
+  .radios input:focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .radios input {
+      transition: border var(--oru-duration-quick) var(--oru-ease-out);
+    }
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .radios label {
+      min-height: var(--oru-touch-target);
+    }
+  }
+  @media (forced-colors: active) {
+    .radios input,
+    .radios input:checked {
+      appearance: auto;
+      border: 0;
+    }
+  }
+}

@@ -180,7 +180,7 @@ test('the phone chapter picker preserves the modality and clears both sticky row
 })
 
 for (const path of ['/models', '/providers']) {
-  test(`${path} pairs mobile search with the display switch above filters`, async ({ page }) => {
+  test(`${path} keeps search and view controls reachable on narrow phones`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.goto(path)
     const search = page.getByRole('textbox', { name: 'Search ' + path.slice(1) })
@@ -190,9 +190,18 @@ for (const path of ['/models', '/providers']) {
     const field = (await search.boundingBox())!
     const views = (await display.boundingBox())!
     const button = (await filters.boundingBox())!
-    expect(field.x + field.width).toBeLessThan(views.x)
-    expect(field.y).toBeGreaterThanOrEqual(views.y)
-    expect(field.y + field.height).toBeLessThanOrEqual(views.y + views.height)
+    if (path === '/providers') {
+      const count = (await page.getByText(/of \d+ providers/).boundingBox())!
+      expect(field.width).toBeGreaterThan(210)
+      expect(field.y + field.height).toBeLessThan(views.y)
+      expect(count.x + count.width).toBeLessThan(views.x)
+      expect(count.y).toBeGreaterThanOrEqual(views.y)
+      expect(count.y + count.height).toBeLessThanOrEqual(views.y + views.height)
+    } else {
+      expect(field.x + field.width).toBeLessThan(views.x)
+      expect(field.y).toBeGreaterThanOrEqual(views.y)
+      expect(field.y + field.height).toBeLessThanOrEqual(views.y + views.height)
+    }
     expect(button.y).toBeGreaterThan(views.y + views.height)
   })
 }

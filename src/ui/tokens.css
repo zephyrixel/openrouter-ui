@@ -11,6 +11,7 @@
   --oru-tint: #f3ecff;
   --oru-green: #13835d;
   --oru-red: #cf4242;
+  --oru-destructive: #c53434;
   --oru-blue: #2175e3;
   --oru-warning: #a16009;
 
@@ -98,6 +99,7 @@
   --oru-z-backdrop: 110;
   --oru-z-dialog: 111;
   --oru-z-popup: 140;
+  --oru-z-toast: 160;
 
   --oru-duration-quick: 150ms;
   --oru-duration-normal: 200ms;
@@ -125,5 +127,6 @@
   --oru-green: #58d8ab;
   --oru-blue: #76aaf7;
   --oru-red: #ff7676;
+  --oru-destructive: var(--oru-red);
   --oru-warning: #ffc56b;
 }

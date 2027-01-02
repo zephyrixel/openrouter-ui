@@ -5,7 +5,7 @@ import pages from '../styles/pages.module.css'
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowRight,Check,Minus} from 'lucide-react'
-import {Action,Choices,Sections} from '../ui'
+import {Action,Choices,Sections,Table} from '../ui'
 import {CostCalculator} from '../components/CostCalculator'
 import {preset} from '../data/catalog'
 
@@ -53,13 +53,11 @@ export default function Pricing(){
  <div className={clsx(layout.row, layout.g12,styles.planActions)}><Action as={Link} to="/docs" variant="primary" size="lg">Get started <ArrowRight/></Action><Action href="https://openrouter.ai/enterprise"  size="lg">Talk to sales</Action></div>
  </header>
  <div className={styles.planPicker}><Choices label="Pricing plan" items={tiers} value={tier} onChange={setTier}/></div>
- <div className={clsx(layout.tableWrap, styles.priceTable)}>
- <table><thead><tr><th scope="col">Feature</th>{tiers.map(name=><th key={name} data-current={tier===name} scope="col">{name}</th>)}</tr></thead>
+ <Table wrapperClassName={styles.priceTable}><thead><tr><th scope="col">Feature</th>{tiers.map(name=><th key={name} data-current={tier===name} scope="col">{name}</th>)}</tr></thead>
  <tbody>{features.map(([name,values,link])=><tr key={name}>
  <th scope="row">{link?<Link to={link} className={layout.row}>{name}<ArrowRight/></Link>:name}</th>
  {tiers.map((t,i)=><td key={t} data-current={tier===t}>{typeof values==='number'?i>=values?<Check aria-label="Yes" className={pages.positive}/>:<Minus aria-label="No" className={layout.quiet}/>:values[i]}</td>)}
- </tr>)}</tbody></table>
- </div>
+ </tr>)}</tbody></Table>
  <p className={layout.demo}>Local snapshot from January 2027. See <a href="https://openrouter.ai/pricing" className={layout.link}>official pricing</a> for current plans and terms.</p>
  <div className={clsx(layout.stack, layout.g24, styles.planDetails)}>
  <CostCalculator model={model} choose={setModel}/>

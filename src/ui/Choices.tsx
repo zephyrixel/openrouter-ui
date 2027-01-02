@@ -23,6 +23,10 @@ export function Choices<T extends OptionValue>({
   onKeyDown,
   ...props
 }: ChoicesProps<T>) {
+  const options = items.map(normalizeOption<T>)
+  const tabbable =
+    options.find((option) => option.value === value && !option.disabled) ??
+    options.find((option) => !option.disabled)
   return (
     <div
       data-slot={kind}
@@ -31,11 +35,12 @@ export function Choices<T extends OptionValue>({
       className={clsx(styles[kind], className)}
       onKeyDown={(event) => {
         onKeyDown?.(event)
-        if (event.defaultPrevented || kind === 'chips' || event.altKey || event.ctrlKey || event.metaKey) return
+        if (event.defaultPrevented || kind === 'chips' || event.altKey || event.ctrlKey || event.metaKey)
+          return
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
         const group = event.currentTarget
         const buttons = group.querySelectorAll<HTMLButtonElement>('button:enabled')
-        const index = Array.from(buttons).findIndex(button => button === event.target)
+        const index = Array.from(buttons).findIndex((button) => button === event.target)
         if (index < 0) return
         event.preventDefault()
         const rtl = getComputedStyle(group).direction === 'rtl'
@@ -49,14 +54,8 @@ export function Choices<T extends OptionValue>({
       }}
       {...props}
     >
-      {items.map((item) => {
-        const {
-          label: name,
-          value: id,
-          icon: Icon,
-          count,
-          disabled: unavailable,
-        } = normalizeOption<T>(item)
+      {options.map((item) => {
+        const { label: name, value: id, icon: Icon, count, disabled: unavailable } = item
         const selected = id === value
         return (
           <button
@@ -64,6 +63,7 @@ export function Choices<T extends OptionValue>({
             key={`${typeof id}:${id}`}
             ref={kind !== 'chips' && selected ? positionChoice : undefined}
             disabled={disabled || unavailable}
+            tabIndex={kind === 'chips' || item === tabbable ? undefined : -1}
             aria-pressed={selected}
             aria-label={name}
             onClick={() => onChange(id)}

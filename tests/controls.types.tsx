@@ -1,5 +1,13 @@
 // Compiled by `bun run check`. Verify inference at the JSX call site as well as the public prop types.
-import { Action, Choices, Dropdown, type DropdownProps, type Option } from '../src/ui'
+import {
+  Action,
+  Choices,
+  DataTable,
+  SearchSelect,
+  Dropdown,
+  type DropdownProps,
+  type Option,
+} from '../src/ui'
 
 const options = [
   { value: 0, label: 'None' },
@@ -37,3 +45,27 @@ export const wrongHandler = (
 )
 // @ts-expect-error The default Action element is an anchor.
 export const wrongAction = <Action disabled href="#details" />
+
+export const adminControls = (
+  <>
+    <SearchSelect label="Team" items={options} value={null} onChange={(n) => n.toFixed()} />
+    <SearchSelect
+      multiple
+      label="Teams"
+      items={options}
+      value={[0]}
+      onChange={(ids) => ids.map((n) => n.toFixed())}
+    />
+    <DataTable
+      label="Teams"
+      rows={options}
+      rowKey={(row) => row.value}
+      selection={{
+        keys: [],
+        onChange: (ids) => ids.map((id) => id.toFixed()),
+        rowLabel: (row) => row.label,
+      }}
+      columns={[{ key: 'name', header: 'Name', cell: (row) => row.label.toUpperCase() }]}
+    />
+  </>
+)

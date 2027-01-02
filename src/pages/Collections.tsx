@@ -3,8 +3,7 @@ import styles from './collections.module.css'
 import layout from '../styles/layout.module.css'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowRight, GitCompareArrows } from 'lucide-react'
-import { Action, Dropdown } from '../ui'
-import { FilterToolbar } from '../components/FilterToolbar'
+import { Action, Dropdown, FilterToolbar } from '../ui'
 import { option } from '../components/catalogState'
 import { NotFound } from '../components/PageParts'
 import { ModelCard, ModelTable } from '../components/Models'
@@ -40,7 +39,7 @@ function CollectionModels({ group }: { group: Collection }) {
         </FilterToolbar>
       </div>
       {view === 'Table' ? (
-        <ModelTable items={items} onSort={(value) => update('sort', value)} />
+        <ModelTable items={items} order={order} onSort={(value) => update('sort', value)} />
       ) : (
         <div className={styles.collectionList}>
           {items.map((model) => (

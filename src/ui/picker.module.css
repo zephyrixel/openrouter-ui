@@ -1,0 +1,263 @@
+@layer oru-controls {
+  button.trigger[data-slot] {
+    justify-content: flex-start;
+    gap: var(--oru-space-2);
+    height: 40px;
+    min-width: 0;
+    max-width: 100%;
+    background: var(--oru-field);
+    font-weight: var(--oru-weight-body);
+  }
+  .trigger span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+  }
+  .trigger svg,
+  .trigger [data-placeholder] {
+    color: var(--oru-muted);
+  }
+  button.trigger[aria-expanded='true'] {
+    background: var(--oru-field);
+    color: var(--oru-text);
+    border-color: var(--oru-strong-line);
+    box-shadow: var(--oru-focus-ring);
+  }
+  .positioner {
+    z-index: var(--oru-z-popup);
+  }
+  .panel,
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .panel {
+    background: var(--oru-surface);
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-xl);
+    box-shadow: var(--oru-shadow-dialog);
+    transform-origin: var(--transform-origin);
+    outline: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-width: min(max(272px, var(--anchor-width)), var(--available-width));
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+  }
+  .panel,
+  .panel *,
+  .sheet * {
+    box-sizing: border-box;
+  }
+  .sheet > :first-child {
+    flex: none;
+  }
+  .search {
+    display: flex;
+    flex: none;
+    gap: var(--oru-space-2);
+    align-items: center;
+    padding: 0 var(--oru-space-2) 0 var(--oru-space-4);
+    height: 46px;
+    border-bottom: 1px solid var(--oru-line);
+    color: var(--oru-muted);
+  }
+  .search svg,
+  .item svg {
+    height: var(--oru-icon-size);
+    width: var(--oru-icon-size);
+    flex: none;
+  }
+  .search > svg {
+    stroke-width: 1.5;
+  }
+  .search input {
+    flex: 1;
+    height: 100%;
+    width: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: 0;
+    color: var(--oru-text);
+    font: inherit;
+  }
+  .search:focus-within {
+    border-bottom-color: var(--oru-strong-line);
+  }
+  .search input::placeholder {
+    color: var(--oru-placeholder);
+  }
+  .panel:has(.search) {
+    width: max(320px, var(--anchor-width));
+  }
+  .results {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 320px;
+  }
+  .list {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--oru-scrollbar) transparent;
+    overscroll-behavior: contain;
+    padding: var(--oru-space-1-5);
+    scroll-padding: var(--oru-space-1-5);
+    min-height: 0;
+  }
+  .list:empty,
+  .list[data-empty],
+  .empty:empty {
+    display: none;
+  }
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--oru-space-2);
+    margin-block: auto;
+    padding: var(--oru-space-3) var(--oru-space-4);
+    overflow: auto;
+    text-align: center;
+    color: var(--oru-muted);
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    padding: var(--oru-space-1-5) var(--oru-space-2-5);
+    min-height: 36px;
+    cursor: pointer;
+    border-radius: var(--oru-radius-md);
+    outline: none;
+  }
+  .option-text {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  .option-text > span {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--oru-font-sm);
+    color: var(--oru-muted);
+    line-height: var(--oru-leading-heading);
+  }
+  .item mark {
+    color: inherit;
+    background: var(--oru-selected);
+    font-weight: var(--oru-weight-semibold);
+    border-radius: var(--oru-radius-xs);
+  }
+  .item small {
+    color: var(--oru-quiet);
+    font-variant-numeric: tabular-nums;
+  }
+  .indicator {
+    display: flex;
+    flex: none;
+    width: var(--oru-icon-size);
+  }
+  .item:not([data-selected]) .indicator {
+    visibility: hidden;
+  }
+  .item[data-selected] {
+    color: var(--oru-accent);
+  }
+  .item[data-highlighted] {
+    background: var(--oru-soft);
+  }
+  .item[data-highlighted][data-selected] {
+    background: var(--oru-selected);
+  }
+  .item[data-disabled] {
+    opacity: var(--oru-disabled-opacity);
+    cursor: default;
+  }
+  .actions {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--oru-space-2);
+    padding: var(--oru-space-3);
+    border-top: 1px solid var(--oru-line);
+  }
+  .sheet .actions {
+    padding: var(--oru-space-3) var(--oru-space-4) var(--oru-space-4);
+  }
+  .sheet .results {
+    max-height: min(52dvh, 440px);
+  }
+  .sheet .search {
+    font-size: var(--oru-font-lg);
+  }
+  /* Leave the input, a full result and the actions reachable above a short keyboard. */
+  [data-viewport-compact] .sheet[data-slot]:has(.search) [data-slot='modal-header'] {
+    position: absolute;
+    inset-inline-end: var(--oru-space-1);
+    padding: 0;
+  }
+  [data-viewport-compact] .sheet [data-slot='modal-header']::before {
+    display: none;
+  }
+  [data-viewport-compact] .sheet:has(.search) h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  [data-viewport-compact] .sheet .search {
+    padding-inline-end: calc(var(--oru-touch-target) + var(--oru-space-2));
+  }
+  [data-viewport-compact] .sheet .actions {
+    padding-block: var(--oru-space-1);
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    button.trigger,
+    .search button,
+    .actions button,
+    .item {
+      min-height: var(--oru-touch-target);
+    }
+    .search button {
+      min-width: var(--oru-touch-target);
+    }
+    .search input {
+      font-size: var(--oru-font-lg);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel {
+      transition:
+        opacity var(--oru-duration-normal) var(--oru-ease-out),
+        scale var(--oru-duration-normal) var(--oru-ease-out);
+    }
+    .panel:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      scale: 0.97;
+    }
+    .panel[data-ending-style] {
+      transition-duration: var(--oru-duration-quick);
+    }
+    .item {
+      transition: background-color 90ms;
+    }
+    .item[data-selected] .indicator {
+      animation: enter var(--oru-duration-quick) var(--oru-ease-out);
+    }
+    @keyframes enter {
+      from {
+        scale: 0.75;
+        opacity: 0.4;
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+@layer oru-controls {
+  .drop {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    padding: var(--oru-space-1);
+    border: 1px dashed var(--oru-strong-line);
+    border-radius: var(--oru-radius-lg);
+    background: var(--oru-field);
+  }
+  .drop .choose {
+    flex: 1;
+    height: auto;
+    min-width: 0;
+    padding: var(--oru-space-3);
+    gap: var(--oru-space-3);
+    color: var(--oru-text);
+    text-align: start;
+    white-space: normal;
+  }
+  .preview {
+    flex: none;
+    height: 44px;
+    width: 44px;
+    object-fit: cover;
+    border-radius: var(--oru-radius-md);
+  }
+  .drop .choose svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.5;
+  }
+  .choose > span {
+    min-width: 0;
+  }
+  .choose small {
+    display: block;
+    color: var(--oru-muted);
+    font-size: var(--oru-font-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .drop:has([aria-invalid='true']) {
+    border-color: var(--oru-destructive);
+  }
+  .drop[data-dragging] {
+    background: var(--oru-selected);
+    border-color: var(--oru-accent);
+  }
+  .drop > button:not(.choose) {
+    width: var(--oru-touch-target);
+    height: var(--oru-touch-target);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop {
+      transition: var(--oru-duration-quick);
+      transition-property: background-color, border-color;
+    }
+    .preview {
+      animation: appear var(--oru-duration-normal) var(--oru-ease-out);
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+        scale: 0.94;
+      }
+    }
+  }
+}

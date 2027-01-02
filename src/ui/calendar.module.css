@@ -1,0 +1,169 @@
+@layer oru-controls {
+  .body {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--oru-space-4);
+  }
+  .presets {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-1);
+    margin-bottom: var(--oru-space-3);
+    flex-wrap: wrap;
+  }
+  .presets button {
+    font-size: var(--oru-font-sm);
+    padding-inline: var(--oru-space-2);
+  }
+  .summary {
+    font-size: var(--oru-font-sm);
+    color: var(--oru-muted);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .calendar {
+    --cell: 36px;
+    position: relative;
+    font-size: var(--oru-font-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    color: var(--oru-text);
+  }
+  .calendar .months {
+    display: flex;
+    gap: var(--oru-space-6);
+  }
+  .calendar .month {
+    width: calc(7 * var(--cell));
+  }
+  .calendar nav {
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    pointer-events: none;
+  }
+  .calendar .caption {
+    display: grid;
+    place-items: center;
+    height: var(--cell);
+    font-size: var(--oru-font-md);
+    font-weight: var(--oru-weight-semibold);
+  }
+  .calendar button {
+    background: none;
+    padding: 0;
+    width: 100%;
+    height: var(--cell);
+    display: grid;
+    place-items: center;
+    font: inherit;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--oru-radius-md);
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .calendar nav button {
+    pointer-events: auto;
+    width: var(--cell);
+    color: var(--oru-muted);
+  }
+  .calendar svg {
+    width: var(--oru-icon-size);
+    height: var(--oru-icon-size);
+    fill: currentColor;
+  }
+  .calendar table {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0 2px;
+    border-collapse: separate;
+    font: inherit;
+  }
+  .calendar :is(th, td) {
+    width: var(--cell);
+    height: var(--cell);
+    padding: 0;
+    border: 0;
+    text-align: center;
+    font-weight: inherit;
+  }
+  .calendar th {
+    font-size: var(--oru-font-xs);
+    font-weight: var(--oru-weight-medium);
+    color: var(--oru-quiet);
+  }
+  .calendar button:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--oru-accent);
+    outline-offset: 1px;
+  }
+  .calendar button:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+  .calendar [data-today] button {
+    font-weight: var(--oru-weight-semibold);
+    color: var(--oru-accent);
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  @media (hover: hover) {
+    .calendar button:enabled:hover {
+      background: var(--oru-soft);
+    }
+  }
+  .calendar [data-selected] {
+    background: var(--oru-selected);
+  }
+  .calendar .start {
+    border-radius: var(--oru-radius-md) 0 0 var(--oru-radius-md);
+  }
+  .calendar .end {
+    border-radius: 0 var(--oru-radius-md) var(--oru-radius-md) 0;
+  }
+  .calendar .start.end {
+    border-radius: var(--oru-radius-md);
+  }
+  .calendar [data-selected]:not(.middle) button:enabled {
+    background: var(--oru-accent);
+    color: var(--oru-bg);
+    box-shadow: none;
+  }
+  @media (max-width: 767px) {
+    .body {
+      padding: 0 var(--oru-space-2) var(--oru-space-3);
+      container-type: inline-size;
+    }
+    .calendar {
+      --cell: min(calc(100cqi / 7), 48px);
+      max-width: calc(var(--cell) * 7);
+      margin: auto;
+    }
+    .presets {
+      justify-content: center;
+      margin-bottom: var(--oru-space-1);
+    }
+    .presets button {
+      min-height: var(--oru-touch-target);
+      padding-inline: var(--oru-space-1-5);
+    }
+    .summary {
+      font-size: var(--oru-font-xs);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .calendar button {
+      transition:
+        background-color var(--oru-duration-quick),
+        color var(--oru-duration-quick);
+    }
+    .calendar button:enabled:active {
+      scale: 0.94;
+    }
+  }
+}

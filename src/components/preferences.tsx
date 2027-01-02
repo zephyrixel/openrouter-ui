@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { toast } from 'sonner'
+import { toast } from '../ui'
 import { byId } from '../data/catalog'
 
 interface Preferences {
@@ -23,7 +23,7 @@ function savePreference(name: keyof typeof labels, value: string) {
     storage.setItem(name, value)
     return true
   } catch {
-    toast.warning(`Couldn’t save your ${labels[name]}. Changes may be lost on reload.`, { id: name })
+    toast.add({type:'warning',title:`Couldn’t save your ${labels[name]}. Changes may be lost on reload.`, id: name })
     return false
   }
 }
@@ -65,7 +65,7 @@ export function PreferencesProvider({ children, search }: { children: ReactNode;
     const next = remove ? pins.filter((item) => item !== id) : [...pins, id]
     setPins(next)
     if (savePreference('pinned', JSON.stringify(next))) {
-      toast.success(remove ? 'Model unpinned' : 'Model pinned')
+      toast.add({type:'success',title:remove ? 'Model unpinned' : 'Model pinned'})
     }
   }
 

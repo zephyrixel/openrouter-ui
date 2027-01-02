@@ -18,23 +18,34 @@ export type CheckRowProps = Pick<
   | 'aria-describedby'
 > & {
   label: ReactNode
+  hideLabel?: boolean
   checked: boolean
   onChange: (checked: boolean) => void
   count?: number
   className?: string
 }
 
-export function CheckRow({ label, checked, onChange, count, className, ...props }: CheckRowProps) {
+export function CheckRow({
+  label,
+  hideLabel,
+  checked,
+  onChange,
+  count,
+  className,
+  ...props
+}: CheckRowProps) {
   return (
     <label
       data-slot="check-row"
-      className={clsx(styles.checkRow, className)}
+      className={clsx(styles.checkRow, hideLabel && styles.checkOnly, className)}
       data-disabled={props.disabled || undefined}
     >
       <Checkbox.Root checked={checked} onCheckedChange={onChange} className={styles.checkbox} {...props}>
-        <Checkbox.Indicator>{props.indeterminate ? <Minus /> : <Check />}</Checkbox.Indicator>
+        <Checkbox.Indicator keepMounted>
+          {props.indeterminate ? <Minus /> : <Check />}
+        </Checkbox.Indicator>
       </Checkbox.Root>
-      <span>{label}</span>
+      <span className={hideLabel ? styles.srOnly : undefined}>{label}</span>
       {count !== undefined && <small>{count}</small>}
     </label>
   )

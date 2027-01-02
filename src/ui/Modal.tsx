@@ -8,7 +8,7 @@ import styles from './controls.module.css'
 
 export type ModalProps = Pick<
   ComponentProps<typeof Dialog.Popup>,
-  'initialFocus' | 'finalFocus' | 'id' | 'ref'
+  'initialFocus' | 'finalFocus' | 'id' | 'ref' | 'role' | 'aria-describedby'
 > & {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -17,6 +17,7 @@ export type ModalProps = Pick<
   className?: string
   backdropClassName?: string
   hideHeader?: boolean
+  hideClose?: boolean
   closeLabel?: string
   variant?: 'dialog' | 'drawer'
   drawerSide?: 'left' | 'right' | 'bottom'
@@ -49,6 +50,7 @@ export function Modal({
   className,
   backdropClassName,
   hideHeader,
+  hideClose,
   closeLabel = 'Close',
   variant,
   drawerSide = 'left',
@@ -76,9 +78,9 @@ export function Modal({
       className={clsx(styles.modal, drawer && styles.drawer, className)}
       {...props}
     >
-      <div className={hideHeader ? styles.srOnly : styles.modalHeader}>
+      <div data-slot="modal-header" className={hideHeader ? styles.srOnly : styles.modalHeader}>
         <Title>{title}</Title>
-        {!hideHeader && (
+        {!hideHeader && !hideClose && (
           <Close render={<Button size="icon" variant="ghost" />} aria-label={closeLabel}>
             <X />
           </Close>
@@ -90,7 +92,9 @@ export function Modal({
   return (
     <Root open={open} onOpenChange={onOpenChange} {...(drawer && { swipeDirection: direction })}>
       <Portal ref={trackViewport}>
-        <Backdrop className={clsx(styles.backdrop, drawer && styles.drawerBackdrop, backdropClassName)} />
+        <Backdrop
+          className={clsx(styles.backdrop, drawer && styles.drawerBackdrop, backdropClassName)}
+        />
         {drawer ? <Drawer.Viewport className={styles.drawerViewport}>{popup}</Drawer.Viewport> : popup}
       </Portal>
     </Root>

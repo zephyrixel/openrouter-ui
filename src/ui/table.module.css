@@ -1,0 +1,291 @@
+@layer oru-controls {
+  .frame {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    isolation: isolate;
+    container-type: inline-size;
+    border-radius: var(--oru-radius-lg);
+    border: 1px solid var(--oru-line);
+    background: var(--oru-surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--oru-scrollbar) transparent;
+  }
+  .table {
+    width: 100%;
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: start;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .table :is(th, td) {
+    box-sizing: border-box;
+    height: 44px;
+    border-bottom: 1px solid var(--oru-line);
+    padding: 9px var(--oru-space-4);
+  }
+  @media (max-width: 767px) {
+    .table :is(th, td) {
+      padding-inline: var(--oru-space-3);
+    }
+  }
+  .table th {
+    text-align: inherit;
+    font-weight: var(--oru-weight-medium);
+    background: var(--oru-surface);
+    color: var(--oru-muted);
+  }
+  .table tr:last-child td {
+    border-bottom: none;
+  }
+  .table td:first-child {
+    font-weight: var(--oru-weight-medium);
+  }
+  .table [data-align='end'] {
+    text-align: end;
+  }
+  .table [data-align='center'] {
+    text-align: center;
+  }
+  .table [data-align='end'] .sort {
+    justify-content: flex-end;
+  }
+  .table td a:hover {
+    text-decoration: underline;
+  }
+  .with-check {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: var(--oru-space-1);
+    margin-inline-start: -10px;
+  }
+  .with-check .sort {
+    flex: 1;
+    width: auto;
+  }
+  .table th:has(.sort),
+  .table :is(th, td):has(.with-check) {
+    padding-block: 0;
+  }
+  .sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 42px;
+    gap: var(--oru-space-1-5);
+    font: inherit;
+    padding: 0;
+    color: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-align: start;
+    touch-action: manipulation;
+  }
+  .sort svg {
+    width: 14px;
+    height: 14px;
+    color: var(--oru-quiet);
+    flex: none;
+  }
+  .table [aria-sort] .sort,
+  .table [aria-sort] svg {
+    color: var(--oru-text);
+  }
+  .sort:focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: -2px;
+    border-radius: var(--oru-radius-sm);
+  }
+  .fixed tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--oru-surface);
+    box-shadow: var(--oru-shadow-divider);
+  }
+  .sticky {
+    --oru-row-label: clamp(112px, 40cqi, 200px);
+    scroll-padding-inline-start: clamp(112px, 40%, 200px);
+  }
+  @container (max-width: 980px) {
+    .sticky .table tr > :where(:first-child) {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      min-width: var(--oru-row-label);
+      max-width: var(--oru-row-label);
+      width: var(--oru-row-label);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      background: var(--oru-surface);
+      box-shadow: var(--oru-shadow-divider);
+    }
+    .sticky tr > :first-child [data-slot='brand'] {
+      max-width: 18px;
+      max-height: 18px;
+    }
+  }
+  @media (max-width: 1023px), (pointer: coarse) {
+    .with-check {
+      margin-inline-start: -14px;
+    }
+    .table :is(th, td):has(button) {
+      padding-block: 0;
+    }
+    .table :is(th, td) button {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+    }
+  }
+  @media (hover: hover) {
+    .table tbody tr:hover {
+      background: var(--oru-hover);
+    }
+    .sticky .table tbody tr:hover td:first-child {
+      background: color-mix(in srgb, var(--oru-text) 2%, var(--oru-surface));
+    }
+    .table .sort:hover,
+    .table .sort:hover svg {
+      color: var(--oru-accent);
+    }
+  }
+  .table tbody tr[data-selected],
+  .sticky .table tbody tr[data-selected] td:first-child {
+    background-color: color-mix(in srgb, var(--oru-accent) 6%, var(--oru-surface));
+  }
+  @media (hover: hover) {
+    .table tbody tr[data-selected]:hover,
+    .sticky .table tbody tr[data-selected]:hover td:first-child {
+      background-color: color-mix(in srgb, var(--oru-accent) 9%, var(--oru-surface));
+    }
+  }
+  .data {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cards {
+    container: records / inline-size;
+  }
+  .mobile-sort {
+    display: none;
+  }
+  @container records (max-width: 600px) {
+    .mobile-sort {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--oru-space-2);
+      align-items: center;
+      margin-bottom: var(--oru-space-3);
+    }
+    .mobile-sort button,
+    .cards [data-card-action] button {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+    }
+    .mobile-sort [data-slot='check-row'] {
+      flex: 1;
+      min-width: var(--oru-touch-target);
+      padding-inline: 0;
+    }
+    .mobile-sort [data-slot='select'] {
+      max-width: 50%;
+    }
+    .cards .frame {
+      border: 0;
+      background: none;
+      overflow: visible;
+    }
+    .cards .table thead {
+      display: none;
+    }
+    .cards .table,
+    .cards tbody,
+    .cards tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--oru-space-3);
+    }
+    .cards tr {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0;
+      padding: var(--oru-space-4);
+      border: 1px solid var(--oru-line);
+      border-radius: var(--oru-radius-lg);
+      background: var(--oru-surface);
+    }
+    .cards tr[data-selected] {
+      border-color: color-mix(in srgb, var(--oru-accent) 35%, var(--oru-line));
+    }
+    .cards .table tbody tr td {
+      grid-column: 1 / -1;
+      position: static;
+      z-index: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--oru-space-3);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      height: auto;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+      text-align: end;
+    }
+    .cards .frame .table tbody tr:is([data-selected], :hover) td:first-child {
+      background: transparent;
+    }
+    .cards .table tbody tr td:is(:first-child, [data-card-action]) {
+      grid-row: 1;
+      padding-bottom: var(--oru-space-3);
+      border-bottom: 1px solid var(--oru-line);
+      font-weight: var(--oru-weight-semibold);
+      text-align: start;
+    }
+    .cards .table tbody tr:has([data-card-action]) td:first-child {
+      grid-column: 1;
+    }
+    .cards .table tbody tr td[data-card-action] {
+      grid-column: 2;
+      padding-inline-start: var(--oru-space-2);
+    }
+    .cards td:not(:first-child, [data-card-action])::before {
+      content: attr(data-label);
+      color: var(--oru-muted);
+      text-align: start;
+      font-size: var(--oru-font-sm);
+    }
+    .cards td > [data-slot='skeleton'] {
+      width: 50%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .table tbody tr,
+    .sticky td:first-child,
+    .sort,
+    .sort svg {
+      transition-property: color, background-color, border-color;
+      transition-duration: var(--oru-duration-quick);
+    }
+    .table [aria-sort] svg {
+      animation: direction-in var(--oru-duration-normal) var(--oru-ease-out);
+    }
+    @keyframes direction-in {
+      from {
+        translate: 0 2px;
+        opacity: 0;
+      }
+    }
+  }
+}

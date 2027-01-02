@@ -3,12 +3,12 @@ import catalogStyles from '../styles/catalog.module.css'
 import layout from '../styles/layout.module.css'
 import {useState,type ReactNode} from 'react'
 import {ListFilter} from 'lucide-react'
-import {Button,Modal} from '../ui'
-import {FilterToolbar,type DisplayMode} from './FilterToolbar'
+import {Button,Modal,FilterToolbar,type DisplayMode,type FilterToolbarProps} from '../ui'
 import {selected, useParamsState} from './catalogState'
 
 type CatalogProps = {
   display: DisplayMode
+  mobileLayout?: FilterToolbarProps['mobileLayout']
   filterGroups: readonly { key: string }[]
   resultCount: number
   filters: ReactNode
@@ -18,7 +18,7 @@ type CatalogProps = {
   children: ReactNode
 }
 
-export function CatalogLayout({filters, header, search, tools, display, children, filterGroups, resultCount}: CatalogProps) {
+export function CatalogLayout({filters, header, search, tools, display, mobileLayout, children, filterGroups, resultCount}: CatalogProps) {
   const [drawer, setDrawer] = useState(false)
   const { params, clearFilters } = useParamsState()
   const activeFilters = filterGroups.reduce((sum, {key}) => sum + selected(params,key).length, 0)
@@ -32,7 +32,7 @@ export function CatalogLayout({filters, header, search, tools, display, children
       <section className={catalogStyles.catalogMain}>
         <div className={catalogStyles.catalogHeader}>
           <div className={clsx(layout.spread, catalogStyles.catalogTitle)}>{header}</div>
-          <FilterToolbar className={catalogStyles.tools} search={search} display={display}>
+          <FilterToolbar mobileLayout={mobileLayout} className={catalogStyles.tools} search={search} display={display}>
             <Button className={catalogStyles.filterButton} aria-label="Filters" aria-description={activeFilters ? `${activeFilters} active` : undefined} aria-haspopup="dialog" aria-expanded={drawer} onClick={()=>setDrawer(true)}>
               <ListFilter/>Filter
               {activeFilters > 0 && <span className={catalogStyles.filterCount}>{activeFilters}</span>}

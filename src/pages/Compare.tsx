@@ -10,7 +10,7 @@ import {comparisons,performanceFor,scoreFor} from '../data/examples'
 import {Brand,ModelName,Formats,PinButton} from '../components/Brand'
 import {SearchDialog} from '../components/Search'
 import {Breadcrumbs} from '../components/PageParts'
-import {Action,Button,CheckRow} from '../ui'
+import {Action,Button,CheckRow,Table} from '../ui'
 
 export function Presets(){
  return <section aria-label="Popular comparisons" className={clsx(layout.grid, layout.four, pages.presets)}>{comparisons.map(group=>
@@ -36,13 +36,13 @@ function ComparisonTable({items}:{items:Model[]}){
  }
  return <section className={clsx(layout.stack, layout.g12)}><div className={layout.spread}><h2>Model comparison</h2>
  {items.length>1&&<CheckRow label="Only differences" checked={diff} onChange={setDiff}/>}</div>
- <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table className={pages.comparison}>
+ <Table stickyColumn className={pages.comparison}>
  <thead><tr><th>Model</th>{items.map(m=><th key={m.id}><div className={layout.row}><Link to={modelPath(m)}>{shortName(m)}</Link><PinButton model={m}/></div></th>)}</tr></thead>
  <tbody>
  {(!diff||new Set(items.map(m=>[m.input,m.output].join(' / '))).size>1)&&row('Modalities',m=><Formats model={m}/>)}
  {stats.map(([name,read])=>row(name,read))}
  {parameters.map(name=>row(name,m=>m.parameters.includes(name)?'Yes':'—'))}
- </tbody></table></div>
+ </tbody></Table>
  <p className={layout.demo}>Intelligence and performance scores are examples for this local comparison.</p>
  </section>
 }

@@ -1,33 +1,5 @@
 .lines {
-  display: grid;
-  gap: var(--oru-space-4);
   max-width: 44rem;
   margin-top: var(--oru-space-5);
-}
-
-.lines span {
-  height: var(--oru-space-4);
-  background: var(--oru-line);
-  border-radius: var(--oru-radius-sm);
-}
-
-.lines span:nth-child(2) {
-  width: 85%;
-}
-
-.lines span:last-child {
-  width: 60%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .lines {
-    animation: pulse var(--oru-duration-pulse) var(--oru-ease) var(--oru-duration-reveal) infinite
-      alternate;
-  }
-
-  @keyframes pulse {
-    to {
-      opacity: 0.45;
-    }
-  }
+  font-size: var(--oru-font-lg);
 }

@@ -4,7 +4,7 @@ import layout from '../styles/layout.module.css'
 import {useState} from 'react'
 import {Link} from 'react-router'
 import {ArrowUpRight,Boxes,Brain,CodeXml,FileBox,GitBranch,Image,ScanSearch,SquareTerminal,type LucideIcon} from 'lucide-react'
-import {Action,Choices,Modal} from '../ui'
+import {Action,Choices,Modal,Table} from '../ui'
 import { usePreview } from '../ui/usePreview'
 import {Brand} from '../components/Brand'
 import {models,owner,shortName,hasMode,modelPath,compareLink,sample} from '../data/catalog'
@@ -68,9 +68,7 @@ export default function Benchmarks(){
  })}
  </div></section>)}
  <Modal title={selected?.[0]??'Benchmark'} {...dialog} className={styles.benchmarkModal}>
- {selected&&<div className={clsx(layout.pad, layout.stack, layout.g16)}><p>{selected[1]}</p><div className={layout.tableWrap}>
- <table><thead><tr><th>Model</th><th>Quality</th><th>Value</th><th>Speed</th></tr></thead><tbody>
- {results(selected).map(({m,quality,cost,speed})=><tr key={m.id}><td><Link to={modelPath(m)}>{shortName(m)}</Link></td><td>{quality}</td><td>{cost}</td><td>{speed}</td></tr>)}</tbody></table>
- </div><small className={layout.demo}>Local evaluation examples</small><Action as={Link} to={compareLink(candidates(selected).slice(0,3))}>Compare models</Action></div>}</Modal>
+ {selected&&<div className={clsx(layout.pad, layout.stack, layout.g16)}><p>{selected[1]}</p><Table><thead><tr><th>Model</th><th>Quality</th><th>Value</th><th>Speed</th></tr></thead><tbody>
+ {results(selected).map(({m,quality,cost,speed})=><tr key={m.id}><td><Link to={modelPath(m)}>{shortName(m)}</Link></td><td>{quality}</td><td>{cost}</td><td>{speed}</td></tr>)}</tbody></Table><small className={layout.demo}>Local evaluation examples</small><Action as={Link} to={compareLink(candidates(selected).slice(0,3))}>Compare models</Action></div>}</Modal>
  </div>
 }

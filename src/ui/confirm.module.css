@@ -1,0 +1,33 @@
+@layer oru-controls {
+  .popup {
+    --inset: var(--oru-space-6);
+  }
+  .popup [data-slot='modal-header'] {
+    padding: var(--inset) var(--inset) var(--oru-space-2);
+    border-bottom: none;
+  }
+  .popup [data-slot='modal-header'] h2 {
+    font-size: var(--oru-font-xl);
+  }
+  .confirm {
+    padding: 0 var(--inset) var(--inset);
+    color: var(--oru-muted);
+    overflow-wrap: anywhere;
+  }
+  .confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-top: var(--oru-space-6);
+    gap: var(--oru-space-2);
+  }
+  @media (max-width: 520px) {
+    .popup {
+      --inset: var(--oru-space-5);
+    }
+    .confirm-actions [data-slot='button'] {
+      flex: 1 1 auto;
+      min-height: var(--oru-touch-target);
+    }
+  }
+}

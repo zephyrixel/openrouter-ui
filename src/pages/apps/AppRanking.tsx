@@ -4,7 +4,7 @@ import layout from '../../styles/layout.module.css'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Brand } from '../../components/Brand'
-import { PageControls } from '../../components/Models'
+import { Pagination } from '../../ui'
 import { appPath, formatUsage, rankApps, type App } from '../../data/apps'
 
 const icons = import.meta.glob<string>('../../assets/apps/*.webp', {
@@ -58,7 +58,7 @@ export function AppRanking({ items, period }: { items: App[]; period: string }) 
           <AppItem key={app.slug} app={app} volume={volume} rank={start + index + 1} />
         ))}
       </ol>
-      <PageControls page={page} count={Math.ceil(items.length / pageSize)} change={changePage} />
+      <Pagination page={page} count={Math.ceil(items.length / pageSize)} onChange={changePage} />
     </div>
   )
 }

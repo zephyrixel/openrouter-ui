@@ -19,7 +19,7 @@ export default defineConfig({
       cssFileName: 'styles',
     },
     rolldownOptions: {
-      external: /^(react|react-dom|@base-ui\/react|lucide-react|clsx)(\/|$)/,
+      external: /^(react|react-dom|@base-ui\/react|lucide-react|clsx|react-day-picker)(\/|$)/,
     },
   },
 })

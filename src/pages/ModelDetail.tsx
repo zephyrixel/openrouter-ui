@@ -5,7 +5,7 @@ import { CopyButton } from '../components/CopyButton'
 import {useEffect,useRef,useState} from 'react'
 import {Link,useParams} from 'react-router'
 import {Activity,AppWindow,ChartColumn,ChevronDown,CircleHelp,CodeXml,Coins,Compass,GitCompareArrows,Layers,MessageSquare,Timer,Trophy} from 'lucide-react'
-import {Action,Button,Choices,Modal,Sections} from '../ui'
+import {Action,Button,Choices,Modal,Sections,Table} from '../ui'
 import {byId,compareLink,flagship,lengthLabel,models,owner,ownerPath,price,pricePair,released,shortName,type Model} from '../data/catalog'
 import {hosts,performanceFor,scoreFor} from '../data/examples'
 import dates from '../data/cutoffs.json'
@@ -70,13 +70,13 @@ function ProviderMetrics({model:m}:{model:Model}){
  <div className={layout.spread}><strong>Standard</strong>
  <div className={clsx(layout.line, layout.muted)}><small>Latency / throughput</small>
  <Choices label="Percentile" items={['P50','P75','P90','P95','P99']} value={level} onChange={setLevel}/></div></div>
- <div className={clsx(layout.tableWrap, layout.stickyColumn)}><table><thead><tr>{['Provider','Input /M','Output /M','Cache read /M','Latency','Throughput','Uptime'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>
+ <Table stickyColumn><thead><tr>{['Provider','Input /M','Output /M','Cache read /M','Latency','Throughput','Uptime'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>
  {entries.map(p=>{
  const perf=performanceFor(m,Number(level.slice(1)),p.slug)
  return <tr key={p.slug}><td><Link className={layout.row} to={'/providers/'+p.slug}><Brand name={p.slug} size={20}/>{p.name}</Link></td>
  <td>{price(m.prompt)}</td><td>{price(m.completion)}</td><td>{m.prompt>0?price(m.prompt/2):'—'}</td>
  <td>{perf.latency.toFixed(2)}s</td><td>{perf.throughput} tok/s</td><td className={pages.positive}>{perf.uptime.toFixed(2)}%</td></tr>
- })}</tbody></table></div>
+ })}</tbody></Table>
  <small className={layout.demo}>Sample provider routing, cache prices, performance and uptime. Rates are from the local catalog.</small>
  </div>
 }
