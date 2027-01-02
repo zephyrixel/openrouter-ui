@@ -1,0 +1,162 @@
+@layer oru-controls {
+  .shell,
+  .nav,
+  .page {
+    box-sizing: border-box;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+  }
+  .shell {
+    background: var(--oru-bg);
+  }
+  .frame {
+    display: flex;
+    min-height: inherit;
+  }
+  .workspace {
+    flex: 1;
+    min-width: 0;
+  }
+  .sidebar {
+    box-sizing: border-box;
+    padding: var(--oru-space-4) var(--oru-space-3);
+    background: var(--oru-surface);
+  }
+  .frame > .sidebar {
+    width: var(--oru-sidebar-width, 220px);
+    border-inline-end: 1px solid var(--oru-line);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    border-bottom: 1px solid var(--oru-line);
+    background: var(--oru-surface);
+    min-height: var(--oru-space-14);
+    box-sizing: border-box;
+    padding: var(--oru-space-2) var(--oru-space-4);
+  }
+  .header > div:first-of-type {
+    flex: 1;
+    min-width: 0;
+  }
+  .nav,
+  .nav > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oru-space-5);
+    align-content: start;
+  }
+  .nav > div {
+    gap: var(--oru-space-0-5);
+  }
+  .label {
+    padding: var(--oru-space-1) var(--oru-space-2-5);
+    font-size: var(--oru-font-xs);
+    font-weight: var(--oru-weight-semibold);
+    color: var(--oru-quiet);
+  }
+  .nav > div > :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2-5);
+    min-height: 36px;
+    padding: var(--oru-space-1) var(--oru-space-2-5);
+    box-sizing: border-box;
+    background: none;
+    border: none;
+    text-decoration: none;
+    text-align: start;
+    color: var(--oru-muted);
+    font: inherit;
+    font-weight: var(--oru-weight-medium);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    border-radius: var(--oru-radius-md);
+  }
+  .nav > div > :is(a, button) > span:first-of-type {
+    flex: 1;
+  }
+  .nav > div > :is(a, button) > svg {
+    flex: none;
+    width: var(--oru-icon-size);
+    height: var(--oru-icon-size);
+  }
+  .nav > div > button:disabled {
+    cursor: default;
+    opacity: var(--oru-disabled-opacity);
+  }
+  .nav > div > :is(a, button):focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .nav > div > :is(a, button:enabled):hover {
+      background: var(--oru-soft);
+      color: var(--oru-text);
+    }
+  }
+  .nav > div > :is(a, button)[aria-current] {
+    color: var(--oru-accent);
+    background: var(--oru-selected);
+    font-weight: var(--oru-weight-semibold);
+  }
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oru-space-4);
+    align-content: start;
+    container: table-page / inline-size;
+  }
+  .heading,
+  .actions,
+  .selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oru-space-2);
+  }
+  .heading,
+  .selection {
+    justify-content: space-between;
+  }
+  .heading > div:first-child {
+    flex: 1 1 15em;
+    color: var(--oru-muted);
+    font-size: var(--oru-font-sm);
+  }
+  .heading h2 {
+    color: var(--oru-text);
+    font-size: var(--oru-font-2xl);
+    line-height: var(--oru-leading-heading);
+    font-weight: var(--oru-weight-semibold);
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .selection {
+    border-radius: var(--oru-radius-lg);
+    padding: var(--oru-space-2) var(--oru-space-3);
+    background: var(--oru-selected);
+    color: var(--oru-accent);
+    font-weight: var(--oru-weight-medium);
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .nav > div > :is(a, button),
+    .actions [data-slot='button'],
+    .actions [data-slot='select'],
+    .header > [data-slot='button'],
+    .selection [data-slot='button'] {
+      min-height: var(--oru-touch-target);
+    }
+    .header > [data-size='icon'] {
+      min-width: var(--oru-touch-target);
+    }
+  }
+  @container table-page (max-width: 480px) {
+    .heading > div:first-child {
+      flex-basis: 100%;
+    }
+  }
+}

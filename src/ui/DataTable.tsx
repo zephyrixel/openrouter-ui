@@ -1,8 +1,16 @@
-import type { ComponentProps, Key, ReactNode } from 'react'
-import { ArrowDown, ArrowDownUp, ArrowUp } from 'lucide-react'
+import {
+  Fragment,
+  useId,
+  type ComponentProps,
+  type CSSProperties,
+  type Key,
+  type ReactNode,
+} from 'react'
+import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronRight } from 'lucide-react'
 import clsx from 'clsx'
 import { Button } from './Button.js'
 import { CheckRow } from './CheckRow.js'
+import type { ColumnOption } from './ColumnPicker.js'
 import { Dropdown } from './Dropdown.js'
 import { Empty } from './Empty.js'
 import { Skeleton } from './Loading.js'
@@ -10,21 +18,45 @@ import styles from './table.module.css'
 
 export interface TableProps extends ComponentProps<'table'> {
   stickyColumn?: boolean | 'always'
+  /** Pin the last column for compact row actions. */
+  stickyActions?: boolean
+  /** Limit vertical scrolling to the table and keep column headers visible. */
+  maxHeight?: CSSProperties['maxHeight']
+  density?: 'regular' | 'compact'
   wrapperClassName?: string
 }
 
-export function Table({ stickyColumn, wrapperClassName, className, ...props }: TableProps) {
+export function Table({
+  stickyColumn,
+  stickyActions,
+  maxHeight,
+  density,
+  wrapperClassName,
+  className,
+  ...props
+}: TableProps) {
   return (
     <div
       data-slot="table-scroll"
-      className={clsx(
-        styles.frame,
-        stickyColumn && styles.sticky,
-        stickyColumn === 'always' && styles.fixed,
-        wrapperClassName,
-      )}
+      style={
+        {
+          '--oru-table-height': typeof maxHeight === 'number' ? maxHeight + 'px' : maxHeight,
+        } as CSSProperties
+      }
+      className={clsx(styles.frame, maxHeight != null && styles.bounded, wrapperClassName)}
     >
-      <table data-slot="table" className={clsx(styles.table, className)} {...props} />
+      <table
+        data-slot="table"
+        data-density={density}
+        className={clsx(
+          styles.table,
+          stickyColumn && styles.sticky,
+          stickyColumn === 'always' && styles.fixed,
+          stickyActions && styles.pinned,
+          className,
+        )}
+        {...props}
+      />
     </div>
   )
 }
@@ -34,11 +66,10 @@ export interface TableSort {
   direction: 'asc' | 'desc'
 }
 
-export interface DataColumn<Row> {
-  key: string
-  header: string
+export interface DataColumn<Row> extends ColumnOption {
   cell: (row: Row, index: number) => ReactNode
   align?: 'start' | 'center' | 'end'
+  width?: CSSProperties['width']
   /** Place one compact action alongside the record title in card view. */
   cardAction?: boolean
   sortable?: boolean
@@ -53,6 +84,14 @@ export interface TableSelection<Row, K extends Key = Key> {
   isDisabled?: (row: Row) => boolean
 }
 
+export interface TableExpansion<Row, K extends Key = Key> {
+  keys: readonly K[]
+  onChange: (keys: K[]) => void
+  rowLabel: (row: Row, expanded: boolean) => string
+  render: (row: Row, index: number) => ReactNode
+  canExpand?: (row: Row) => boolean
+}
+
 export interface DataTableProps<Row, K extends Key = Key> extends Omit<
   TableProps,
   'children' | 'onChange'
@@ -61,6 +100,7 @@ export interface DataTableProps<Row, K extends Key = Key> extends Omit<
   rows: readonly Row[]
   rowKey: (row: Row) => K
   selection?: TableSelection<Row, K>
+  expansion?: TableExpansion<Row, K>
   columns: readonly DataColumn<Row>[]
   sort?: TableSort
   onSort?: (sort: TableSort) => void
@@ -68,6 +108,8 @@ export interface DataTableProps<Row, K extends Key = Key> extends Omit<
   ascendingLabel?: string
   descendingLabel?: string
   loading?: boolean
+  /** Announce a background update while retaining the current rows and focus. */
+  refreshing?: boolean
   empty?: ReactNode
   mobile?: 'scroll' | 'cards'
 }
@@ -115,11 +157,43 @@ function tableSelection<Row, K extends Key>(
   }
 }
 
+function tableExpansion<Row, K extends Key>({
+  keys,
+  onChange,
+  rowLabel,
+  canExpand,
+}: TableExpansion<Row, K>) {
+  const expanded = new Set(keys)
+  return (row: Row, key: K, detailId: string) => {
+    if (canExpand && !canExpand(row))
+      return { open: false, trigger: <span className={styles.expander} /> }
+    const open = expanded.has(key)
+    const Icon = open ? ChevronDown : ChevronRight
+    return {
+      open,
+      trigger: (
+        <Button
+          variant="ghost"
+          size="icon"
+          className={styles.expander}
+          aria-expanded={open}
+          aria-controls={open ? detailId : undefined}
+          aria-label={rowLabel(row, open)}
+          onClick={() => onChange(open ? keys.filter((k) => k !== key) : [...keys, key])}
+        >
+          <Icon />
+        </Button>
+      ),
+    }
+  }
+}
+
 export function DataTable<Row, K extends Key = Key>({
   label,
   rows,
   rowKey,
   selection,
+  expansion,
   columns,
   sort,
   onSort,
@@ -127,12 +201,15 @@ export function DataTable<Row, K extends Key = Key>({
   ascendingLabel = 'Sort ascending',
   descendingLabel = 'Sort descending',
   loading,
+  refreshing,
   empty,
   mobile = 'scroll',
   stickyColumn = true,
   wrapperClassName,
   ...props
 }: DataTableProps<Row, K>) {
+  const id = useId()
+  const expand = expansion && tableExpansion(expansion)
   const checks = selection && tableSelection(loading ? [] : rows, rowKey, selection)
   const sortable = columns.filter((c) => c.sortable && onSort)
   const active = sortable.find((c) => c.key === sort?.key)
@@ -180,7 +257,7 @@ export function DataTable<Row, K extends Key = Key>({
       )}
       <Table
         aria-label={label}
-        aria-busy={loading}
+        aria-busy={loading || refreshing}
         stickyColumn={stickyColumn}
         wrapperClassName={wrapperClassName}
         {...props}
@@ -203,14 +280,16 @@ export function DataTable<Row, K extends Key = Key>({
                 <th
                   key={column.key}
                   scope="col"
+                  style={{ width: column.width }}
                   data-align={column.align}
                   aria-sort={
                     selected ? (sort?.direction === 'asc' ? 'ascending' : 'descending') : undefined
                   }
                 >
-                  {checks && i === 0 ? (
-                    <div className={styles.withCheck}>
-                      {checks.all()}
+                  {(checks || expansion) && i === 0 ? (
+                    <div className={clsx(styles.leading, checks && styles.withCheck)}>
+                      {checks?.all()}
+                      {expansion && <span className={styles.expander} />}
                       {header}
                     </div>
                   ) : (
@@ -234,29 +313,44 @@ export function DataTable<Row, K extends Key = Key>({
               ))
             : rows.map((row, index) => {
                 const key = rowKey(row)
+                const detailId = id + '-detail-' + index
+                const detail = expand?.(row, key, detailId)
                 return (
-                  <tr key={key} data-selected={checks?.selected.has(key) || undefined}>
-                    {columns.map((column, i) => {
-                      const content = column.cell(row, index)
-                      return (
-                        <td
-                          key={column.key}
-                          data-align={column.align}
-                          data-label={column.header}
-                          data-card-action={i === action || undefined}
-                        >
-                          {checks && i === 0 ? (
-                            <div className={styles.withCheck}>
-                              {checks.item(row, key)}
-                              {content}
-                            </div>
-                          ) : (
-                            content
-                          )}
+                  <Fragment key={key}>
+                    <tr
+                      data-selected={checks?.selected.has(key) || undefined}
+                      data-expanded={detail?.open || undefined}
+                    >
+                      {columns.map((column, i) => {
+                        const content = column.cell(row, index)
+                        return (
+                          <td
+                            key={column.key}
+                            data-align={column.align}
+                            data-label={column.header}
+                            data-card-action={i === action || undefined}
+                          >
+                            {(checks || expansion) && i === 0 ? (
+                              <div className={clsx(styles.leading, checks && styles.withCheck)}>
+                                {checks?.item(row, key)}
+                                {detail?.trigger}
+                                {content}
+                              </div>
+                            ) : (
+                              content
+                            )}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                    {detail?.open && expansion && (
+                      <tr data-slot="row-detail" className={styles.detail}>
+                        <td colSpan={columns.length}>
+                          <div id={detailId}>{expansion.render(row, index)}</div>
                         </td>
-                      )
-                    })}
-                  </tr>
+                      </tr>
+                    )}
+                  </Fragment>
                 )
               })}
         </tbody>

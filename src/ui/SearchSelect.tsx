@@ -1,6 +1,6 @@
-import { useState, useRef, type ReactElement, type ReactNode } from 'react'
+import { useState, useMemo, useRef, type ReactElement, type ReactNode } from 'react'
 import { Combobox } from '@base-ui/react/combobox'
-import { Check, Search, X } from 'lucide-react'
+import { Check, Plus, Search, X } from 'lucide-react'
 import { Spinner } from './Loading.js'
 import { Button } from './Button.js'
 import { Picker, type PickerProps } from './Picker.js'
@@ -15,6 +15,7 @@ interface OptionDetails {
 
 export type SearchOption<T extends OptionValue = string> = Option<T> & OptionDetails
 type ResultOption<T extends OptionValue> = ReturnType<typeof normalizeOption<T>> & OptionDetails
+type Result<T> = T | { create: string }
 
 export type SearchSelectProps<T extends OptionValue = string> = PickerProps & {
   items: readonly (T | SearchOption<T>)[]
@@ -26,6 +27,11 @@ export type SearchSelectProps<T extends OptionValue = string> = PickerProps & {
   onSearch?: (query: string) => void
   loading?: boolean
   loadingText?: string
+  /** Shown in place of stale results. Pass a retry action alongside the message. */
+  searchError?: ReactNode
+  /** Called with the trimmed query. The caller owns creation and the resulting selection. */
+  onCreate?: (query: string) => void
+  createLabel?: (query: string) => string
   /** Resolve a selected value when it is outside the current result set. */
   getLabel?: (value: T) => string
   clearLabel?: string
@@ -127,6 +133,9 @@ function Results<T extends OptionValue>({
   searchPlaceholder = 'Search…',
   emptyText = 'No results',
   onSearch,
+  onCreate,
+  createLabel = (query) => 'Create “' + query + '”',
+  searchError,
   loading,
   loadingText = 'Loading…',
   clearable,
@@ -136,7 +145,9 @@ function Results<T extends OptionValue>({
 }: ResultProps<T>) {
   const [query, setQuery] = useState('')
   const { contains } = Combobox.useFilter()
-  function filter(id: T, query: string) {
+  function filter(id: Result<T>, query: string) {
+    if (typeof id === 'object') return true
+    query = query.trim()
     const option = options.get(id)
     return (
       !!option &&
@@ -197,11 +208,18 @@ function Results<T extends OptionValue>({
               <Spinner /> {loadingText}
             </>
           ) : (
-            emptyText
+            searchError || emptyText
           )}
         </Combobox.Empty>
         <Combobox.List className={styles.list} aria-label={label} aria-busy={loading}>
-          {(id: T) => {
+          {(id: Result<T>) => {
+            if (typeof id === 'object')
+              return (
+                <Combobox.Item key="create" value={id} className={styles.item} data-slot="create-option">
+                  <Plus />
+                  <span className={styles.optionText}>{createLabel(id.create)}</span>
+                </Combobox.Item>
+              )
             const { icon: Icon, disabled, label, count, description, detail } = options.get(id)!
             return (
               <Combobox.Item
@@ -227,12 +245,26 @@ function Results<T extends OptionValue>({
       </div>
     </>
   )
+  const candidate = query.trim()
+  const creation = useMemo(() => ({ create: candidate }), [candidate])
+  const items: Result<T>[] = []
+  if (!loading && !searchError) {
+    const normalized = candidate.toLocaleLowerCase()
+    const duplicate = (label: string) => label.trim().toLocaleLowerCase() === normalized
+    let canCreate = !!onCreate && !!candidate
+    for (const [id, item] of options) {
+      items.push(id)
+      if (canCreate && duplicate(item.label)) canCreate = false
+    }
+    const selected = multiple ? value : value == null ? [] : [value]
+    if (canCreate && !selected.some((id) => duplicate(text(id)))) items.push(creation)
+  }
   const common = {
-    items: loading ? [] : Array.from(options.keys()),
+    items,
     filter: onSearch ? null : filter,
     inputValue: query,
     onInputValueChange: search,
-    itemToStringLabel: text,
+    itemToStringLabel: (id: Result<T>) => (typeof id === 'object' ? createLabel(id.create) : text(id)),
     inline: true,
     open: true,
     autoHighlight: true,
@@ -240,7 +272,18 @@ function Results<T extends OptionValue>({
   if (multiple)
     return (
       <>
-        <Combobox.Root<T, true> {...common} multiple value={[...value]} onValueChange={onChange}>
+        <Combobox.Root<Result<T>, true>
+          {...common}
+          multiple
+          value={[...value]}
+          onValueChange={(next) => {
+            const created = next.find((id) => typeof id === 'object')
+            if (created) {
+              onCreate?.(created.create)
+              search('')
+            } else onChange(next.filter((id): id is T => typeof id !== 'object'))
+          }}
+        >
           {content}
         </Combobox.Root>
         <div className={styles.actions}>
@@ -255,12 +298,13 @@ function Results<T extends OptionValue>({
       </>
     )
   return (
-    <Combobox.Root<T>
+    <Combobox.Root<Result<T>>
       {...common}
       value={value}
       onValueChange={(next) => {
         if (next !== null) {
-          onChange(next)
+          if (typeof next === 'object') onCreate?.(next.create)
+          else onChange(next)
           close()
         }
       }}

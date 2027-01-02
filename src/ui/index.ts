@@ -35,7 +35,12 @@ export { NumberInput, type NumberInputProps } from './NumberInput.js'
 export { TagInput, type TagInputProps } from './TagInput.js'
 export { Toggle, type ToggleProps } from './Toggle.js'
 export { SearchSelect, type SearchOption, type SearchSelectProps } from './SearchSelect.js'
-export { DateRangePicker, type DateRangePickerProps, type DateRange } from './DateRangePicker.js'
+export {
+  DateRangePicker,
+  type DateRangePickerProps,
+  type DateRange,
+  type DateRangePreset,
+} from './DateRangePicker.js'
 export { Pagination, type PaginationProps } from './Pagination.js'
 export {
   Table,
@@ -45,9 +50,41 @@ export {
   type DataColumn,
   type TableSort,
   type TableSelection,
+  type TableExpansion,
 } from './DataTable.js'
 export { Toaster, toast, type ToasterProps } from './Toaster.js'
 export { ActionMenu, type ActionMenuProps, type MenuAction } from './ActionMenu.js'
 export { ImageUpload, type ImageUploadProps } from './ImageUpload.js'
 export { RadioGroup, type RadioGroupProps } from './RadioGroup.js'
 export { FilterToolbar, type FilterToolbarProps, type DisplayMode } from './FilterToolbar.js'
+export { AutoRefreshButton, type AutoRefreshButtonProps } from './AutoRefreshButton.js'
+export {
+  ExportProgressDialog,
+  NavigationProgress,
+  type ExportProgressDialogProps,
+  type NavigationProgressProps,
+} from './TaskProgress.js'
+export {
+  CapacityMeter,
+  DistributionChart,
+  type CapacityItem,
+  type CapacityMeterProps,
+  type DistributionItem,
+  type DistributionChartProps,
+} from './Metrics.js'
+export { Popover, type PopoverProps } from './Popover.js'
+export {
+  NotificationCenter,
+  type NotificationCenterProps,
+  type NotificationItem,
+} from './NotificationCenter.js'
+export { ColumnPicker, type ColumnOption, type ColumnPickerProps } from './ColumnPicker.js'
+export {
+  AppShell,
+  SidebarNav,
+  TablePageLayout,
+  type AppShellProps,
+  type SidebarItem,
+  type SidebarNavProps,
+  type TablePageLayoutProps,
+} from './Layout.js'

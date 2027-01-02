@@ -22,27 +22,25 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .table :is(th, td) {
+  .table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
     box-sizing: border-box;
     height: 44px;
     border-bottom: 1px solid var(--oru-line);
     padding: 9px var(--oru-space-4);
   }
+  .table > :is(thead, tbody, tfoot) > tr > :is(th, td) > [data-slot='button'] {
+    vertical-align: middle;
+  }
   @media (max-width: 767px) {
-    .table :is(th, td) {
+    .table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
       padding-inline: var(--oru-space-3);
     }
   }
-  .table th {
-    text-align: inherit;
-    font-weight: var(--oru-weight-medium);
-    background: var(--oru-surface);
-    color: var(--oru-muted);
-  }
-  .table tr:last-child td {
+
+  .table > tbody:last-child > tr:last-child > td {
     border-bottom: none;
   }
-  .table td:first-child {
+  .table > tbody > tr:not(.detail) > td:first-child {
     font-weight: var(--oru-weight-medium);
   }
   .table [data-align='end'] {
@@ -57,19 +55,21 @@
   .table td a:hover {
     text-decoration: underline;
   }
-  .with-check {
+  .leading {
     display: flex;
     align-items: center;
     min-width: 0;
     gap: var(--oru-space-1);
+  }
+  .with-check {
     margin-inline-start: -10px;
   }
-  .with-check .sort {
+  .leading .sort {
     flex: 1;
     width: auto;
   }
-  .table th:has(.sort),
-  .table :is(th, td):has(.with-check) {
+  .table > thead > tr > th:has(.sort),
+  .table > :is(thead, tbody, tfoot) > tr > :is(th, td):has(> .leading, > [data-slot='toggle']) {
     padding-block: 0;
   }
   .sort {
@@ -103,19 +103,43 @@
     outline-offset: -2px;
     border-radius: var(--oru-radius-sm);
   }
-  .fixed tr > :first-child {
+
+  .expander {
+    flex: none;
+    width: var(--oru-control-md);
+  }
+  .table > thead > tr > th {
+    text-align: inherit;
+    color: var(--oru-muted);
+    background: color-mix(in srgb, var(--oru-text) 2%, var(--oru-surface));
+    font-size: var(--oru-font-sm);
+    font-weight: var(--oru-weight-semibold);
+  }
+  .bounded {
+    max-height: var(--oru-table-height);
+    scroll-padding-block-start: 48px;
+    overscroll-behavior: contain;
+  }
+  .bounded > .table > thead > tr > th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .frame:has(> .sticky) {
+    scroll-padding-inline-start: clamp(112px, 40%, 200px);
+  }
+  .table > tbody > tr {
+    --row-bg: var(--oru-surface);
+  }
+  .fixed > :is(thead, tbody) > tr:not(.detail) > :first-child {
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
-    background: var(--oru-surface);
     box-shadow: var(--oru-shadow-divider);
   }
-  .sticky {
-    --oru-row-label: clamp(112px, 40cqi, 200px);
-    scroll-padding-inline-start: clamp(112px, 40%, 200px);
-  }
   @container (max-width: 980px) {
-    .sticky .table tr > :where(:first-child) {
+    .sticky > :is(thead, tbody) > tr:not(.detail) > :first-child {
+      --oru-row-label: clamp(112px, 40cqi, 200px);
       position: sticky;
       inset-inline-start: 0;
       z-index: 1;
@@ -124,46 +148,83 @@
       width: var(--oru-row-label);
       white-space: normal;
       overflow-wrap: anywhere;
-      background: var(--oru-surface);
       box-shadow: var(--oru-shadow-divider);
     }
-    .sticky tr > :first-child [data-slot='brand'] {
+    .sticky > tbody > tr > :first-child [data-slot='brand'] {
       max-width: 18px;
       max-height: 18px;
     }
   }
+  /* Let narrow tables scroll freely when two frozen edges would cover the middle. */
+  @container (min-width: 420px) {
+    .pinned > :is(thead, tbody) > tr > :last-child:not(:only-child) {
+      position: sticky;
+      inset-inline-end: 0;
+      z-index: 1;
+      box-shadow: -1px 0 var(--oru-line);
+    }
+  }
+  .table > tbody > tr:not(.detail) > td {
+    background-color: var(--row-bg);
+  }
+  .table > tbody > .detail > td {
+    padding: 0;
+    white-space: normal;
+    background: var(--oru-soft);
+  }
+  .detail > td > div {
+    box-sizing: border-box;
+    position: sticky;
+    inset-inline-start: 0;
+    width: 100cqi;
+    overflow-wrap: anywhere;
+    padding: var(--oru-space-4);
+  }
+  @media (pointer: fine) {
+    .table:where([data-density='compact']) > :is(thead, tbody) > tr:where(:not(.detail)) > :is(td, th) {
+      padding-block: var(--oru-space-0-5);
+      padding-inline: var(--oru-space-3);
+      height: 36px;
+      font-size: var(--oru-font-sm);
+    }
+    .table[data-density='compact'] .sort {
+      min-height: 32px;
+    }
+    .table[data-density='compact'] .leading > [data-slot='check-row'] {
+      height: 32px;
+    }
+  }
   @media (max-width: 1023px), (pointer: coarse) {
+    .expander {
+      width: var(--oru-touch-target);
+    }
     .with-check {
       margin-inline-start: -14px;
     }
-    .table :is(th, td):has(button) {
+    .table > :is(thead, tbody, tfoot) > tr > :is(th, td):has(button) {
       padding-block: 0;
     }
-    .table :is(th, td) button {
+    .table > :is(thead, tbody, tfoot) > tr > :is(th, td) button {
       min-width: var(--oru-touch-target);
       min-height: var(--oru-touch-target);
     }
   }
   @media (hover: hover) {
-    .table tbody tr:hover {
-      background: var(--oru-hover);
-    }
-    .sticky .table tbody tr:hover td:first-child {
-      background: color-mix(in srgb, var(--oru-text) 2%, var(--oru-surface));
+    .table > tbody > tr:hover {
+      --row-bg: color-mix(in srgb, var(--oru-text) 2%, var(--oru-surface));
     }
     .table .sort:hover,
     .table .sort:hover svg {
       color: var(--oru-accent);
     }
   }
-  .table tbody tr[data-selected],
-  .sticky .table tbody tr[data-selected] td:first-child {
-    background-color: color-mix(in srgb, var(--oru-accent) 6%, var(--oru-surface));
+  .table > tbody > tr[data-selected] {
+    --row-bg: color-mix(in srgb, var(--oru-accent) 6%, var(--oru-surface));
+    background: var(--row-bg);
   }
   @media (hover: hover) {
-    .table tbody tr[data-selected]:hover,
-    .sticky .table tbody tr[data-selected]:hover td:first-child {
-      background-color: color-mix(in srgb, var(--oru-accent) 9%, var(--oru-surface));
+    .table > tbody > tr[data-selected]:hover {
+      --row-bg: color-mix(in srgb, var(--oru-accent) 9%, var(--oru-surface));
     }
   }
   .data {
@@ -197,22 +258,23 @@
     .mobile-sort [data-slot='select'] {
       max-width: 50%;
     }
-    .cards .frame {
+    .cards > .frame {
+      max-height: none;
       border: 0;
       background: none;
       overflow: visible;
     }
-    .cards .table thead {
+    .cards > .frame > .table > thead {
       display: none;
     }
-    .cards .table,
-    .cards tbody,
-    .cards tr {
+    .cards > .frame > .table,
+    .cards > .frame > .table > tbody,
+    .cards > .frame > .table > tbody > tr {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--oru-space-3);
     }
-    .cards tr {
+    .cards > .frame > .table > tbody > tr {
       grid-template-columns: minmax(0, 1fr) auto;
       column-gap: 0;
       padding: var(--oru-space-4);
@@ -220,10 +282,15 @@
       border-radius: var(--oru-radius-lg);
       background: var(--oru-surface);
     }
-    .cards tr[data-selected] {
+    .cards > .frame > .table[data-density='compact'] > tbody > tr {
+      padding: var(--oru-space-2) var(--oru-space-3);
+      row-gap: var(--oru-space-1-5);
+      font-size: var(--oru-font-sm);
+    }
+    .cards > .frame > .table > tbody > tr[data-selected] {
       border-color: color-mix(in srgb, var(--oru-accent) 35%, var(--oru-line));
     }
-    .cards .table tbody tr td {
+    .cards > .frame > .table > tbody > tr > td {
       grid-column: 1 / -1;
       position: static;
       z-index: auto;
@@ -243,24 +310,51 @@
       background: none;
       text-align: end;
     }
-    .cards .frame .table tbody tr:is([data-selected], :hover) td:first-child {
-      background: transparent;
-    }
-    .cards .table tbody tr td:is(:first-child, [data-card-action]) {
+    .cards > .frame > .table > tbody > tr > td:is(:first-child, [data-card-action]):not(:only-child) {
       grid-row: 1;
       padding-bottom: var(--oru-space-3);
       border-bottom: 1px solid var(--oru-line);
       font-weight: var(--oru-weight-semibold);
       text-align: start;
     }
-    .cards .table tbody tr:has([data-card-action]) td:first-child {
+    .cards
+      > .frame
+      > .table[data-density='compact']
+      > tbody
+      > tr
+      > td:is(:first-child, [data-card-action]):not(:only-child) {
+      padding-bottom: var(--oru-space-1-5);
+    }
+    .cards > .frame > .table > tbody > tr:has(> [data-card-action]) > td:first-child {
       grid-column: 1;
     }
-    .cards .table tbody tr td[data-card-action] {
+    .cards > .frame > .table > tbody > tr > td[data-card-action] {
       grid-column: 2;
       padding-inline-start: var(--oru-space-2);
     }
-    .cards td:not(:first-child, [data-card-action])::before {
+    .cards > .frame > .table > tbody > tr[data-expanded] {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .cards > .frame > .table > tbody > .detail {
+      margin-top: calc(-1 * var(--oru-space-3));
+      border-radius: 0 0 var(--oru-radius-lg) var(--oru-radius-lg);
+      border-top: none;
+      background: var(--oru-soft);
+    }
+    .cards > .frame > .table > tbody > tr[data-selected] + .detail {
+      border-color: color-mix(in srgb, var(--oru-accent) 35%, var(--oru-line));
+    }
+    .cards > .frame > .table > tbody > .detail > td {
+      display: block;
+      text-align: start;
+    }
+    .cards > .frame > .table > tbody > .detail > td > div {
+      padding: 0;
+      width: auto;
+      position: static;
+    }
+    .cards > .frame > .table > tbody > tr > td:not(:first-child, [data-card-action])::before {
       content: attr(data-label);
       color: var(--oru-muted);
       text-align: start;
@@ -271,8 +365,7 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .table tbody tr,
-    .sticky td:first-child,
+    .table > tbody > tr > td,
     .sort,
     .sort svg {
       transition-property: color, background-color, border-color;

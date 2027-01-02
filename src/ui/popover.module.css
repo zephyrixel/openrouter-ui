@@ -1,0 +1,164 @@
+@layer oru-controls {
+  .positioner {
+    z-index: var(--oru-z-popup);
+  }
+  .panel {
+    box-sizing: border-box;
+    background: var(--oru-surface);
+    border: 1px solid var(--oru-line);
+    border-radius: var(--oru-radius-xl);
+    box-shadow: var(--oru-shadow-dialog);
+    outline: 0;
+    width: 320px;
+    max-width: min(var(--available-width), 100vw - 24px);
+    max-height: var(--available-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--oru-text);
+    font: var(--oru-weight-body) var(--oru-font-md)/var(--oru-leading-body) var(--oru-sans);
+    overflow-wrap: anywhere;
+    transform-origin: var(--transform-origin);
+  }
+  .header,
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    padding: var(--oru-space-2) var(--oru-space-3);
+  }
+  .header {
+    justify-content: space-between;
+    padding-inline-start: var(--oru-space-4);
+    border-bottom: 1px solid var(--oru-line);
+  }
+  .header h2 {
+    margin: 0;
+    font: inherit;
+    font-weight: var(--oru-weight-semibold);
+  }
+  .body {
+    padding: var(--oru-space-4);
+  }
+  .footer {
+    border-top: 1px solid var(--oru-line);
+    justify-content: flex-end;
+  }
+  .columns {
+    width: 248px;
+  }
+  .columns .body,
+  .inbox .body:has(.feed) {
+    padding: var(--oru-space-1-5);
+  }
+  .columns [data-slot='check-row'] {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 36px;
+    padding-block: var(--oru-space-1);
+  }
+  .bell {
+    position: relative;
+  }
+  .bell > span {
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline-end: -3px;
+    border-radius: var(--oru-radius-pill);
+    background: var(--oru-accent);
+    color: var(--oru-bg);
+    font: var(--oru-weight-semibold) 10px/16px var(--oru-sans);
+    min-width: 16px;
+    padding-inline: 3px;
+    box-sizing: border-box;
+    box-shadow: 0 0 0 2px var(--oru-surface);
+  }
+  .inbox {
+    width: 360px;
+  }
+  .feed {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .feed li > :is(button, div) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--oru-space-3);
+    width: 100%;
+    padding: var(--oru-space-3);
+    background: transparent;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: var(--oru-radius-md);
+    color: var(--oru-muted);
+    text-align: start;
+    overflow-wrap: anywhere;
+    font: inherit;
+    font-size: var(--oru-font-sm);
+  }
+  .feed button {
+    cursor: pointer;
+  }
+  .feed button:focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: -2px;
+  }
+  .feed li > :is(button, div) > span {
+    flex: 1;
+    display: grid;
+    gap: var(--oru-space-1);
+  }
+  .feed svg {
+    margin-block-start: 2px;
+    width: var(--oru-icon-size);
+    height: var(--oru-icon-size);
+    flex: none;
+    color: var(--oru-accent);
+  }
+  .feed strong {
+    font-weight: var(--oru-weight-medium);
+  }
+  .feed [data-unread] strong {
+    font-weight: var(--oru-weight-semibold);
+    color: var(--oru-text);
+  }
+  .feed small {
+    color: var(--oru-quiet);
+    font-size: var(--oru-font-xs);
+  }
+  .feed i {
+    margin-block-start: 7px;
+    background: var(--oru-accent);
+    border-radius: var(--oru-radius-circle);
+    width: 7px;
+    height: 7px;
+    flex: none;
+  }
+  @media (hover: hover) {
+    .feed button:hover {
+      background: var(--oru-soft);
+    }
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .columns [data-slot='check-row'],
+    .panel [data-slot='button'] {
+      min-height: var(--oru-touch-target);
+    }
+    .panel [data-size='icon'],
+    .bell {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel {
+      transition:
+        opacity var(--oru-duration-quick),
+        scale var(--oru-duration-quick) var(--oru-ease-out);
+    }
+    .panel:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
+}

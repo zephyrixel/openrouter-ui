@@ -1,0 +1,159 @@
+@layer oru-controls {
+  .capacity,
+  .chart {
+    box-sizing: border-box;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start;
+    color: var(--oru-muted);
+    font: var(--oru-weight-body) var(--oru-font-sm)/1.5 var(--oru-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .capacity {
+    display: grid;
+    gap: var(--oru-space-4);
+  }
+  .resource {
+    display: grid;
+    gap: var(--oru-space-1-5);
+    min-width: 0;
+  }
+  .resource > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--oru-space-2);
+    flex-wrap: wrap;
+  }
+  .capacity strong,
+  .chart strong {
+    color: var(--oru-text);
+    font-weight: var(--oru-weight-semibold);
+  }
+  .capacity small,
+  .chart small {
+    font-size: var(--oru-font-xs);
+  }
+  .capacity[data-compact] {
+    font-size: var(--oru-font-xs);
+    gap: var(--oru-space-2);
+  }
+  .capacity[data-compact] .resource {
+    gap: var(--oru-space-1);
+  }
+  .capacity[data-compact] [role='progressbar'] {
+    height: var(--oru-space-1);
+  }
+  .chart {
+    container: distribution / inline-size;
+  }
+  .content {
+    display: grid;
+    gap: var(--oru-space-4);
+    align-items: center;
+  }
+  .graph {
+    position: relative;
+    display: grid;
+    gap: var(--oru-space-2);
+  }
+  .graph > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    stroke-width: 12;
+    grid-area: 1 / 1;
+  }
+  .total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oru-space-1);
+    order: -1;
+  }
+  .total strong {
+    font-size: var(--oru-font-xl);
+    letter-spacing: -0.025em;
+  }
+  .content[data-variant='donut'] .graph {
+    justify-self: center;
+    width: min(100%, 150px);
+    place-items: center;
+  }
+  .content[data-variant='donut'] .total {
+    text-align: center;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    max-width: 62%;
+    line-height: var(--oru-leading-tight);
+  }
+  .bar {
+    display: flex;
+    height: var(--oru-space-2-5);
+    overflow: hidden;
+    border-radius: var(--oru-radius-pill);
+  }
+  .legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  .legend li > :is(button, div) {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(4.5em, auto);
+    gap: var(--oru-space-2);
+    align-items: center;
+    text-align: start;
+    padding: var(--oru-space-1-5);
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    border-radius: var(--oru-radius-md);
+    background: none;
+    border: none;
+  }
+  .legend i {
+    width: var(--oru-space-2);
+    height: var(--oru-space-2);
+    border-radius: var(--oru-radius-circle);
+  }
+  .legend small {
+    text-align: end;
+  }
+  .legend button {
+    cursor: pointer;
+  }
+  .legend button:focus-visible {
+    outline: 2px solid var(--oru-accent);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .legend button:hover {
+      background: var(--oru-soft);
+    }
+  }
+  @media (pointer: coarse), (max-width: 767px) {
+    .legend button {
+      min-height: var(--oru-touch-target);
+    }
+  }
+  @container distribution (min-width: 400px) {
+    .content[data-variant='donut'] {
+      grid-template-columns: minmax(110px, 32%) minmax(0, 1fr);
+    }
+  }
+  @container distribution (max-width: 215px) {
+    .legend li > :is(button, div) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .legend span {
+      grid-column: 2 / -1;
+    }
+    .legend strong {
+      grid-column: 2;
+    }
+  }
+}

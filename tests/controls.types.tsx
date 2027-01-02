@@ -2,10 +2,14 @@
 import {
   Action,
   Choices,
+  ColumnPicker,
   DataTable,
+  DateRangePicker,
   SearchSelect,
   Dropdown,
   type DropdownProps,
+  type DataColumn,
+  type DateRangePreset,
   type Option,
 } from '../src/ui'
 
@@ -46,6 +50,16 @@ export const wrongHandler = (
 // @ts-expect-error The default Action element is an anchor.
 export const wrongAction = <Action disabled href="#details" />
 
+const teamColumns: DataColumn<(typeof options)[number]>[] = [
+  { key: 'name', header: 'Name', locked: true, cell: (row) => row.label.toUpperCase() },
+]
+// @ts-expect-error A preset must choose either a relative duration or an explicit range.
+export const ambiguousPreset: DateRangePreset = {
+  label: 'Today',
+  days: 1,
+  range: { from: new Date(), to: new Date() },
+}
+
 export const adminControls = (
   <>
     <SearchSelect label="Team" items={options} value={null} onChange={(n) => n.toFixed()} />
@@ -54,7 +68,19 @@ export const adminControls = (
       label="Teams"
       items={options}
       value={[0]}
+      onCreate={(query) => query.trim()}
       onChange={(ids) => ids.map((n) => n.toFixed())}
+    />
+    <DateRangePicker
+      label="Dates"
+      value={null}
+      onChange={(range) => range?.from.getTime()}
+      presets={[{ label: 'Today', range: (today) => ({ from: today, to: today }) }]}
+    />
+    <ColumnPicker
+      columns={teamColumns}
+      hiddenKeys={[]}
+      onChange={(ids) => ids.map((id) => id.toUpperCase())}
     />
     <DataTable
       label="Teams"
@@ -65,7 +91,13 @@ export const adminControls = (
         onChange: (ids) => ids.map((id) => id.toFixed()),
         rowLabel: (row) => row.label,
       }}
-      columns={[{ key: 'name', header: 'Name', cell: (row) => row.label.toUpperCase() }]}
+      expansion={{
+        keys: [],
+        onChange: (ids) => ids.map((id) => id.toFixed()),
+        rowLabel: (row, open) => (open ? 'Close ' : 'Open ') + row.label,
+        render: (row) => row.value.toFixed(),
+      }}
+      columns={teamColumns}
     />
   </>
 )

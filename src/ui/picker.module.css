@@ -6,6 +6,7 @@
     min-width: 0;
     max-width: 100%;
     background: var(--oru-field);
+    border-color: var(--oru-control-line);
     font-weight: var(--oru-weight-body);
   }
   .trigger span {
@@ -19,10 +20,10 @@
   .trigger [data-placeholder] {
     color: var(--oru-muted);
   }
-  button.trigger[aria-expanded='true'] {
+  button.trigger[data-slot][aria-expanded='true'] {
     background: var(--oru-field);
     color: var(--oru-text);
-    border-color: var(--oru-strong-line);
+    border-color: var(--oru-focus-line);
     box-shadow: var(--oru-focus-ring);
   }
   .positioner {
@@ -119,6 +120,8 @@
   }
   .empty {
     display: flex;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
     align-items: center;
     justify-content: center;
     gap: var(--oru-space-2);
@@ -170,6 +173,10 @@
   }
   .item[data-selected] {
     color: var(--oru-accent);
+  }
+  .item[data-slot='create-option'] {
+    color: var(--oru-accent);
+    font-weight: var(--oru-weight-medium);
   }
   .item[data-highlighted] {
     background: var(--oru-soft);

@@ -11,12 +11,16 @@ export interface DateRange {
   to: Date
 }
 
+export type DateRangePreset = { label: string } & (
+  { days: number; range?: never } | { range: DateRange | ((today: Date) => DateRange); days?: never }
+)
+
 interface RangeOptions extends Pick<DayPickerProps, 'locale' | 'weekStartsOn'> {
   value: DateRange | null
   onChange: (value: DateRange | null) => void
   min?: Date
   max?: Date
-  presets?: readonly { label: string; days: number }[]
+  presets?: readonly DateRangePreset[]
   applyLabel?: string
   clearLabel?: string
   formatRange?: (range: DateRange) => string
@@ -37,6 +41,18 @@ const classes = {
   range_end: styles.end,
 }
 const midnight = (day: Date) => new Date(day.getFullYear(), day.getMonth(), day.getDate())
+
+function resolvePreset(preset: DateRangePreset, today: Date): DateRange {
+  if (preset.range != null) {
+    const { from, to } =
+      typeof preset.range === 'function' ? preset.range(new Date(today)) : preset.range
+    return { from: midnight(from), to: midnight(to) }
+  }
+  // Count calendar days, including today. DST changes need not be 24 hours apart.
+  const from = new Date(today)
+  from.setDate(today.getDate() - preset.days + 1)
+  return { from, to: today }
+}
 
 function Calendar({
   value,
@@ -68,21 +84,20 @@ function Calendar({
       <div className={styles.body}>
         {presets.length > 0 && (
           <div className={styles.presets}>
-            {presets.map(({ label, days }) => {
-              // Calendar days, including today. A DST change is not necessarily 24 hours.
-              const from = new Date(today)
-              from.setDate(today.getDate() - days + 1)
+            {presets.map((preset) => {
+              const { label } = preset
+              const { from, to } = resolvePreset(preset, today)
               return (
                 <Button
                   variant="ghost"
                   key={label}
-                  disabled={!!((start && from < start) || (end && today > end))}
+                  disabled={!(from <= to) || !!((start && from < start) || (end && to > end))}
                   aria-pressed={
-                    !!range && +midnight(range.from) === +from && +midnight(range.to) === +today
+                    !!range && +midnight(range.from) === +from && +midnight(range.to) === +to
                   }
                   onClick={() => {
                     setMonth(from)
-                    setDraft({ from, to: today })
+                    setDraft({ from, to })
                   }}
                 >
                   {label}

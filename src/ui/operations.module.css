@@ -1,0 +1,73 @@
+@layer oru-controls {
+  .refresh {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: stretch;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  .refresh > [data-slot='button'] {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    padding-inline: var(--oru-space-2-5);
+  }
+  .refresh > [data-slot='button'][data-failed] {
+    color: var(--oru-destructive);
+    background: color-mix(in srgb, var(--oru-destructive) 6%, var(--oru-surface));
+  }
+  .refresh [role='timer'] {
+    min-width: 3ch;
+    font-size: var(--oru-font-sm);
+    line-height: 1;
+  }
+  .refresh > [data-slot='select'] {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    gap: var(--oru-space-2);
+    width: auto;
+    padding-inline: var(--oru-space-2-5);
+  }
+  .refresh > :is(:hover, :focus-visible, [data-popup-open]) {
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    .refresh > :is([data-slot='button'], [data-slot='select']) {
+      min-width: var(--oru-touch-target);
+      min-height: var(--oru-touch-target);
+    }
+  }
+  .navigation {
+    min-width: 0;
+    pointer-events: none;
+  }
+  .navigation[data-placement='top'] {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--oru-z-popup);
+  }
+  .navigation [role='progressbar'] {
+    height: 3px;
+    border-radius: 0;
+  }
+  .export {
+    display: grid;
+    gap: var(--oru-space-5);
+    padding: var(--oru-space-5);
+    color: var(--oru-muted);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oru-space-2);
+    font-size: var(--oru-font-sm);
+  }
+  .footer:has(> span:empty:only-child) {
+    display: none;
+  }
+}

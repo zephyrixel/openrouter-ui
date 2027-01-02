@@ -85,7 +85,18 @@
     border: 1px solid var(--oru-line);
     border-radius: var(--oru-radius-lg);
   }
-  .stat > strong {
+  .figure {
+    display: flex;
+    align-items: center;
+    gap: var(--oru-space-2);
+    flex-wrap: wrap;
+    min-height: 2.32em;
+  }
+  .figure > [data-slot='skeleton'] {
+    width: 65%;
+    font-size: var(--oru-font-2xl);
+  }
+  .figure > strong {
     font-size: var(--oru-font-3xl);
     font-weight: var(--oru-weight-semibold);
     line-height: var(--oru-leading-heading);
@@ -122,7 +133,26 @@
     height: 100%;
     border-radius: inherit;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .track:not([aria-valuenow]) {
+      background: repeating-linear-gradient(115deg, var(--tone) 0 4px, var(--oru-line) 4px 10px);
+    }
+    .track:not([aria-valuenow]) span {
+      visibility: hidden;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .track:not([aria-valuenow]) span {
+      animation: pending var(--oru-duration-pulse) var(--oru-ease) infinite;
+    }
+    @keyframes pending {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(280%);
+      }
+    }
     .track span {
       transition:
         width var(--oru-duration-drawer) var(--oru-ease-out),

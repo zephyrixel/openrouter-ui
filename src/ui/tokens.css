@@ -16,13 +16,15 @@
   --oru-warning: #a16009;
 
   --oru-line: rgb(var(--oru-ink) / 0.08);
+  --oru-control-line: rgb(var(--oru-ink) / 0.16);
   --oru-strong-line: rgb(var(--oru-ink) / 0.3);
+  --oru-focus-line: color-mix(in srgb, var(--oru-accent) 78%, var(--oru-surface));
   --oru-hover: rgb(var(--oru-ink) / 0.02);
   --oru-soft: rgb(var(--oru-ink) / 0.03);
   --oru-selected: color-mix(in srgb, var(--oru-accent) 8%, transparent);
   --oru-accent-hover: color-mix(in srgb, var(--oru-accent) 88%, transparent);
   --oru-accent-active: color-mix(in srgb, var(--oru-accent) 80%, transparent);
-  --oru-placeholder: color-mix(in srgb, var(--oru-muted) 70%, transparent);
+  --oru-placeholder: var(--oru-quiet);
   --oru-scrollbar: color-mix(in srgb, var(--oru-muted) 30%, transparent);
   --oru-overlay: rgb(0 0 0 / 0.5);
   --oru-disabled-opacity: 0.48;
@@ -84,12 +86,13 @@
 
   --oru-shadow-color: rgb(0 0 0 / 0.1);
   --oru-shadow-sm: 0 1px 3px var(--oru-shadow-color), 0 1px 2px -1px var(--oru-shadow-color);
-  --oru-shadow-popup: 0 4px 6px -1px var(--oru-shadow-color), 0 2px 4px -2px var(--oru-shadow-color);
-  --oru-shadow-dialog: 0 10px 15px -3px var(--oru-shadow-color), 0 4px 6px -4px var(--oru-shadow-color);
+  --oru-shadow-popup: 0 8px 24px -6px var(--oru-shadow-color), 0 2px 5px -2px var(--oru-shadow-color);
+  --oru-shadow-dialog:
+    0 18px 50px -12px var(--oru-shadow-color), 0 4px 12px -4px var(--oru-shadow-color);
   --oru-shadow-input: 0 1px 4px var(--oru-line);
   --oru-shadow-divider: 1px 0 var(--oru-line);
   --oru-shadow-outline: 0 0 0 1px var(--oru-line);
-  --oru-focus-ring: 0 0 0 3px rgb(var(--oru-ink) / 0.06);
+  --oru-focus-ring: 0 0 0 3px color-mix(in srgb, var(--oru-accent) 13%, transparent);
 
   --oru-control-sm: 26px;
   --oru-control-md: 32px;
@@ -129,4 +132,5 @@
   --oru-red: #ff7676;
   --oru-destructive: var(--oru-red);
   --oru-warning: #ffc56b;
+  --oru-shadow-color: rgb(0 0 0 / 0.42);
 }

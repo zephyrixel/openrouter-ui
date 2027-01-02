@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef, useState, type ReactNode } from 'react'
-import { ImagePlus, Trash2 } from 'lucide-react'
+import { ImageOff, ImagePlus, Trash2 } from 'lucide-react'
 import { Button } from './Button.js'
 import { Field } from './Field.js'
 import styles from './upload.module.css'
@@ -22,6 +22,7 @@ export interface ImageUploadProps {
 }
 
 function Preview({ file }: { file: File }) {
+  const [failed, setFailed] = useState<File | null>(null)
   const preview = useCallback(
     (image: HTMLImageElement | null) => {
       if (!image) return
@@ -31,7 +32,23 @@ function Preview({ file }: { file: File }) {
     },
     [file],
   )
-  return <img alt="" className={styles.preview} ref={preview} />
+  return failed === file ? (
+    <ImageOff />
+  ) : (
+    <img alt="" className={styles.preview} ref={preview} onError={() => setFailed(file)} />
+  )
+}
+
+function acceptsImage(file: File, accept: readonly string[]) {
+  if (!file.type.startsWith('image/')) return false
+  return accept.some((pattern) => {
+    const type = pattern.trim().toLowerCase()
+    return (
+      type === 'image/*' ||
+      type === file.type ||
+      (type.startsWith('.') && file.name.toLowerCase().endsWith(type))
+    )
+  })
 }
 
 export function ImageUpload({
@@ -53,15 +70,11 @@ export function ImageUpload({
   const [dragging, setDragging] = useState(false)
   const [failure, setFailure] = useState('')
   const input = useRef<HTMLInputElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
   const labelId = useId()
   function choose(file?: File) {
     if (!file || disabled) return
-    const issue =
-      !file.type.startsWith('image/') || !accept.includes(file.type)
-        ? 'type'
-        : file.size > maxBytes
-          ? 'size'
-          : null
+    const issue = !acceptsImage(file, accept) ? 'type' : file.size > maxBytes ? 'size' : null
     if (issue) {
       setFailure(issue === 'type' ? typeError : sizeError)
       onReject?.(issue, file)
@@ -77,7 +90,9 @@ export function ImageUpload({
       className={className}
       hint={
         hint ??
-        accept.map((type) => type.split('/')[1]?.toUpperCase()).join(', ') +
+        accept
+          .map((type) => (type === 'image/*' ? type : type.replace(/^image\/|^\./i, '').toUpperCase()))
+          .join(', ') +
           ' · ' +
           maxBytes / 1048576 +
           ' MB max'
@@ -87,11 +102,17 @@ export function ImageUpload({
         <div
           className={styles.drop}
           data-slot="image-upload"
-          data-dragging={dragging || undefined}
+          data-dragging={(dragging && !disabled) || undefined}
           data-disabled={disabled || undefined}
           onDragOver={(e) => {
             e.preventDefault()
-            if (!disabled) setDragging(true)
+            if (!disabled && e.dataTransfer.types.includes('Files')) setDragging(true)
+          }}
+          onPaste={(e) => {
+            const file = e.clipboardData.files[0]
+            if (!file || disabled) return
+            e.preventDefault()
+            choose(file)
           }}
           onDragLeave={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
@@ -115,6 +136,7 @@ export function ImageUpload({
           />
           <Button
             {...control}
+            ref={trigger}
             className={styles.choose}
             disabled={disabled}
             variant="ghost"
@@ -136,6 +158,7 @@ export function ImageUpload({
               onClick={() => {
                 setFailure('')
                 onChange(null)
+                trigger.current?.focus()
               }}
             >
               <Trash2 />

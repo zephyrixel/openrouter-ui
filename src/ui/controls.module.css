@@ -181,7 +181,9 @@
   }
   .btn.outline,
   .chips button {
-    background: var(--oru-bg);
+    background: var(--oru-surface);
+    border-color: var(--oru-control-line);
+    box-shadow: 0 1px 2px var(--oru-soft);
     color: var(--oru-text);
   }
   .btn.primary {
@@ -210,6 +212,9 @@
     .chips button:hover {
       background: var(--oru-soft);
       color: var(--oru-accent);
+    }
+    .btn.outline:enabled:hover {
+      border-color: var(--oru-strong-line);
     }
     .btn.primary:hover {
       background: var(--oru-accent-hover);
@@ -267,6 +272,9 @@
   .field,
   .select-trigger {
     min-width: 0;
+    max-width: 100%;
+    border-color: var(--oru-control-line);
+    min-width: 0;
     color: var(--oru-muted);
     background: var(--oru-field);
   }
@@ -278,14 +286,14 @@
     stroke-width: 1.5;
   }
   @media (hover: hover) {
-    .field:not([data-disabled]):hover,
-    .select-trigger:enabled:hover {
+    .field:not([data-disabled], :focus-within, :has([aria-invalid='true'])):hover,
+    .select-trigger:enabled:not([data-popup-open], [aria-invalid='true']):hover {
       border-color: var(--oru-strong-line);
     }
   }
   .select-trigger[data-popup-open] {
     box-shadow: var(--oru-focus-ring);
-    border-color: var(--oru-strong-line);
+    border-color: var(--oru-focus-line);
   }
   .select-trigger[aria-invalid='true'],
   .field:has(input[aria-invalid='true']) {
@@ -302,12 +310,12 @@
   .field .btn {
     width: 22px;
     height: 22px;
-    margin-right: calc(-1 * var(--oru-space-1-5));
+    margin-inline-end: calc(-1 * var(--oru-space-1-5));
   }
   .field:focus-within {
     outline: 0;
     box-shadow: var(--oru-focus-ring);
-    border-color: var(--oru-strong-line);
+    border-color: var(--oru-focus-line);
   }
   @media (forced-colors: active) {
     .field:focus-within {
@@ -330,7 +338,7 @@
   }
   .select-trigger svg:last-child {
     color: var(--oru-muted);
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .float {
     z-index: var(--oru-z-popup);
@@ -351,19 +359,24 @@
     border: 1px solid var(--oru-line);
     background: var(--oru-surface);
     box-shadow: var(--oru-shadow-popup);
-    border-radius: var(--oru-radius-md);
+    border-radius: var(--oru-radius-lg);
     max-height: min(320px, var(--available-height));
     overflow: auto;
     padding: var(--oru-space-1);
     min-width: min(max(150px, var(--anchor-width)), var(--available-width));
     max-width: var(--available-width);
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--oru-scrollbar) transparent;
     scroll-padding-block: var(--oru-space-1);
     outline: none;
     color: var(--oru-text);
   }
   .select-item,
   .menu-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
     padding: var(--oru-space-1-5) var(--oru-space-2);
     height: auto;
     min-height: 35px;
@@ -668,7 +681,8 @@
     max-height: calc(var(--oru-visible-height, 100dvh) - 38px);
     overflow: auto;
     outline: none;
-    border-radius: var(--oru-radius-lg);
+    border-radius: var(--oru-radius-2xl);
+    overscroll-behavior: contain;
     background: var(--oru-surface);
     border: 1px solid var(--oru-line);
     box-shadow: var(--oru-shadow-dialog);
@@ -677,6 +691,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--oru-space-2);
+    overflow-wrap: anywhere;
     padding: 15px var(--oru-space-4-5);
     border-bottom: 1px solid var(--oru-line);
   }
@@ -808,7 +824,7 @@
     .field .btn.icon {
       min-width: 38px;
       min-height: 38px;
-      margin-right: -9px;
+      margin-inline-end: -9px;
     }
     .select-item,
     .menu-link,

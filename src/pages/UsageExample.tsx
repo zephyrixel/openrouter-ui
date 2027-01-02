@@ -200,6 +200,18 @@ export function UsageExample() {
           label="Last used"
           placeholder="All dates"
           max={today}
+          presets={[
+            { label: 'Today', days: 1 },
+            { label: 'Last 7 days', days: 7 },
+            { label: 'Last 30 days', days: 30 },
+            {
+              label: 'This month',
+              range: (day) => ({
+                from: new Date(day.getFullYear(), day.getMonth(), 1),
+                to: day,
+              }),
+            },
+          ]}
           value={range}
           onChange={(next) => {
             setRange(next)

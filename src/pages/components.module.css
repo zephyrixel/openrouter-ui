@@ -171,7 +171,7 @@
   .stats [data-slot='stat-card'] {
     padding: var(--oru-space-3);
   }
-  .stats [data-slot='stat-card'] > strong {
+  .stats [data-slot='stat-card'] > div > strong {
     font-size: var(--oru-font-2xl);
   }
   .stats [data-slot='stat-card'] > div:first-child > svg {

@@ -1,6 +1,7 @@
 @layer oru-controls {
   .drop {
     display: flex;
+    min-width: 0;
     align-items: center;
     gap: var(--oru-space-2);
     padding: var(--oru-space-1);
@@ -14,6 +15,7 @@
     min-width: 0;
     padding: var(--oru-space-3);
     gap: var(--oru-space-3);
+    justify-content: flex-start;
     color: var(--oru-text);
     text-align: start;
     white-space: normal;
@@ -47,6 +49,14 @@
   .drop[data-dragging] {
     background: var(--oru-selected);
     border-color: var(--oru-accent);
+  }
+  .drop[data-disabled] {
+    background: var(--oru-soft);
+  }
+  @media (hover: hover) {
+    .drop:not([data-disabled], :has([aria-invalid='true'])):hover {
+      border-color: var(--oru-focus-line);
+    }
   }
   .drop > button:not(.choose) {
     width: var(--oru-touch-target);

@@ -6,6 +6,9 @@ import { CopyButton } from '../components/CopyButton'
 import { useState } from 'react'
 import {
   Bell,
+  Activity,
+  Columns3,
+  PanelLeft,
   Boxes,
   SlidersHorizontal,
   ChartNoAxesCombined,
@@ -24,6 +27,7 @@ import {
 } from 'lucide-react'
 import { ProjectForm } from './ProjectForm'
 import { UsageExample } from './UsageExample'
+import { MonitoringExample, NavigationExample, TableToolsExample } from './ManagementExamples'
 import {
   toast,
   Action,
@@ -53,6 +57,9 @@ const chapters: Chapter[] = [
   ['Inputs', TextCursorInput],
   ['Forms', SlidersHorizontal],
   ['Usage & limits', ChartNoAxesCombined],
+  ['Monitoring', Activity],
+  ['Table tools', Columns3],
+  ['Navigation', PanelLeft],
   ['Overlays', Layers],
   ['Model cards', Boxes],
   ['Data table', Table2],
@@ -272,6 +279,9 @@ export default function Components() {
     <Inputs />,
     <ProjectForm />,
     <UsageExample />,
+    <MonitoringExample />,
+    <TableToolsExample />,
+    <NavigationExample />,
     <Overlays />,
     <>
       <div className={layout.line}>

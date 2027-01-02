@@ -2,6 +2,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react'
 import { Switch } from '@base-ui/react/switch'
 import clsx from 'clsx'
 import styles from './forms.module.css'
+import controls from './controls.module.css'
 
 export type ToggleProps = Pick<
   ComponentProps<typeof Switch.Root>,
@@ -16,6 +17,7 @@ export type ToggleProps = Pick<
   | 'aria-describedby'
 > & {
   label: ReactNode
+  hideLabel?: boolean
   description?: ReactNode
   checked: boolean
   onChange: (checked: boolean) => void
@@ -24,6 +26,7 @@ export type ToggleProps = Pick<
 
 export function Toggle({
   label,
+  hideLabel,
   description,
   checked,
   onChange,
@@ -34,11 +37,11 @@ export function Toggle({
   const id = useId()
   return (
     <label
-      className={clsx(styles.toggle, className)}
+      className={clsx(styles.toggle, hideLabel && styles.toggleOnly, className)}
       data-slot="toggle"
       data-disabled={props.disabled || undefined}
     >
-      <span>
+      <span className={hideLabel ? controls.srOnly : undefined}>
         <span id={id}>{label}</span>
         {description && (
           <span className={styles.message} id={id + '-hint'}>

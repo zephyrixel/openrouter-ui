@@ -31,7 +31,7 @@
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
-    border: 1px solid var(--oru-line);
+    border: 1px solid var(--oru-control-line);
     border-radius: var(--oru-radius-md);
     padding: 0 var(--oru-space-3);
     background: var(--oru-field);
@@ -182,13 +182,13 @@
     opacity: 1;
   }
   @media (hover: hover) {
-    :is(.input:not(:has(input:disabled)), .textarea:enabled):hover {
+    :where(.input:not(:has(input:disabled)), .textarea:enabled):not(:focus-within):hover {
       border-color: var(--oru-strong-line);
     }
   }
   .input:focus-within,
   .textarea:focus {
-    border-color: var(--oru-strong-line);
+    border-color: var(--oru-focus-line);
     box-shadow: var(--oru-focus-ring);
   }
   .field
@@ -219,6 +219,12 @@
   }
   .toggle:has([data-readonly]) {
     cursor: default;
+  }
+  .toggle.toggle-only {
+    display: inline-flex;
+    justify-content: center;
+    vertical-align: middle;
+    min-width: var(--oru-touch-target);
   }
   .track {
     box-sizing: border-box;

@@ -27,7 +27,7 @@
   grid-template-columns: 200px minmax(0, 1fr);
   gap: var(--oru-space-6);
 }
-.chapters nav {
+.chapters > aside > nav {
   position: sticky;
   top: calc(var(--oru-chapter-top) + 24px);
   display: flex;
@@ -37,7 +37,7 @@
   overflow: auto;
   scrollbar-width: thin;
 }
-.chapters nav a {
+.chapters > aside > nav a {
   flex: none;
   padding: var(--oru-space-1-5) var(--oru-space-2);
   gap: var(--oru-space-2);
@@ -46,10 +46,10 @@
   font-weight: var(--oru-weight-medium);
   border-radius: var(--oru-radius-md);
 }
-.chapters nav a:hover {
+.chapters > aside > nav a:hover {
   background: var(--oru-hover);
 }
-.chapters nav [aria-current] {
+.chapters > aside > nav [aria-current] {
   color: var(--oru-accent);
   background: var(--oru-selected);
 }
@@ -136,7 +136,7 @@
     --oru-chapter-height: calc(var(--oru-touch-target) + var(--oru-space-4));
     display: block;
   }
-  .chapters aside {
+  .chapters > aside {
     position: sticky;
     top: var(--oru-chapter-top);
     background: var(--oru-bg);
@@ -144,7 +144,7 @@
     padding: var(--oru-space-2) 0;
     margin-bottom: var(--oru-space-4-5);
   }
-  .chapters nav {
+  .chapters > aside > nav {
     position: static;
     max-height: none;
     flex-direction: row;
@@ -694,7 +694,14 @@ button.compare-slot:hover > span {
   .model-return {
     transition: opacity var(--oru-duration-quick), translate var(--oru-duration-normal) var(--oru-ease-out);
   }
-  :where(.chapters nav a, .chapter-list [role='option'], .legend button, .frontier li button, .compare-slot, .compare-intro a) {
+  :where(
+    .chapters > aside > nav a,
+    .chapter-list [role='option'],
+    .legend button,
+    .frontier li button,
+    .compare-slot,
+    .compare-intro a
+  ) {
     transition-property: var(--oru-transition-properties);
     transition-duration: var(--oru-duration-quick);
     transition-timing-function: var(--oru-ease);

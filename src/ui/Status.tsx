@@ -1,6 +1,15 @@
 import type { ComponentProps, ReactNode } from 'react'
 import clsx from 'clsx'
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from 'lucide-react'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  CircleAlert,
+  CircleCheck,
+  Info,
+  Minus,
+  TriangleAlert,
+} from 'lucide-react'
+import { Skeleton } from './Loading.js'
 import styles from './status.module.css'
 
 export type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
@@ -55,16 +64,50 @@ export interface StatCardProps extends Omit<ComponentProps<'div'>, 'title'> {
   value: ReactNode
   icon?: ReactNode
   detail?: ReactNode
+  loading?: boolean
+  trend?: {
+    label: string
+    direction: 'up' | 'down' | 'flat'
+    /** Override for metrics such as latency where a decrease is positive. */
+    tone?: Tone
+  }
 }
 
-export function StatCard({ label, value, icon, detail, children, className, ...props }: StatCardProps) {
+export function StatCard({
+  label,
+  value,
+  icon,
+  detail,
+  trend,
+  loading,
+  children,
+  className,
+  ...props
+}: StatCardProps) {
+  const TrendIcon =
+    trend?.direction === 'up' ? ArrowUpRight : trend?.direction === 'down' ? ArrowDownRight : Minus
+  const tone = trend?.direction === 'up' ? 'success' : trend?.direction === 'down' ? 'danger' : 'neutral'
   return (
-    <div data-slot="stat-card" className={clsx(styles.stat, className)} {...props}>
+    <div data-slot="stat-card" aria-busy={loading} className={clsx(styles.stat, className)} {...props}>
       <div className={styles.meta}>
         {label}
         {icon}
       </div>
-      <strong>{value}</strong>
+      <div className={styles.figure}>
+        {loading ? (
+          <Skeleton />
+        ) : (
+          <>
+            <strong>{value}</strong>
+            {trend && (
+              <Badge tone={trend.tone ?? tone}>
+                <TrendIcon aria-hidden="true" />
+                {trend.label}
+              </Badge>
+            )}
+          </>
+        )}
+      </div>
       {detail != null && <div className={styles.meta}>{detail}</div>}
       {children}
     </div>
@@ -73,7 +116,8 @@ export function StatCard({ label, value, icon, detail, children, className, ...p
 
 export interface ProgressProps {
   label: string
-  value: number
+  /** Use null for an operation with an unknown total. */
+  value: number | null
   max?: number
   tone?: Tone
   valueText?: string
@@ -91,9 +135,9 @@ export function Progress({
   className,
 }: ProgressProps) {
   const limit = Number.isFinite(max) && max > 0 ? max : 100
-  const current = Number.isFinite(value) ? Math.min(limit, Math.max(0, value)) : 0
+  const current = value != null && Number.isFinite(value) ? Math.min(limit, Math.max(0, value)) : 0
   const percent = (current / limit) * 100
-  const text = valueText ?? Math.round(percent) + '%'
+  const text = valueText ?? (value == null ? undefined : Math.round(percent) + '%')
   return (
     <div data-slot="progress" data-tone={tone} className={clsx(styles.tone, styles.progress, className)}>
       {!hideLabel && (
@@ -108,10 +152,10 @@ export function Progress({
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={limit}
-        aria-valuenow={current}
+        aria-valuenow={value == null ? undefined : current}
         aria-valuetext={text}
       >
-        <span style={{ width: percent + '%' }} />
+        <span style={{ width: value == null ? '36%' : percent + '%' }} />
       </div>
     </div>
   )
